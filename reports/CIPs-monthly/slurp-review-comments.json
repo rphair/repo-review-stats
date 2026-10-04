@@ -28679,7 +28679,7 @@
 }
 {
   "created_at": "2023-10-15T03:18:45Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "So I just need to remove the line `#### Participating Cardano Domain Service` right? I think the content of the session is necessary to stay for community to take reference (and also its part of the implementation).",
   "length": 215,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/605#discussion_r1359742802"
@@ -28910,7 +28910,7 @@
 }
 {
   "created_at": "2023-10-21T19:36:02Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "> p.s. also @SIDANWhatever for fixing little things like this we recommend that your PR branch be set to \"Allow edits by maintainers\" (the general default when submitting a PR, and helpful to keep track of who recommended the changes behind each commit).\r\n\r\nSeems its only work for PR from feature branch, should I close this PR and create a new one?",
   "length": 350,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/609#discussion_r1367788080"
@@ -28959,7 +28959,7 @@
 }
 {
   "created_at": "2023-10-24T04:05:13Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Does it make more sense to link back to the issue #232 github page? So might continue discussion a year ago there",
   "length": 113,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/611#discussion_r1369609302"
@@ -30408,7 +30408,7 @@
 }
 {
   "created_at": "2023-11-28T16:58:34Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Not sure if this is the place to add this block as we discussed in biweekly. Also if anyone knows the right link pointing to the implementation for cardano wallet please help to supplement!",
   "length": 189,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/611#discussion_r1408091908"
@@ -56455,14 +56455,14 @@
 }
 {
   "created_at": "2025-10-28T06:57:05Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "My line of thinking is spaming the treasury might indeed not a vulnerability. Since it is mostly costing the spammer fee to carry such tx and eventually it might affect no one (just like current cardano address). This imo need further discussion to clarify the necessity",
   "length": 270,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2468133105"
 }
 {
   "created_at": "2025-10-28T07:31:20Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Yes indeed more discussion is much needed. From [this tweet](https://x.com/Quantumplation/status/1982805483237863859?t=F8_CCc3Dv-JICUzYuaXs3A&s=19), seems PI is in favour of this approach indeed.\r\n\r\nI might also spend some time in crafting a CIP in regards to the CPS, but gotta hear more from different perspectives",
   "length": 316,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2468229413"
@@ -56476,7 +56476,7 @@
 }
 {
   "created_at": "2025-10-28T11:31:18Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Yea I get your point, I am more inclined to think as you stated as well indeed. But from network point of view, it might not as relevant since depending on the design, it might not affect the usage of CMAT even there are couples of irrelevant tokens in treasury. Indeed it is exactly Polkadot community's POV, for their way of implementation of multi-asset treasury, people can send in irrelevant tokens to it like a typical cardano address. As long as indexers find a way to ignore it efficiently, it might not cause any problem. So this discussion item is dependent on which technology path we choose to implement CMAT imo.",
   "length": 625,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2469180511"
@@ -56875,7 +56875,7 @@
 }
 {
   "created_at": "2025-11-12T06:37:05Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "I have chosen the `Tools` category for now. Thanks for reminding that",
   "length": 69,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#discussion_r2517078568"
@@ -57050,7 +57050,7 @@
 }
 {
   "created_at": "2025-11-19T04:07:25Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "It is not a stake address now. Currently it is simply an integer represented by type `Coin` so far i know. My best understanding is that its very similar to behaviour of a stake address, but its a separate implementation - so updating stake address should not be automatically updating treasury as well\r\n\r\nhttps://github.com/IntersectMBO/cardano-ledger/blob/master/libs/cardano-ledger-core/src/Cardano/Ledger/State/ChainAccount.hs#L47-L52",
   "length": 438,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2540448943"
@@ -57379,14 +57379,14 @@
 }
 {
   "created_at": "2025-11-28T11:49:33Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "@Ryun1  I did not put hardware wallets in since there is an active standard on it - https://cips.cardano.org/cip/CIP-0021. Perhaps you are referring to this one",
   "length": 160,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#discussion_r2571412133"
 }
 {
   "created_at": "2025-11-28T12:11:07Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Sharing some of the thought process of the discussion amongst co-authors of this CPS.\r\n\r\n`whitelisted assets` has been discussed. We agree to scope in:\r\n1. Should we whitelist assets in CMAT?\r\n2. If yes, what is the way to handle whitelisting.\r\n\r\nHowever, we unanimously agreed on which specific assets to be whitelisted should be out of scope from this CPS for 2 reasons:\r\n1. We prefer not to see any solution CIP solving CMAT specifically \"pick the winner\"\r\n2. Even if whitelisting is deemed useful / required by the community, we rather see it in a separate CIP / topup CIP, but not in a CPS directly solving this problem.",
   "length": 625,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2571464334"
@@ -58044,21 +58044,21 @@
 }
 {
   "created_at": "2025-12-12T02:05:33Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Not sure how to describe it more precisely, the issue we faced is that the different `uplc` libraries in different languages bahave differently. i.e. the Aiken `uplc` in Rust and HLabs `uplc` npm package implemented differently such that in `Mesh` users  get different script cbor if using different cores. It is a massive devexp issue",
   "length": 335,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#discussion_r2612625258"
 }
 {
   "created_at": "2025-12-12T02:08:30Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "In general I agree with most of the points you mentioned so far & I agree the standardization should not built in ledger, so when selecting category of this CPS, we decided to make it `Tools` but not `Ledger`. Simply introducing a standard where tool builders can follow can solve the issue also\r\n\r\n> I also never found debugging serialization to be that complicated.\r\n\r\nbtw you might not aware how far a distinct in technical knowledge amongst engineers in ledger team vs typical app builders😅 From tool builder perspective aka maintainer of Mesh where I face normal devs everyday, only less than 5% of devs understand how our CBOR system works and most of them can build DApps for Cardano",
   "length": 690,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#discussion_r2612630255"
 }
 {
   "created_at": "2025-12-12T02:15:05Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "Yes, indeed this CPS is not intended to affect ledger",
   "length": 53,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#discussion_r2612644518"
@@ -60606,14 +60606,14 @@
 }
 {
   "created_at": "2026-02-06T10:27:20Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "So with that in mind, would you suggest any change to this draft?",
   "length": 65,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2773405637"
 }
 {
   "created_at": "2026-02-06T10:28:09Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "`files` should be a verb, let me remove that to improve clarity",
   "length": 63,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#discussion_r2773409095"
@@ -68240,4 +68240,1033 @@
   "body": "I think a lot of SPOs, community members, and the Civics committee would love if we could figure out how to get this into production.\n\nThat being said I think I rewrote the CIP since our earlier conversation here several months ago.  I think we gave up on the idea of trying to make the Calidius keys work and just went with a new cert instead.",
   "length": 344,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1140#discussion_r3929137240"
+}
+{
+  "created_at": "2026-09-04T04:11:38Z",
+  "login": "lehins",
+  "body": "@ch1bo your sketch is absolutely not what this CIP is describing.",
+  "length": 65,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1140#discussion_r3930800252"
+}
+{
+  "created_at": "2026-09-04T09:58:24Z",
+  "login": "Unisay",
+  "body": "```suggestion\nIt would also complicate other languages, compilers, and tooling, and require substantial ledger integration work.\n```",
+  "length": 132,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1238#discussion_r3932899887"
+}
+{
+  "created_at": "2026-09-06T16:12:00Z",
+  "login": "colll78",
+  "body": "I find this surprising, normally the more work that can be done within a builtin the faster it is by a huge margin even if the builtin is not micro-optimized for the specific usecase (ie. `dropList 26 xs` builtin is more efficient than tail inlined 26 times). I guess in this case it is because the result of this builtin is a list, and so to actually use these fields the user still has to perform a ton of non-builtin work to bind the elements of a list to variables they can interact with. \n\nIf `multiIndexArray` worked as:\n```\nlet indices = [1, 5, 7, 9] \nin multiIndexArray indices ourArray (\\a b c d -> ...) \n```\n\n(ie. the third argument was a continuation function which the indexed elements get applied to) then it most certainly would be a huge improvement over manual extraction. \n",
+  "length": 790,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1238#discussion_r3944526648"
+}
+{
+  "created_at": "2026-09-07T23:30:26Z",
+  "login": "rphair",
+  "body": "(committing in the spirit of \"not disrupting discussion with formatting edits\" & to make some progress with  validation)",
+  "length": 120,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3953128572"
+}
+{
+  "created_at": "2026-09-08T17:01:47Z",
+  "login": "rphair",
+  "body": "resolving: question appears to be addressed.",
+  "length": 44,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1194#discussion_r3960344486"
+}
+{
+  "created_at": "2026-09-09T15:13:34Z",
+  "login": "fallen-icarus",
+  "body": "The original goal was to not require scripts to be recompiled when the second delivery phase is released. Migrating liquidity to new script versions is always a pain. Is there no way to abstract away the interval differences for plutus scripts between the ADA-only phase and the multi-asset phase?\n\nLike what if the ledger just translates the ADA only interval to the same account balance intervals as in the multi-asset phase?",
+  "length": 427,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1243#discussion_r3970038322"
+}
+{
+  "created_at": "2026-09-09T16:24:10Z",
+  "login": "lehins",
+  "body": "FTR. This comment is not really related to this PR, but rather to a comment that I made on the original CIP that we could potentially make PlutusV4 forward compatible with the second phase of the CIP.\r\n\r\n@fallen-icarus Unfortunately, we are too pressed on time to be able to achieve this forward compatibility. I know it would have been nice to have it. But, even if we were to try and rush such change for the upcoming hard fork, we would not only risk delaying the hard fork, but we would also risk of not getting such change right for PlutusV4, which would in turn make this forward compatibility totally unusable and we would be in a net downside for PlutusV4.\r\n\r\nSo, we'll have to postpone all of the multi-asset functionality to the second phase, as it is currently described in the CIP. ",
+  "length": 794,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1243#discussion_r3970701987"
+}
+{
+  "created_at": "2026-09-09T23:31:25Z",
+  "login": "rphair",
+  "body": "p.s. @ptrdsh it's essential to commit this in a timely fashion: otherwise the duplicate category sticks out like a sore thumb in our CIP/CPS validator.  I trust you & other ecosystem guardians will continue to keep https://github.com/cardano-foundation/CIPs/issues/1076 in mind whenever such classification issues can be discussed & progressed: especially in whatever broadening of the CIP process is currently being contemplated.",
+  "length": 430,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3973950715"
+}
+{
+  "created_at": "2026-09-09T23:34:48Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: \"?\"\n```\nFixes validator message:\n\n`'CPS' has an unquoted '?' value; a bare '?' is invalid YAML and breaks GitHub's frontmatter rendering (header table / clickable Discussions links). Use CPS: \"?\" (quoted), or an unquoted word placeholder such as 'unassigned', 'pending', or 'TBD', until a number is assigned.`",
+  "length": 328,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3973968100"
+}
+{
+  "created_at": "2026-09-09T23:37:01Z",
+  "login": "rphair",
+  "body": "```suggestion\n- CIP-9999 — Cardano Problem Statement process\n \n## Copyright\nThis CPS is licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode).\n```\nFixes validator message: `Missing required sections: Copyright`",
+  "length": 238,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3973980521"
+}
+{
+  "created_at": "2026-09-09T23:37:54Z",
+  "login": "rphair",
+  "body": "```suggestion\n## Use Cases\n```\nFixes validator issue: `Section 'Use cases' has incorrect capitalization. Expected: 'Use Cases'`",
+  "length": 127,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3973985776"
+}
+{
+  "created_at": "2026-09-09T23:38:37Z",
+  "login": "rphair",
+  "body": "```suggestion\n## Open Questions\n```\nFixes validator issue: `Section 'Open questions' has incorrect capitalization. Expected: 'Open Questions'`\n",
+  "length": 143,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r3973990118"
+}
+{
+  "created_at": "2026-09-11T00:28:58Z",
+  "login": "rphair",
+  "body": "As @nhenin would well know, both TOC's and section numbers are considered unmaintainable & a general disaster by the CIP editors (most vocally, me).  All Markdown outlines are inherently visible in a sidebar — as easily as clicking an outline icon on GitHub — on both our major CIP platforms = GitHub + `cips.cardano.org`.\n\nI have a feeling AI assistance is being used here (with no prejudice if so, as also discussed earlier) to collate this material into sections...  but this does not imply that such a workflow would be used (or would even be welcome) as this document is further reviewed, after it is merged, or when it might need to be modified by others.  At best it is redundant to the outline structure itself and therefore a duplication of effort that will eventually (and repeatedly) go astray from the primary source of its own Markdown headings.\n\n**TL;DR** With appreciation for your conscientious work I will recommend, until/unless voted down by a majority of CIP editors + reviewers, that the TOC for this & any similar document be deleted.",
+  "length": 1056,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r3984790513"
+}
+{
+  "created_at": "2026-09-11T00:38:33Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nThe ledger enforces the urgency signalling rule: every transaction in a valid Ranking Block must carry a fee that covers the urgent quote for that block. In simulation under severe congestion, the mechanism preserves more urgent-class transaction value than linear Leios with today's flat fee. Retained value means the modelled gross transaction value that remains at inclusion, before fees. Urgent-class retained value improved across most simulated loads. At light load, the mechanism slightly reduces overall retained value, because transactions on the standard path wait longer while Endorser Blocks fill. The Rationale gives exact figures.\r\n```\r\nAt least in the CIP process (both documents & social discussion e.g. on Discord), this is the first time we've ever seen the term `linear Leios` hyphenated: and so I assume it should be changed canonically to remove the hyphen.\r\n* In fact it also appears in _this_ document without the hyphen & so at least needs to be canonicalised toward one or the other... even if now asserted that the hyphenation ***is*** canonical.\r\n\r\nI don't think it's that important whether \"linear\" is capitalised or not, since Leios is already a recognised proper name.  But as you know, capitalising it as `Linear Leios` would make it seem like _that_ is the objective: rather than `Leios` being the objective & \"linear\" simply being a means to an end (as I understand it be).\r\n\r\nHowever decided, this term spelling & capitalisation needs to be standardised all the way through the document.",
+  "length": 1536,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r3984844954"
+}
+{
+  "created_at": "2026-09-11T00:55:49Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Urgency Signalling in Linear Leios\r\n```\r\n(note Linear here would be capitalised for the same reason as Signalling — but without the hyphen as previously suggested)\r\n\r\nGenerally we are going for as short a title as possible without readers assuming the wrong scope.  I'll retitle the PR the same as this recommended change but the editors would follow your lead about what will serve the community best... without elements that might be considered redundant:\r\n* \"Transaction\" in Urgency Signalling appears to be implied from candidate CPS-0031 discussion (https://github.com/cardano-foundation/CIPs/pull/1194): cc @fallen-icarus for possibility another point of view on this.\r\n\r\nThe rest of the title I think well defines the scope of the CIP with respect to its planned implementation & therefore will remain valid regardless of how the draft may change in response to Leios team review... I'd just be reluctant to include `Transaction` because it's not used consistently in the corresponding CPS.",
+  "length": 1019,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r3984951013"
+}
+{
+  "created_at": "2026-09-11T01:06:01Z",
+  "login": "rphair",
+  "body": "I think I can speak for @aldo555 (maintainer of `cips.cardano.org`, as far as I currently know) to say this might not properly embed anywhere but GitHub.  In fact, the context for rendering it properly may disappear as soon as this PR is merged... and so it's not likely to work sustainably even on our own repository.\r\n\r\nHowever the video itself is useful to a broad audience and so of course should be included as a Reference... but using a link in a standard, long-term location.  If there is an \"assets\" section on the Tiered Pricing or Leios repository then that would be ideal... @ch1bo any ideas for a proper place to put this?",
+  "length": 634,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r3985010002"
+}
+{
+  "created_at": "2026-09-11T01:32:14Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Standardisation of Regulatable Stablecoins\r\n```\r\nThe \"problem\" of potentially lacking standardisation is more significant to both the Cardano ecosystem and outside observers than the term `CIP-0113` currently in the PR title... and the term `Standard` would be more suitable for a CIP based on a CPS for the \"standardisation problem\".\r\n\r\nIn any case the term `Shared` is implicit in both \"standard\" and \"standardisation\" so it can be removed — for both brevity & impact — without consequence.  \r\n\r\nIn any case we'll see how it flies in the PR title (I'll update it now) and if it doesn't seem to work then @ptrdsh @colll78 @nemo83 please post here & we'll keep working on it.\r\n\r\n**p.s.** I'm changing the suggestion from `Regulated` to `Regulatable` because in general we will never know when a token produced as such will achieve regulatory compliance... or even regulatory interest.\r\n* Maybe `Compliant` would be a better word... since something can comply without that compliance being officially recognised yet? 🤔",
+  "length": 1039,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3985146430"
+}
+{
+  "created_at": "2026-09-11T01:39:23Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nDiscussions:\r\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1266\r\n    - CIP-0113 | Programmable tokens: https://github.com/cardano-foundation/CIPs/pull/444\r\n```\r\n`Original PR` is updated from this PR's URL.\r\n\r\n@ptrdsh @Kammerlo we have to remove the branch link from the header on general principle: it's by nature temporary, while CIP content is considered permanent.  It's different when we link to PRs, which contain discussion: but there was no discussion around the earlier draft and so it doesn't represent the peer review that CIP & CPS header content generally testify to.\r\n\r\nIn any case this document is linked from _Acknowledgements_ as `[CPS-SUBSTD]` although I suspect some of this naming will need to be cleaned up during review & before merging.",
+  "length": 795,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3985177882"
+}
+{
+  "created_at": "2026-09-11T01:51:46Z",
+  "login": "rphair",
+  "body": "@ptrdsh as you can imagine, there is no \"now\" in CPSs nor CIPs.  They exist in the long term and remain as implementation and documentation references long after they are merged.  In fact, given current development and organisational pressure (cc @colll78 @nemo83) it's likely that the CIP-0113 PR will be merged even before this PR.\r\n\r\nSo you will have to rewrite this section (and maybe others; this is just quick but essential advice upon triage review) so the project status is meaningful _both_ now _and_ in the future.  If in doubt how to do this, just please imagine that you are looking back upon all this 2 years from now & visualising what you would want to read about why the standardisation _was_ necessary.",
+  "length": 719,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3985233402"
+}
+{
+  "created_at": "2026-09-11T01:56:36Z",
+  "login": "rphair",
+  "body": "From my current perspective I can't be sure the terms `CIP113-IMPL` and `CPS-SUBSTD` wouldn't cause more confusion than simply marking these terms & passages `TODO` until more is known around CIP-0113 being merged.\r\n\r\nLikely @colll78 @nemo83 have already thought about this — if not using terms for similar things in their own writing — and I would want to know their own suggestions about terminology that could be used here to match other documentation on the same subject.",
+  "length": 475,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3985254246"
+}
+{
+  "created_at": "2026-09-11T11:03:14Z",
+  "login": "dkaidalov",
+  "body": "even in the fund-recovery setting the verifier must be sound against an untrusted prover, since after classical signatures are disabled the claimant has no other credential — so recovery doesn't lower the bar for the proof system",
+  "length": 229,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1242#discussion_r3988514763"
+}
+{
+  "created_at": "2026-09-11T11:11:39Z",
+  "login": "rrtoledo",
+  "body": "I would precise message inputs (as the initial capacity can store an arbitrary parameter).",
+  "length": 90,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r3988568788"
+}
+{
+  "created_at": "2026-09-11T11:12:42Z",
+  "login": "rrtoledo",
+  "body": "Perhaps we could precise /highlight that we apply P on the whole state, getting a new, invertible one?",
+  "length": 102,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r3988575728"
+}
+{
+  "created_at": "2026-09-11T11:13:19Z",
+  "login": "rrtoledo",
+  "body": "Perhaps we could precise/highlight that the capacity is discarded to get a hash",
+  "length": 79,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r3988580322"
+}
+{
+  "created_at": "2026-09-11T11:13:49Z",
+  "login": "rrtoledo",
+  "body": "Should we add that the construction is only secure if enough full rounds surrounds the partial rounds?",
+  "length": 102,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r3988584006"
+}
+{
+  "created_at": "2026-09-11T11:14:05Z",
+  "login": "rrtoledo",
+  "body": "Should we say that the higher number of Rf for midnight was chosen to use to the full extent their optimizations / custom gates and not for security (which is guaranteed by Rf >= 56)?",
+  "length": 183,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r3988585915"
+}
+{
+  "created_at": "2026-09-11T12:13:32Z",
+  "login": "ch1bo",
+  "body": "This should work fine for Leios. We just need to remember (and ideally specify in [CIP-164](https://github.com/cardano-foundation/CIPs/blob/master/CIP-0164/README.md), that the `block_transaction` is hashed and thus endorsed by Leios - *not* the `mempool_transaction`. In fact, it makes our life easier as we don't need to transmit validity via endorser blocks.\n\nThe same applies for [CIP-178](https://github.com/cardano-foundation/CIPs/pull/964): the validity must be part of the preimage.",
+  "length": 490,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1262#discussion_r3988997710"
+}
+{
+  "created_at": "2026-09-11T12:22:06Z",
+  "login": "ch1bo",
+  "body": "Should: Signal the alternative as \"deprecated\" somehow and add it to the path to active\n\nMaybe put a deprecation notice as a comment on the Dijkstra CDDL?\n\nI also noticed that no transaction creation library (e.g. [`cardano-api`](https://github.com/IntersectMBO/cardano-api) or [`cardano-serialization-lib`](https://github.com/emurgo/cardano-serialization-lib)) is on the path to active.\n\nMaybe we should add: open issues with transaction creation libraries to drop `isValid` flag once deprecation is active (after PV12)\n\n",
+  "length": 522,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1262#discussion_r3989061266"
+}
+{
+  "created_at": "2026-09-11T12:23:09Z",
+  "login": "ch1bo",
+  "body": "Leios is aware 👍",
+  "length": 16,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1261#discussion_r3989069116"
+}
+{
+  "created_at": "2026-09-11T18:28:44Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Transaction friction in minUTxO implementation\r\n```\r\nI would set a goal for the upcoming CIP meeting (at the latest) to confirm a more concise title & will make an attempt here.  The current phrase has an excellent narrative of the present problem but we need more of a \"headline\" to attract broad review: it's not (and usually isn't) just about the number of characters.\r\n* The term `current` is never applicable to CIPs and CPSs, which last forever.\r\n* I don't think there's any point avoiding the word `friction` since it's used practically everywhere in the document.  (I would prefer a more literal term but all synonyms used in software development are generally other metaphors.)\r\n* Please correct me if I'm wrong but the `application` friction is from transaction handling and therefore this term is redundant to `transaction`.\r\n* My understanding is that minUTxO is not a \"parameter\" that would be quoted like `minUTxO` and so we are talking about a concept rather than a literal value: and so it's proper to leave it unquoted as you already have.\r\n\r\nAccording to usual review workflow I'm trying out this revised title in the PR itself so we can get a better view of how it might work (or not) and of course we'll keep trying updates @nhenin @polinavino @willjgould according to your own view.",
+  "length": 1325,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1268#discussion_r3992247658"
+}
+{
+  "created_at": "2026-09-12T15:32:18Z",
+  "login": "lehins",
+  "body": "This CIP does not address this point. In fact it makes things even worse.\nWith this CIP CC members will always rely on DReps voting first, before any one of them will chime in, because this CIP removes responsibility to review proposals. Casting a vote is not the hard part, it's only a matter of submission a single transaction. Reviewing proposals and making decision on how vote is the CC members' job.",
+  "length": 405,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996679071"
+}
+{
+  "created_at": "2026-09-12T15:32:58Z",
+  "login": "lehins",
+  "body": "With this CIP, CC rejections will still arrive late, probably even later.",
+  "length": 73,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996680496"
+}
+{
+  "created_at": "2026-09-12T15:35:53Z",
+  "login": "lehins",
+  "body": "I believe this is the reason why CC members vote late, because they want to see if there is interest in the community on the proposal before they waste their time reviewing a proposal. Which is totally sensible. So, I don't believe there is this \"False urgency\". Most importantly, this CIP make this so much worse, because CC members will not have any urgency to evaluate proposals, until one CC member votes \"No\", at which point every CC member will be under real sense of urgency!\n",
+  "length": 483,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996687518"
+}
+{
+  "created_at": "2026-09-12T15:41:00Z",
+  "login": "lehins",
+  "body": "> The active-approval model makes the \"CC members must be compensated\" argument seem self-evident, because their workload is indeed real and ongoing. \n\nSame argument can be made for DReps. So, if we apply this \"optimistic\" solution to DReps as well, then what is the point of having governance?",
+  "length": 294,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996699914"
+}
+{
+  "created_at": "2026-09-12T15:45:20Z",
+  "login": "lehins",
+  "body": "Presumably CC members have another stream if income that stems from Cardano. So, it is in their interest to make sure sustainability of Cardano.\nIf CC members do not have any income from Cardano, then they must be doing it for fun, because I can't see any other reasons why someone would volunteer to become a member of any committee.\n",
+  "length": 335,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996714401"
+}
+{
+  "created_at": "2026-09-12T15:51:33Z",
+  "login": "lehins",
+  "body": "How do you distinguish such action between malicious and a legitimate last minute vote? If a CC member is in danger of being viewed as malicious then such last minute vote will not happen, despite that it might be necessary.\nSo, this is not a reasonable alternative, in my opinion.",
+  "length": 281,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996735264"
+}
+{
+  "created_at": "2026-09-12T15:57:45Z",
+  "login": "lehins",
+  "body": "All of the current and future CC members will need to be 100% onboard with this change to governance, because if any of the CC members disagrees with this CIP, then they can deliberately always vote No first, which will take us back to the system we have today, but puts a negative view on all proposals, because a CC member voted No.\n\n",
+  "length": 336,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996750497"
+}
+{
+  "created_at": "2026-09-12T16:07:13Z",
+  "login": "lehins",
+  "body": "This solution does not completely address the collusion behavior.\n\nEither disguised or clearly malicious proposal can sit there for `minEpochsLiveGA` number of epochs, while colluded DReps wait before voting on it right before the end of the last epoch in this perios, putting into a ratified state last moment, hence guaranteeing its enactment one epoch later. Since colluded votes were submitted right at the end of the epoch, it would give no time to CC members to act.\n\nThe reason why I say it does not completely address, because it is based on the assumption that CC members will **review all proposals**. But, if there are no votes by DReps throughout the `minEpochsLiveGA` period, then CC members might not even look at such proposal, until it is already too late.\nOn the other hand if we expect CC members to **review all proposals** as they come in, then what is the point of this proposal? Voting is the easy part, it is reviewing that takes time.",
+  "length": 958,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996775788"
+}
+{
+  "created_at": "2026-09-12T16:37:30Z",
+  "login": "rphair",
+  "body": "another example: material that will likely soon go out of date in the current section [Why one standard is realistic](https://github.com/ptrdsh/CIPs/tree/54a0e5f39cecb8a4eb36747fe0af07d2f5fa8207/CPS-stables#why-one-standard-is-realistic) which could be rewritten with date stamps so it will still be truthful even as the feature sets of the tabulated implementations are further developed.",
+  "length": 389,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3996865476"
+}
+{
+  "created_at": "2026-09-12T16:44:49Z",
+  "login": "lehins",
+  "body": "> Optimistic Constitutionality preserves this role while making it reactive rather than proactive.\n\nI think this is the fundamental flaw of the whole proposal.\n\nBoth reactive and proactive expect CC members to review proposals. However, if we do not require CC members to vote, we do not get the guarantee that the proposal was reviewed.\n\nToday if a CC member voted \"yes\" on a proposal, which is clearly unconstitutional, it would give solid grounds for the community to evict such CC member. But, with reactive approach, if no CC member acts on such proposal then who is at fault? Do we boot the whole Constitutional Committee for negligence?\n\nMost importantly, this proposal reduces the duty of CC members, which is exactly the goal of this CIP, but that is, in my opinion, what will make the whole Cardano Governance worse.",
+  "length": 826,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1164#discussion_r3996885924"
+}
+{
+  "created_at": "2026-09-12T16:58:26Z",
+  "login": "rphair",
+  "body": "I can further see that the practical part of the problem definition (\"Requirements\") is ([currently](https://github.com/ptrdsh/CIPs/tree/54a0e5f39cecb8a4eb36747fe0af07d2f5fa8207/CPS-stables#requirements)) housed in a feature table with a list of compliance deficiencies that are present <ins>now</ins> but are detailed & temporal enough that they could go out of date in any passing week.\r\n\r\nIf what @colll78 is suggesting in https://github.com/cardano-foundation/CIPs/pull/1266#issuecomment-5647120839 is not more generally true about these compliance features being better documented in the substandards themselves, could the CPS at least be rewritten so:\r\n* the ongoing compliance & compatibility directives for \"solving\" CIPs be here in this CPS\r\n* the mutable data of substandard compliance reviews be put in a repository controllable by the people who are doing these assessments... like https://github.com/cardano-foundation/cip113-programmable-tokens-platform (cc @nemo83 @Kammerlo)?",
+  "length": 991,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3996919342"
+}
+{
+  "created_at": "2026-09-12T17:56:30Z",
+  "login": "rphair",
+  "body": "p.s. @ptrdsh I don't want it to sound like there should be **no** contemporary information in a CPS — especially since we should have problem statements that are eventually declared `Solved` as we would hope to achieve from a _current_ point of view — only that the focus should be on aspects of compliance & interoperability of _long term relevance_ rather than particular shortcomings at a particular time. 🙏",
+  "length": 410,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#discussion_r3997066605"
+}
+{
+  "created_at": "2026-09-14T16:46:20Z",
+  "login": "nhenin",
+  "body": "Thanks @rphair. I agree with shortening the title and removing “current”. How about:\r\n\r\n**Application and transaction friction in minUTxO implementation**\r\n\r\nI would retain “application” because some consequences affect the application’s business flow: for example, a token sender must supply ada that the recipient subsequently controls, or switch to a recipient-funded claim flow. Keeping that term makes this dimension visible alongside transaction construction.\r\n",
+  "length": 467,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1268#discussion_r4007449712"
+}
+{
+  "created_at": "2026-09-14T17:20:52Z",
+  "login": "rphair",
+  "body": "Thanks for that & I don't think the usual goal of short titles would justify the coherence lost in abbreviating `Transaction` as `Tx`.  I'll update the PR title as such & if we get more feedback @ the meeting tomorrow I'll update it... in the meantime feel free to commit this:\r\n```suggestion\r\nTitle: Application and transaction friction in minUTxO implementation\r\n```\r\nIn case this also comes up, I should also say I first thought `friction from minUTxO` might be sufficient & then noted (again, correct me if I'm wrong) that the problem isn't with a minimum UTxO value itself but in the way this minimum is implemented.",
+  "length": 621,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1268#discussion_r4007725889"
+}
+{
+  "created_at": "2026-09-15T11:12:34Z",
+  "login": "perturbing",
+  "body": "```suggestion\n```",
+  "length": 17,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1194#discussion_r4014920558"
+}
+{
+  "created_at": "2026-09-15T11:12:42Z",
+  "login": "perturbing",
+  "body": "```suggestion\n```",
+  "length": 17,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1194#discussion_r4014921581"
+}
+{
+  "created_at": "2026-09-15T11:12:50Z",
+  "login": "perturbing",
+  "body": "```suggestion\n```",
+  "length": 17,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1194#discussion_r4014922571"
+}
+{
+  "created_at": "2026-09-15T11:14:20Z",
+  "login": "perturbing",
+  "body": "```suggestion\n```",
+  "length": 17,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1194#discussion_r4014935140"
+}
+{
+  "created_at": "2026-09-15T15:31:13Z",
+  "login": "Ryun1",
+  "body": "```suggestion\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1263\n```",
+  "length": 89,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4017366096"
+}
+{
+  "created_at": "2026-09-15T15:34:07Z",
+  "login": "rphair",
+  "body": "@Ryun1 I wonder why the validator didn't flag that... 🤔😁",
+  "length": 56,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4017397078"
+}
+{
+  "created_at": "2026-09-15T15:36:38Z",
+  "login": "Ryun1",
+  "body": "yeah it should have caught that 😮‍💨 ",
+  "length": 36,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4017424359"
+}
+{
+  "created_at": "2026-09-15T20:18:15Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 199\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4019829033"
+}
+{
+  "created_at": "2026-09-15T20:29:03Z",
+  "login": "rphair",
+  "body": "Title declared OK all around at the CIP meeting today.",
+  "length": 54,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4019916138"
+}
+{
+  "created_at": "2026-09-15T20:30:20Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 200\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4019926398"
+}
+{
+  "created_at": "2026-09-15T20:38:09Z",
+  "login": "zliu41",
+  "body": "> I guess in this case it is because the result of this builtin is a list\r\n\r\nYes, that's exactly the reason.",
+  "length": 108,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1238#discussion_r4019988890"
+}
+{
+  "created_at": "2026-09-15T20:41:28Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: 35\n```",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1114#discussion_r4020015774"
+}
+{
+  "created_at": "2026-09-15T22:15:41Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: 37\n```",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1268#discussion_r4020687654"
+}
+{
+  "created_at": "2026-09-16T01:55:01Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: 36\n```",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4021814149"
+}
+{
+  "created_at": "2026-09-16T20:46:40Z",
+  "login": "rphair",
+  "body": "Around here (not sure of the order) you can also add `Solution To:` your CPS (like I think I remember seeing in your upstream version).  (**p.s.** this was just an editorial note & general reminder for us to add this when ready)",
+  "length": 228,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4030616893"
+}
+{
+  "created_at": "2026-09-16T20:46:45Z",
+  "login": "rphair",
+  "body": "We should make a mental note to add the CIP tag into this label (when it's confirmed, probably about 2 weeks from today) and maybe shorten the label if possible since it appears horizontally — with any other labels — in most contexts.",
+  "length": 234,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4030617566"
+}
+{
+  "created_at": "2026-09-16T20:50:50Z",
+  "login": "rphair",
+  "body": "```suggestion\n```\nMost simply: this should be removed because footnotes generate no markup in source order... so this appears just as a blank section.\n\nIF items used as footnotes also need to be visible with arbitrary markup as a reference list, that's possible as discussed in another document here (https://github.com/cardano-foundation/CIPs/pull/1242#pullrequestreview-4910250239) but I think it looks much better the way you have... and most readers will correctly assume that these references are notes on considerable methods.",
+  "length": 532,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4030653465"
+}
+{
+  "created_at": "2026-09-16T20:58:34Z",
+  "login": "rphair",
+  "body": "There have been a lot of editorial comments in this repository indicating why TOCs are obsolete in CIPs.  I would really suggest not using one because it's generated automatically by both GitHub (where the \"outline\" button is impossible to un-see once you notice it) and on `cips.cardano.org` where it appears automatically in the sidebar.\r\n\r\nThese things are notorious for going out of date after even a tiny bit of maintenance in the document — and sometimes even before initial merge — and since they can only cause problems I've argued for their categorical removal although we've honoured author preference about these things in every case.",
+  "length": 645,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4030719436"
+}
+{
+  "created_at": "2026-09-16T21:01:48Z",
+  "login": "rphair",
+  "body": "These (including the following section) however are not automatically generated by anything and seem very helpful to include in such a big document... but they may be stripped or mangled downstream by `cips.cardano.org` since they're not a recognisable exemption to its Markdown processing.\r\n\r\nTherefore they have to be moved into the _Abstract_ where they will be considered part of the markup of a usual CIP document section & passed through transparently: we have collapsible sections in other documents that work this way (notably CIP-1694).\r\n\r\nAlso: if all figures or tables happen to fall in a single CIP section (relavant just to Specification, etc.) then these should be moved into _that_ section as more relevant than the _Abstract_.",
+  "length": 742,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4030744370"
+}
+{
+  "created_at": "2026-09-16T21:04:35Z",
+  "login": "rphair",
+  "body": "```suggestion\n```\nLikewise to https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4030653465 this heading should be removed since the footnotes render at the bottom rather than here, causing an empty section in the markup.\n* The fact that footnotes should be referenced as \"method note\" is even more understood here because of your statement earlier in _References_ that \"Footnote markers throughout this document carry method notes on individual measurements.\"",
+  "length": 474,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4030766385"
+}
+{
+  "created_at": "2026-09-17T07:44:31Z",
+  "login": "willjgould",
+  "body": "I have no opinion on this, it was added by request and AI use made it effortless, so I'll happily remove it.",
+  "length": 108,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4034364165"
+}
+{
+  "created_at": "2026-09-17T10:30:13Z",
+  "login": "will-break-it",
+  "body": "Applied in dd636f4 — heading removed, the footnotes render at the bottom as you describe. Thanks for the pointer to #1242 as well; the plain footnote form reads better here, so I kept it.",
+  "length": 187,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4035765155"
+}
+{
+  "created_at": "2026-09-17T10:30:14Z",
+  "login": "will-break-it",
+  "body": "Applied in d2ef485, along with the two sibling points: the hand-written table of contents is gone, and the figure/table indexes now use `<summary><strong>…</strong></summary>` following CIP-1694, so they stay part of the Abstract markup rather than reading as their own sections.",
+  "length": 279,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4035765445"
+}
+{
+  "created_at": "2026-09-17T10:30:16Z",
+  "login": "will-break-it",
+  "body": "Not an oversight: `validate-cip.py` requires a `CPS-NNNN[?]` label with four digits under `Solution To`, and rejects both `CPS-?` and a plain pull request URL, so the field cannot be valid until the CPS has a number. The upstream copy you saw uses a relative link between the two documents, which the validator does not accept here either. In the meantime the preamble carries `CPS PR: https://github.com/cardano-foundation/CIPs/pull/1270` under `Discussions`. Once triage assigns the numbers I will add `Solution To: CPS-NNNN?` pointing at #1270 and update the CPS `Proposed Solutions` label to `CIP-NNNN?`, which also covers your note about shortening it.",
+  "length": 657,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4035765738"
+}
+{
+  "created_at": "2026-09-17T19:38:10Z",
+  "login": "rphair",
+  "body": "Fixed in https://github.com/cardano-foundation/CIPs/pull/1271/changes/d2ef4859ada962581a3463736d8eda2487ad0b74.",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4040759474"
+}
+{
+  "created_at": "2026-09-17T19:39:01Z",
+  "login": "rphair",
+  "body": "Fixed in https://github.com/cardano-foundation/CIPs/pull/1271/changes/d2ef4859ada962581a3463736d8eda2487ad0b74.",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4040765496"
+}
+{
+  "created_at": "2026-09-17T19:40:00Z",
+  "login": "rphair",
+  "body": "Fixed in https://github.com/cardano-foundation/CIPs/pull/1271/changes/d2ef4859ada962581a3463736d8eda2487ad0b74.",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4040772882"
+}
+{
+  "created_at": "2026-09-17T19:44:08Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1265/changes/846667e34acf8d6c9709be06ffed61659896b439.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4040808855"
+}
+{
+  "created_at": "2026-09-17T19:45:11Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1265/changes/1f1a393eb75acd0aff54ead40a9a46a574b78d5e.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4040817406"
+}
+{
+  "created_at": "2026-09-17T19:50:34Z",
+  "login": "rphair",
+  "body": "Since the term `Transaction` has been kept in the latest edited title I'll assume that's what we'll use going forward (cc @willjgould @polinavino @fallen-icarus) and I do think that keeps the proper scope in mind: rather than some readers wondering what kid of \"urgency\" the CIP might be talking about... so I'm updating the PR title to be the same as the current `Transaction Urgency Signalling On Linear Leios`.",
+  "length": 413,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4040859989"
+}
+{
+  "created_at": "2026-09-18T22:00:44Z",
+  "login": "yHSJ",
+  "body": "I don't believe this is truly an open question. Consensus is already being achieved among node implementations; Dingo and Gerolamo have both produced blocks using the minor version as the software identifier and Amaru plans to do the same.\n\nAny CIP that \"solves\" this CPS, should use the minor version as the lowest level of node identification standards. Later, a CIP could be layered on top of that to introduce marker transactions, if necessary, but the CIP should meet the node implementations where they are, instead of forcing them to do something new.",
+  "length": 558,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4051032813"
+}
+{
+  "created_at": "2026-09-20T15:02:19Z",
+  "login": "fallen-icarus",
+  "body": "Why is resource exhaustion and denial of service out of scope? I don't see how a decentralized pub/sub network can be taken seriously *without* them.",
+  "length": 149,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4057243423"
+}
+{
+  "created_at": "2026-09-21T03:38:11Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### Related work\r\n\r\n***Block markers, draft CIP-0180, and CPS discussion***\r\n```\r\np.s. I feel this header is going to change several times (and maybe after this document is merged) so this would ensure the deep link to this section doesn't keep getting broken.  (Italics rather than an H4 / `####` would avoid adding a redundant point to the generated outline.)",
+  "length": 376,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1275#discussion_r4059098493"
+}
+{
+  "created_at": "2026-09-23T14:56:52Z",
+  "login": "will-break-it",
+  "body": "Fair challenge. The text was too blunt and I've reworded it.\n\nFlooding through the admission path is handled. The gate decides who is allowed to ask for a link at all, and the serving cap limits how many incoming links a node accepts per epoch. We size that cap assuming every adversarial identity dials every peer it is eligible for, and we measured what a flooder actually gets against it.\n\nWhat stays out of scope is everything that doesn't go through that path: packet floods, amplification, work wasted verifying junk, and spam through message rate or payload size. Rate and size limits aren't defined yet and are on the Path to Active list.\n\nSo it isn't that DoS doesn't matter. Only part of it is covered so far, and I didn't want to claim more than that.\n",
+  "length": 763,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4083872627"
+}
+{
+  "created_at": "2026-09-24T22:46:10Z",
+  "login": "yHSJ",
+  "body": "The entries here are placeholders, as an example. They would the `maintainers` field populated. I would leave that to the discretion of Blink Labs (@wolf31o2) and Harmonic Labs (@michele-nuzi).\n\nI would suggest that we get those populated before merge, to avoid the need for them to submit their own PRs.",
+  "length": 304,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4099238703"
+}
+{
+  "created_at": "2026-09-25T12:39:21Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n```cddl\nmetadata = {\n  1695 => record\n}\n\nrecord = {\n  0 => 1,                       ; format version\n  1 => credential,              ; the answering stake credential\n  2 => [+ answer],              ; one or more answers\n  * uint => any                 ; later optional fields; readers ignore them\n}\n\ncredential    = [0, bytes .size 28]          ; stake key hash\nanswer        = [gov_action_id, choice]\ngov_action_id = [bytes .size 32, uint .size 2]   ; transaction hash, index\nchoice        = 0 / 1 / 2                    ; 0 = No, 1 = Yes, 2 = Abstain\n```\n```",
+  "length": 574,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104558896"
+}
+{
+  "created_at": "2026-09-25T12:40:21Z",
+  "login": "Crypto2099",
+  "body": "Is there an assumption that a later version (Version 2?) of this specification will expand the metadata to account for script-based accounts?",
+  "length": 141,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104566353"
+}
+{
+  "created_at": "2026-09-25T12:43:05Z",
+  "login": "Crypto2099",
+  "body": "Many indexers do not return the raw transaction data and instead only return the details/metadata of a given transaction, what is the proposed solution to validating the signatures present on the transaction if simply relying on the `required_signers` portion of the transaction body? This also precludes the ability to use script-based signing in the future as script witnesses (particularly native scripts) get included in a separate witness block. Maybe be better to consider including the signature from the specified key directly in the metadata itself via a structural reorganization.",
+  "length": 590,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104587028"
+}
+{
+  "created_at": "2026-09-25T12:46:09Z",
+  "login": "Crypto2099",
+  "body": "It could be suggested that the transaction submitting the records must have an invalid_hereafter value less than or equal to the earliest expiration date of a governance action referenced. Currently this seems to operate on a \"trust me bro\" scenario and there could be wiggle room to say that \"I submitted the transaction before it expired\".",
+  "length": 341,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104610403"
+}
+{
+  "created_at": "2026-09-25T12:48:25Z",
+  "login": "Crypto2099",
+  "body": "This paragraph is a bit unclear, when we say \"submitting the action\" is that to say that the stake key must have been registered at-or-before the submission of the governance action and must remain registered until the action resolves? Or simply that the \"voting\" stake key must be registered at the time of voting and then remain registered for the life of the governance action?",
+  "length": 380,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104627349"
+}
+{
+  "created_at": "2026-09-25T12:54:03Z",
+  "login": "Crypto2099",
+  "body": "May be helpful to share transaction hashes here rather than simply a date.",
+  "length": 74,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104670869"
+}
+{
+  "created_at": "2026-09-25T13:12:45Z",
+  "login": "Crypto2099",
+  "body": "is it possible to add somewhere within the spec an example of a payload specification where a registered implementation could add something like a semver value and how downstream consumers would consume this registry to properly decode them?",
+  "length": 241,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4104821945"
+}
+{
+  "created_at": "2026-09-25T13:14:16Z",
+  "login": "Crypto2099",
+  "body": "Note I see from the schema below that this is intended just to be a link? Is the link expected to be a JSON document or some other machine-readable format?",
+  "length": 155,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4104838946"
+}
+{
+  "created_at": "2026-09-25T13:21:17Z",
+  "login": "GS1973",
+  "body": "Adopted: the schema now starts with `metadata = { 1695 => record }`. Thanks.",
+  "length": 76,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104901226"
+}
+{
+  "created_at": "2026-09-25T13:21:19Z",
+  "login": "GS1973",
+  "body": "Yes, credential tag `1` is reserved for that. A later version could accept native-script credentials proven as in CIP-179 (`required_signers` listing key hashes that satisfy the script); a reader would then also need the script itself. Plutus-script credentials have no proof path without a redeemer. I made this explicit in the Rationale.",
+  "length": 339,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104901425"
+}
+{
+  "created_at": "2026-09-25T13:21:20Z",
+  "login": "GS1973",
+  "body": "The ledger does the signature check: a transaction listing a key hash in `required_signers` is only accepted with a valid signature by that key. A reader therefore never verifies a signature; it only needs `required_signers`, which is part of the transaction body, not of the witness set (in db-sync: `extra_key_witness`, next to `tx_metadata`). A signature in the metadata would move ed25519 verification into every tool, need its own replay protection, and add about 100 bytes per record. For native scripts I agree that `required_signers` alone is not enough, since the script is needed too; that is why version 1 leaves scripts out. I added a paragraph on this to the Rationale.",
+  "length": 682,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104901608"
+}
+{
+  "created_at": "2026-09-25T13:21:22Z",
+  "login": "GS1973",
+  "body": "It does not rest on trust: rule 2 counts an answer by the block that carries it, not by any time the submitter states, so an answer in a block after the closing time never counts. I added a SHOULD for tools to set `invalid_hereafter` no later than the earliest closing time among the referenced actions (the reference implementation does), so the ledger refuses a late answer before any fee is spent.",
+  "length": 400,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104901812"
+}
+{
+  "created_at": "2026-09-25T13:21:23Z",
+  "login": "GS1973",
+  "body": "The first: registered before the action was submitted (in the ledger state the proposal transaction was applied to), and continuously registered from then until the action closes. A key registered after the submission cannot answer on it. Rule 3 is reworded.",
+  "length": 258,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104902005"
+}
+{
+  "created_at": "2026-09-25T13:21:25Z",
+  "login": "GS1973",
+  "body": "Added the transaction hashes of that day.",
+  "length": 41,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4104902234"
+}
+{
+  "created_at": "2026-09-25T15:30:36Z",
+  "login": "yHSJ",
+  "body": "I could absolutely provide a basic example of a payload (6 bits for major version, 8 bits for minor version, 8 bits for patch, for example).\r\n\r\nI have intentionally left the field in the JSON schema vague simply because I am not certain what it would look like. We are rapidly approaching the time to decide the payload for Amaru, and once that is done I will have a better idea of how we should communicate the schemas here.\r\n\r\nBut, almost certainly not JSON. JSON is not really what I would reach for to describe a bit layout.",
+  "length": 528,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4106054973"
+}
+{
+  "created_at": "2026-09-25T18:12:05Z",
+  "login": "Crypto2099",
+  "body": "I think the SHOULD guidance here is the right shape. It helps tooling providers help users from wasting tx fees on a vote that will ultimately not be counted.",
+  "length": 158,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4107339497"
+}
+{
+  "created_at": "2026-09-25T18:19:02Z",
+  "login": "Crypto2099",
+  "body": "Yeah, I'm more interested in how a downstream agent will be able to parse this data to get something meaningful out of those middle bits in a consistent fashion. I can parse the registry to understand that PMV 01...69 = Dingo, but if the middle bits are not easily machine deciphered then the usefulness of those bits is limited in realistic utility. A simple JSON/YAML/whatever mapping of: XYZ = 1.2.3 is fine, but I'd rather define it than leave it up to \"everyone comes up with their own solution and we might as well not have a standard again\"",
+  "length": 547,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4107394247"
+}
+{
+  "created_at": "2026-09-25T19:22:40Z",
+  "login": "yHSJ",
+  "body": "I actually think the *benefit* of this standard is that it leaves several bits for each implementation to do with as they wish. Yes, it is important that those bytes are easily deciphered. But, not every node using the same versioning scheme.\r\n\r\nFor example, Amaru's latest release is: [`10.11.20260925^beta`](https://github.com/pragma-org/amaru/releases/tag/v10.11.20260925). That is NOT semver, but it shows minimum protocol version, maximum protocol version, and release date. Another implementation may have experimental features that an operator can optionally enable. They could easily communicate that with those bits.\r\n\r\nMost importantly, regardless of the payload, a downstream observer can see the distribution of nodes across produced blocks.",
+  "length": 753,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4107897607"
+}
+{
+  "created_at": "2026-09-25T20:38:36Z",
+  "login": "Crypto2099",
+  "body": "> Only urgent transactions can enter Ranking Blocks.\n\nI do not understand this opening line whatsoever. This seems to completely waste the \"benefits\" of Leios by forcing everyone into a higher, dynamic-fee market rather than deterministic predictability that Cardano has long been known for.\n\nI could understand if it was phrased such that \"Urgent transactions will be prioritized into Ranking Blocks\" but reserving that space entirely for people willing to pay more just seems... icky and counter-intuitive to everything that we've been building on Cardano over the past 9 years.",
+  "length": 580,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4108436508"
+}
+{
+  "created_at": "2026-09-25T20:42:21Z",
+  "login": "Crypto2099",
+  "body": "Why? What is the point of leaving this capacity and forcing a poor UX?",
+  "length": 70,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4108462115"
+}
+{
+  "created_at": "2026-09-25T20:43:31Z",
+  "login": "Crypto2099",
+  "body": "What happens if I've created a standard, deterministic transaction and all of a sudden the \"network\" decides that the \"standard lane\" should be more expensive? My transaction gets silently dropped from the mempool? Does it linger until the prices come down?",
+  "length": 257,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4108469803"
+}
+{
+  "created_at": "2026-09-25T23:23:41Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nthis proposal does not prevent it. Before script execution, the node could still\n```",
+  "length": 98,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4109341043"
+}
+{
+  "created_at": "2026-09-26T00:59:11Z",
+  "login": "rphair",
+  "body": "```suggestion\nDiscussions:\n  - Plutus issue: https://github.com/IntersectMBO/plutus/issues/7368\n  - Original PR: https://github.com/cardano-foundation/CIPs/pull/1278\n```\nYAML parsing here still considers these labels single terms even when they contain white space.",
+  "length": 265,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4109643201"
+}
+{
+  "created_at": "2026-09-26T01:04:00Z",
+  "login": "rphair",
+  "body": "These footnotes look & work fine the way you have them: but since they appear in a section together at the end (without their original context material) for readability you could also include some document titles or other information instead of just the bare URLs.",
+  "length": 264,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4109656814"
+}
+{
+  "created_at": "2026-09-26T01:09:03Z",
+  "login": "rphair",
+  "body": "Apologies for not being competent in this field, but can we double-check the syntax?  Is this intended to be a bar over `x ⟶ error`?  If so, the typography isn't clear enough & would recommend using [GitHub MathJax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) here (and then also in the step further below).  FYI this maths syntax is supported on `cips.cardano.org` as well as GitHub.",
+  "length": 464,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4109671637"
+}
+{
+  "created_at": "2026-09-26T01:49:54Z",
+  "login": "rphair",
+  "body": "@GS1973 the verification data as @Crypto2099 requested is helpful, but it's too much information for the concise list of _Acceptance Criteria_ and [doesn't format well there](https://github.com/GS1973/CIPs/tree/3ea9a43504f604ebd498865f68ffc786db2b5e53/CIP-holder-answers#acceptance-criteria).  Could you move this into a short _Appendix_ or perhaps as a \"real world example\" in the _Specification_?",
+  "length": 398,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4109786067"
+}
+{
+  "created_at": "2026-09-26T07:12:30Z",
+  "login": "GS1973",
+  "body": "Done: the list is now a table in an Appendix, and the Specification has a new subsection, *A record on mainnet*, that works out one of those transactions (its metadata, `required_signers`, why each answer counts) and one changed answer.",
+  "length": 236,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4110549659"
+}
+{
+  "created_at": "2026-09-26T19:18:37Z",
+  "login": "rphair",
+  "body": "@GS1973 - looks great!",
+  "length": 22,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4112467347"
+}
+{
+  "created_at": "2026-09-28T09:38:57Z",
+  "login": "willjgould",
+  "body": "If we don't apply the restriction, we open up an incentive for bribery. With the CIP as it is, the premium portion of the fee goes to the treasury, so block producers would favour bribes which offer them direct payment. Since RB access control would not be ledger enforceable, users could bribe block producers to include them in an RB for less than the stated price.\r\n\r\n> by forcing everyone into a higher, dynamic-fee market\r\n\r\nIn order for the fee to start rising above the minimum, RBs must be at least half full (in order for the urgent price to rise), or EBs must be at least 75% full (in order for the standard price to rise).\r\n\r\n> rather than deterministic predictability that Cardano has long been known for\r\n\r\nI just want to clarify that the only piece of determinism we lose here is fee certainty (and consequently the amount expected in the refund account's balance) at transaction construction. Additionally, if this certainty is required for a particular use case, the transaction can omit the refund account, and all fees will be collected.\r\n\r\n> This seems like yet another arbitrary attempt to shoehorn dynamic/tiered fee structures to a system that's shown no real need for them historically and certainly not in the face a multiple orders-of-magnitude increase in capacity\r\n\r\nThe SundaeSwap launch day congestion saturated Praos block capacity, which means that a similar event may exceed RB capacity under linear Leios, although the excess would be handled by EBs. This CIP enables users with the most urgent transactions to purchase RB eligibility via the urgent lane in future congestion scenarios.",
+  "length": 1619,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4120638030"
+}
+{
+  "created_at": "2026-09-28T09:39:03Z",
+  "login": "willjgould",
+  "body": "As above, if we don't apply the restriction, we open up an incentive for bribery. In the CIP, the premium portion of the fee goes to the treasury, so block producers would favour bribes which offer them direct payment. Since RB access control would not be ledger enforceable, users could bribe block producers to include them in an RB for less than the stated price.\r\n\r\nWould you be able to elaborate a bit on what you mean by poor UX?",
+  "length": 435,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4120639089"
+}
+{
+  "created_at": "2026-09-28T09:39:08Z",
+  "login": "willjgould",
+  "body": "That's node policy, but yes, under the CIP's recommendations, your transaction gets dropped from the mempool because otherwise it'll be taking up space.\r\n\r\nThe solution is to post the maximum fee you're willing to offer for a given transaction. This is one of the reasons for the refund mechanism: to return to you the headroom that wasn't used.\r\n\r\nI should also note here that the standard lane price will only increase above the minimum once EBs are being filled to the 75% level.",
+  "length": 482,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4120639774"
+}
+{
+  "created_at": "2026-09-28T10:15:09Z",
+  "login": "basetunnel",
+  "body": "Thanks, updated.",
+  "length": 16,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4120981555"
+}
+{
+  "created_at": "2026-09-28T10:26:05Z",
+  "login": "basetunnel",
+  "body": "Thanks, updated. Does this look better?",
+  "length": 39,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4121075650"
+}
+{
+  "created_at": "2026-09-28T21:57:38Z",
+  "login": "rphair",
+  "body": "It does look more reader-friendly... _and_ improves the SEO for your document 🤓",
+  "length": 79,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4127408925"
+}
+{
+  "created_at": "2026-09-29T00:04:26Z",
+  "login": "Crypto2099",
+  "body": "> The SundaeSwap launch day congestion saturated Praos block capacity, which means that a similar event may exceed RB capacity under linear Leios\r\n\r\nIf Leios can't solve for the level of demand that the SundaeSwap launch generated five years ago then it's already an exercise in futility as we'll potentially have the same demand and just introduce \"Gas Wars\" (#ThanksETH) as a \"solution\". This was a broken UX on Eth and every other blockchain that's ever introduced it, created horrible UX, and not solved a single problem.\r\n\r\n> If we don't apply the restriction, we open up an incentive for bribery. With the CIP as it is, the premium portion of the fee goes to the treasury, so block producers would favour bribes which offer them direct payment. Since RB access control would not be ledger enforceable, users could bribe block producers to include them in an RB for less than the stated price.\r\n\r\nThe incentive is precisely equal for bribery particularly BECAUSE the rewards do not go to the operator but to the Treasury (it should be the rewards pot and split amongst all delegators as @fallen-icarus mentioned elsewhere). Any block producer with an incentive to reorder transactions, whether now or in the post-Leios world, will continue to do so regardless of introducing tiered pricing.\r\n\r\n> I just want to clarify that the only piece of determinism we lose here is fee certainty (and consequently the amount expected in the refund account's balance) at transaction construction. Additionally, if this certainty is required for a particular use case, the transaction can omit the refund account, and all fees will be collected.\r\n\r\nYour team seems to be completely neglecting the fact that the \"tx cost predictability\" is a huge incentive for industrial/enterprise use cases that create regular transactions on a fixed schedule. See IndiaChain by the Trivolve team (https://x.com/trivolvetech/status/2100245997347881101) as one such use case, or the satellite geolocation data published by Elk Connect (https://x.com/Elkconnect_web3/status/2096884063101477079). These types of use cases cannot simply double their costs of publication because the blockchain is \"Above 75% capacity\". This is why I'm particularly opposed to introducing dynamic pricing to the \"standard\" lane. Your solution seems to imply that my only workaround is to simply bake an increased cost model into my business plan, making Cardano even less financially viable.\r\n\r\nCardano's lack of opportunistic block space packing (i.e. calling a block \"full\" because a smart contract or two simply requested the full execution budget or memory steps) has been its historic Achilles' Heel and it would be a much more fruitful use of time to figure that out rather than thinking simply charging more will somehow solve runaway success (i.e. sustained period of high demand) ",
+  "length": 2843,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4128254445"
+}
+{
+  "created_at": "2026-09-29T00:10:42Z",
+  "login": "Crypto2099",
+  "body": "As above, I don't believe you are removing any incentive for bribery to perform tx reordering attacks. So I'm going to cease entertaining that as a reasonable argument or justification for this CIP.\r\n\r\nWhy would we not optimistically pack all RBs with as many transactions as possible? \r\n\r\nThis CIP, as written, says that your choice is to either pay a 2x premium on fees to get access to a \"fast lane\" or you're functionally left with \"Cardano Praos\". The blockchain is currently hovering around 10-15% capacity usage right now. Leios is supposed to increase that capacity by several orders of magnitude. Having all of that capacity reserved for a handful of people who might be late in making a loan repayment and willing to pay more for their transaction to be flagged as \"urgent\" creates a poor UX for everyone not paying more. Thus, we'll be leaving that capacity on the floor and wondering why no one wants to use our blockchain.\r\n\r\nI'm okay with leaving some reserved capacity for an \"urgent\" fee tier to those who are willing to pay it, I think it's a mistake to reserve ALL RB space for that purpose, especially absent any evidence of demand for such a tier. This will IMO functionally just mean that everyone starts paying the \"urgent\" fee for every transaction and we end up right back where we started.",
+  "length": 1314,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4128287108"
+}
+{
+  "created_at": "2026-09-29T10:23:00Z",
+  "login": "willjgould",
+  "body": "> If Leios can't solve for the level of demand that the SundaeSwap launch generated five years ago\r\n\r\nApologies, I must have been unclear. \r\n\r\nWhen I said \"although the excess would be handled by EBs\", I meant that Leios would, indeed, more than satisfy an equivalent event (and by a lot).\r\n\r\nMy point is that _Ranking Blocks_ specifically will not carry all of the transactions, and the transactions will thus spill over to Endorser Blocks. That is precisely why this mechanism would be effective for improving the latency of urgent transactions in such a situation.\r\n\r\n> we'll potentially have the same demand and just introduce \"Gas Wars\"\r\n\r\nThis is quite explicitly what we're _not_ introducing. What we're introducing is not an auction, and it does not further enable an auction. It's _compatible_ with an auction, and auction mechanics might be a good solution when RBs are at maximum capacity (and is mentioned as an optional extension in the CIP, and declared out of scope), but this solution, as written, has nothing to do with auctions.\r\n\r\n> Any block producer with an incentive to reorder transactions, whether now or in the post-Leios world, will continue to do so regardless of introducing tiered pricing.\r\n\r\nOnly within a given block type. The block producer _cannot_ put transactions which do not pay the urgent fee into a Ranking Block due to ledger rules. That is why this approach mitigates bribery. \r\n\r\nThey can re-order bribing transactions within a given EB all they want, it won't decrease those transactions' latency. The way to decrease their latency, described by this CIP, is to put them in a transaction-carrying RB, which those bribing transactions are ineligible to enter unless they pay the urgent fee. This means that they'd be better off paying the urgent fee to gain eligibility to enter an RB than bribing the block producer. That's the mechanism of action with respect to bribery mitigation.\r\n\r\n> Your team seems to be completely neglecting the fact that the \"tx cost predictability\" is a huge incentive for industrial/enterprise use cases that create regular transactions on a fixed schedule.\r\n\r\nOn the contrary, cost predictability was one of the core factors we focused on. The price of the standard lane can only rise by a given percentage (~2%, at maximum, per block for the standard lane under the recommended parameters), it's deterministic, it's based on the chain history, and, most importantly, the amount of volume required until it kicks in (for the standard lane) at 75% of EB capacity is enormous. Consider that if today's usage is ~15% of Praos capacity (~90KB), and 75% of EB capacity (currently specified as 12MB as far as I'm aware) is 9MB, that means the price would only _begin_ to move with ~300x the current chain load, when calculating based on bytes.\r\n\r\nRough calculation: `4,500,000 / (0.15*90000)`, 4.5MB rather than 9MB because EBs will be included half as frequently as Praos blocks currently.\r\n\r\nThe purpose of the standard lane dynamic pricing is to encourage users whose transactions are less urgent to abstain during times of extreme chain load. If volume is at ~75% of capacity, it's quite possible that, not long after, it'll be at 100% of capacity. When capacity is entirely saturated, the only way to differentiate between urgent and non-urgent transactions is to ask the question: \"are you willing to pay the premium or will you abstain?\". The fact is, at capacity, someone loses out, whether or not dynamic pricing is a factor. By adding dynamic pricing, we shift the likelihood of loss onto less urgent transactions, whose losses are less severe than more urgent transactions, rather than leaving it up to chance.\r\n\r\nA publisher with a fixed schedule (depending on how precise the schedule needs to be) is exactly the kind of user who'd lose out from a saturated chain without the ability to signal their own urgency. If their schedule must be maintained precisely in order for their business to function, they'll be willing to pay whatever the current price is (note that they would not have that option without this CIP, meaning their business would _not_ be able to function at maximum capacity, other than by chance). If their schedule is more flexible, they'll abstain until the volume calms down.\r\n\r\n> Your solution seems to imply that my only workaround is to simply bake an increased cost model into my business plan\r\n\r\nThe conditions where your only viable course of action is to pay more fee are very specific:\r\n\r\n* Near saturated/saturated chain\r\n* Tight enough scheduling/urgency requirements that you _must_ submit your transaction now\r\n\r\nIf you remove dynamic pricing of the standard lane, your tight schedule is less likely to be adhered to because there'll be more \"competition\" to enter the chain at that time. Of course, you could pay for the urgent lane, but that'd be more expensive.\r\n\r\nIn other words: a business could either critically depend on precise schedule/fast inclusion and thus benefit from the CIP, _or_ not depend on precise schedule/fast inclusion and thus be unaffected by it, in the sense that if fast inclusion doesn't matter, they can wait for calmer traffic with no issue.",
+  "length": 5185,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4132302007"
+}
+{
+  "created_at": "2026-09-29T10:23:05Z",
+  "login": "willjgould",
+  "body": "> Why would we not optimistically pack all RBs with as many transactions as possible?\r\n\r\nBecause that'd mean there's a mechanism to have non-urgent-paying transactions in RBs, and we want to avoid that to avoid the bribery incentive, as discussed earlier. Since the ledger can't know about nodes' mempools, there's no way to prove that space taken up by standard transactions wasn't requested by urgent transactions.\r\n\r\n> This CIP, as written, says that your choice is to either pay a 2x premium on fees to get access to a \"fast lane\" or you're functionally left with \"Cardano Praos\".\r\n\r\nThat is incorrect. The CIP says that your choice is to offer the urgent fee (which will settle on min fee at current usage) and make your transaction eligible to be included in what we currently call a Praos block, and will be called a Ranking Block after Leios, or offer the standard fee (which, again, will be min fee at current usage, and all recorded historical usages) and only be eligible to be included in Leios blocks (EBs).\r\n\r\n> Leios is supposed to increase that capacity by several orders of magnitude. Having all of that capacity reserved...we'll be leaving that capacity on the floor...\r\n\r\nI just want to repeat this because it's important: the CIP does not gate the Leios capacity behind the urgent fee. The standard fee is what purchases Leios capacity.\r\n\r\n> This will IMO functionally just mean that everyone starts paying the \"urgent\" fee for every transaction and we end up right back where we started.\r\n\r\nCould you explain why that would mean everyone would pay the urgent fee for every transaction? At today's load, you're absolutely correct, but this has no impact on anything since the load is sufficiently low that there'll be no price movement, so I suspect that's not what you're referring to.",
+  "length": 1806,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4132302780"
+}
+{
+  "created_at": "2026-09-29T12:38:53Z",
+  "login": "Crypto2099",
+  "body": "The two-pronged promise of Leios was both increased blockchain capacity AND a massive increase to transaction finality (by way of the RB). We could have functionally created \"EBs\" (and their expanded blockchain capacity) with the chain as-is today by increasing block size alone with a simple governance action (the standard lane).\r\n\r\nVery few transactions are not \"urgent\" to the user issuing them at the time that they are sending them. If I am at Shake Shack trying to pay $5.93 to get my cheeseburger for lunch, I shouldn't need to be aware that there is an ICO event happening in Shanghai and so I should try to pay for my lunch in a few hours. Thus, by introducing this, we will functionally force everyone into the \"urgent\" lane.\r\n\r\nAs you already mentioned, at capacity, someone will miss out, whether that happens in the \"urgent tier\" or the \"standard tier\" makes no functional difference other than the amount they paid for their \"failed\" transaction.",
+  "length": 961,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4133532703"
+}
+{
+  "created_at": "2026-09-29T13:28:52Z",
+  "login": "Crypto2099",
+  "body": "> Could you explain why that would mean everyone would pay the urgent fee for every transaction? At today's load, you're absolutely correct, but this has no impact on anything since the load is sufficiently low that there'll be no price movement, so I suspect that's not what you're referring to.\r\n\r\nQuite simply this very quote highlights the sharp contrast between academics building mathematically functional models and people who have to actually create business use cases. The vast majority of applications are looking to obfuscate away the \"complexities\" of the underlying blockchain rather than introduce new ones.\r\n\r\nThis is the \"downstream\" impact that @colll78 and @fallen-icarus have hinted at and mentioned. If I am developing an application that publishes a transaction to the blockchain on behalf of a user, I don't want to ADD additional steps into that process and try to explain them to the user (i.e. if you want your burger faster, choose this amount of fees, if you don't care if your burger is cold when you get it, use this lower amount of fees).\r\n\r\nSo, what will I do? I will simplistically just put everyone into the urgent lane, because my customers want \"instant gratification\" that their transaction is done and settled and they can go and enjoy their hamburger. Having a \"fee refund\" further complicates this by needing to show them that they might be paying $2 for the txn fees but they also might get a $1.5 refund but they won't know for... some period of time.\r\n\r\nWhen the users simply performing one-way customer to vendor payments start over-estimating tx fees (+13%) or using the urgent lane even though they do not have strong timeliness requirements, that will functionally raise fees (non-urgent txs synthetically inflating urgent lane demand) across the blockchain for no real benefit. \r\n\r\nThis has been evidenced time-and-again in real world use cases on the Cardano blockchain where things like Protocol Parameters, platform/protocol fee rates, minUTxO, and others have been hard-coded into applications for the simplicity of the developer/user experience.\r\n\r\nPreviously, it was enough to simply query-and-cache the protocol parameters every 5 days knowing that they cannot change outside of an epoch boundary. If this CIP were to be implemented, then every single time a transaction is being prepared (wallet, dApp, etc) we must introduce an additional query against some node/endpoint to determine what the current fees rates happen to be or are likely to be in the near future, in order to successfully build a transaction on behalf of the user.\r\n\r\nI remain unconvinced that the CIP provides sufficient evidence of demand to justify this complexity.",
+  "length": 2693,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4134013162"
+}
+{
+  "created_at": "2026-09-29T13:35:54Z",
+  "login": "Crypto2099",
+  "body": "> This has been evidenced time-and-again in real world use cases on the Cardano blockchain where things like Protocol Parameters, platform/protocol fee rates, minUTxO, and others have been hard-coded into applications for the simplicity of the developer/user experience.\r\n\r\nYou might try to reach for this statement as evidence that the application builders are \"lazy\". To which I would respond: Yes.\r\n\r\nThat is the entire point and the refund mechanism described herein actually makes it worse above and beyond the complexity of dynamic fee markets. Lazy developers will use the path of least resistance (put everyone in the urgent lane, over-estimate fees by +13%, let the ledger figure out what my user actually gets back).\r\n\r\nThis creates the horrible user experience that I mentioned because:\r\n1. The user will see that \"Cardano network fees are ridiculously high!\"\r\n2. I need a ton of extra money (tx fee overhead) in my wallet just to send a token from Adam to Phil\r\n3. Even though I'm offering to pay extra fees to get my transaction done faster sometimes it still doesn't work",
+  "length": 1085,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4134083518"
+}
+{
+  "created_at": "2026-09-29T13:39:27Z",
+  "login": "willjgould",
+  "body": "> The two-pronged promise of Leios was both increased blockchain capacity AND a massive increase to transaction finality (by way of the RB).\r\n\r\nThat's not actually true, the proposed variant of Leios doesn't affect finality, that'd be [Peras](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0140)\r\n\r\n> We could have functionally created \"EBs\" (and their expanded blockchain capacity) with the chain as-is today by increasing block size alone with a simple governance action (the standard lane).\r\n\r\nThis is also not the case, and the rationale for why it's not the case is given here:\r\nhttps://github.com/cardano-foundation/CIPs/blob/a2cac18039d7bab6c0dc1a806ad8a96b8b0546fc/CIP-0164/README.md?plain=1#L1832-L1839\r\n\r\n> Very few transactions are not \"urgent\" to the user issuing them at the time that they are sending them. If I am at Shake Shack trying to pay $5.93 to get my cheeseburger for lunch, I shouldn't need to be aware that there is an ICO event happening in Shanghai and so I should try to pay for my lunch in a few hours. Thus, by introducing this, we will functionally force everyone into the \"urgent\" lane.\r\n\r\nThere's a difference between transactions which are theoretically time dependent at all and transactions which lose value rapidly to the degree that seconds could matter, and there's a sliding scale within that difference. Paying for a burger does, indeed, fall closer to the second category, but it's not quite as pivotal as a loan repayment or similar.\r\n\r\nConsider the burger purchasing scenario (during EB congestion, otherwise it'd probably be quick enough for this use-case as it is):\r\n* Without the CIP, you'd have no choice on the matter, you'd submit your transaction and hope it's included quickly, while there might be non-urgent transfers being included before yours\r\n* With the CIP, you'd at least be able to (even if you don't want to pay the urgent price) pay the dynamic standard fee, while those (for example) non-urgent transfers from the no-CIP scenario abstain, leaving space for you without requiring you to use the urgent lane\r\n\r\n> As you already mentioned, at capacity, someone will miss out, whether that happens in the \"urgent tier\" or the \"standard tier\" makes no functional difference other than the amount they paid for their \"failed\" transaction.\r\n\r\nThe amount they pay for their \"failed\" transaction is limited by which block type they ended up being included in, due to the refund mechanism.\r\n\r\nAdditionally, the point is that it's less _likely_ for someone whose transaction is less urgent to pay _more_ (not mechanically but from a game theory perspective) for earlier inclusion. That makes it _more_ likely for someone who pays during congestion to have their transaction included in a timely manner.",
+  "length": 2767,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4134119551"
+}
+{
+  "created_at": "2026-09-29T15:57:29Z",
+  "login": "willjgould",
+  "body": "> if you want your burger faster, choose this amount of fees, if you don't care if your burger is cold when you get it, use this lower amount of fees\r\n\r\nThere's a precedent for exactly this on food delivery apps such as Uber Eats.\r\n\r\n> So, what will I do? I will simplistically just put everyone into the urgent lane, because my customers want \"instant gratification\" that their transaction is done and settled and they can go and enjoy their hamburger.\r\n\r\nThat'd be fine initially, while volume is at today's levels, but I'd suggest a simple \"Urgent for +$X\" checkbox, and optionally an estimate of how much quicker it's likely to be.\r\n\r\n> Having a \"fee refund\" further complicates this by needing to show them that they might be paying $2 for the txn fees but they also might get a $1.5 refund but they won't know for... some period of time.\r\n\r\nI don't think the fee refund would need to be quantified. If you're already showing the cost of urgency, you just need some explanation which states the difference is refunded if the transaction ends up in an EB.\r\n\r\nAdditionally, they'll know about the refund as soon as their transaction is on chain.\r\n\r\n> When the users simply performing one-way customer to vendor payments start over-estimating tx fees (+13%) or using the urgent lane even though they do not have strong timeliness requirements, that will functionally raise fees (non-urgent txs synthetically inflating urgent lane demand) across the blockchain for no real benefit.\r\n\r\nThe effect wouldn't be \"across the blockchain\", it'd just be increasing fees for the urgent lane, which would act as an incentive for competitors to build applications which take advantage of what is essentially a fee arbitrage opportunity.\r\n\r\n> This has been evidenced time-and-again in real world use cases on the Cardano blockchain where things like Protocol Parameters, platform/protocol fee rates, minUTxO, and others have been hard-coded into applications for the simplicity of the developer/user experience.\r\n\r\nNone of these examples offer end-users a choice; urgency signalling does. It, of course, makes sense to not show the user things they can't make decisions on.\r\n\r\n> Previously, it was enough to simply query-and-cache the protocol parameters every 5 days knowing that they cannot change outside of an epoch boundary. If this CIP were to be implemented, then every single time a transaction is being prepared (wallet, dApp, etc) we must introduce an additional query against some node/endpoint to determine what the current fees rates happen to be or are likely to be in the near future, in order to successfully build a transaction on behalf of the user.\r\n\r\nBuilding a transaction already needs fresh chain data, such as the wallet's UTxOs, and any synchronised node can compute the quote. You don't need to predict where fees are heading either, since the most a quote can rise per block is fixed (6.25% for urgent, about 2% for standard), so from the current quote you can work out a reasonable maximum fee estimate.\r\n\r\n> I remain unconvinced that the CIP provides sufficient evidence of demand to justify this complexity.\r\n\r\nThe case for demand is made in [CPS-0031](https://github.com/cardano-foundation/CIPs/tree/master/CPS-0031), via use cases and stakeholder interviews.\r\n\r\n> You might try to reach for this statement as evidence that the application builders are \"lazy\". To which I would respond: Yes.\r\n\r\nHiding these from the user is, of course, not \"lazy\", I think it's sensible in all of your examples. Exposing information that won't be used is pointless. Urgency signalling belongs to a separate category, since it's something an end-user may want to choose to use or not.\r\n\r\n> That is the entire point and the refund mechanism described herein actually makes it worse above and beyond the complexity of dynamic fee markets. Lazy developers will use the path of least resistance (put everyone in the urgent lane, over-estimate fees by +13%, let the ledger figure out what my user actually gets back).\r\n\r\nThe only part of that example that's \"lazy\" is putting everyone in the urgent lane. Over-estimating fees is just a way to provide a safe buffer to fee increases, and the refund mechanism exists partially in service of this behaviour.",
+  "length": 4252,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#discussion_r4135566641"
+}
+{
+  "created_at": "2026-09-29T20:04:17Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: 38\n```",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4137778481"
+}
+{
+  "created_at": "2026-09-29T20:09:23Z",
+  "login": "rphair",
+  "body": "```suggestion\nProposed Solutions:\n    - CIP-0201? (Pub/Sub Messaging): https://github.com/cardano-foundation/CIPs/pull/1271\n```\nWe're currently finalising this as a candidate but this CIP number is already known.  I'm suggesting shortening the title just in this context in which horizontal space is at a premium in most places CIPs are displayed.",
+  "length": 347,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4137827046"
+}
+{
+  "created_at": "2026-09-29T20:26:23Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 201\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4137976409"
+}
+{
+  "created_at": "2026-09-29T20:28:23Z",
+  "login": "rphair",
+  "body": "Now it's ready: https://github.com/cardano-foundation/CIPs/pull/1270 = `CPS-0038?`",
+  "length": 82,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4137993221"
+}
+{
+  "created_at": "2026-09-29T21:53:05Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 202\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1275#discussion_r4138720205"
+}
+{
+  "created_at": "2026-09-29T22:17:47Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 203\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4138904732"
+}
+{
+  "created_at": "2026-09-29T22:34:23Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 204\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4139014873"
+}
+{
+  "created_at": "2026-09-29T22:50:30Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 205\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4139111986"
+}
+{
+  "created_at": "2026-09-30T03:09:46Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nTitle: Node Identifier Registry\n```\n\nI suggested dropping the \"implementation\" from the title here, but I wonder if it might not be better defined as `Block Producer Identifier Registry`. \n\nThere has been a lot of philosophical debate about \"What is a node?\" (relay only, light data, block producer). However, only block producing nodes can generate these identifiers via the chosen scheme.\n\nFeel free to take this or leave it, the I I alliteration was just bothering me I think. :)",
+  "length": 496,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4140452244"
+}
+{
+  "created_at": "2026-09-30T14:43:35Z",
+  "login": "yHSJ",
+  "body": "I like `Block Producer Identifier Registry`, it is both more accurate and avoids the alliteration.",
+  "length": 98,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4145891146"
+}
+{
+  "created_at": "2026-09-30T14:55:04Z",
+  "login": "Crypto2099",
+  "body": "I believe the requirement to have a timestamp or slot, particularly as these bound the validity window of the signature, sufficiently satisfies the requirement of a nonce value. I'm not opposed to introducing a nonce value here but it just seems unnecessary.\n\nAlso, I would recommend that we add an additional, optional `{ \"version\": { \"type\": \"integer\" }}` value here so that implementations can begin to distinguish between a v1 (empty/missing version) and v2 (this should be required if using a version > 1).\n\n```suggestion\n    \"nonce\": { \"type\": \"string\" },\n    \"version': { \"type\": \"integer\", \"enum\": [1, 2] },\n```",
+  "length": 619,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146017026"
+}
+{
+  "created_at": "2026-09-30T14:58:49Z",
+  "login": "Crypto2099",
+  "body": "This section here specifically makes the nonce value seem redundant and less-than-beneficial. Can you please elucidate on what additional protection is provided by requiring **both** a timestamp/slot AND a nonce value?",
+  "length": 218,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146055491"
+}
+{
+  "created_at": "2026-09-30T15:02:01Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n  \"required\": [\"uri\", \"action\", \"nonce\"],\n  \"dependentSchemas\": {\n    \"nonce\": {\n      \"required\": [\"version\"],\n      \"properties\": {\n        \"version\": {\n          \"minimum\": 2\n        }\n      }\n    }\n  }\n```\n\nRequire \"version\" set to greater than or equal to 2 when nonce is present",
+  "length": 298,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146087821"
+}
+{
+  "created_at": "2026-09-30T15:04:05Z",
+  "login": "Crypto2099",
+  "body": "I think this is an overly strong requirement. I understand the spirit of it here, but warning is the common practice while still allowing users who are either reckless or aware enough of what they are doing to proceed should they wish. i.e., Chrome warning you when a website's SSL certificate is invalid, but you can still click to proceed if you really want to.",
+  "length": 363,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146108279"
+}
+{
+  "created_at": "2026-09-30T15:04:58Z",
+  "login": "Crypto2099",
+  "body": "If we are expecting wallets to maintain a list of recognized vocabulary, then that vocabulary should be defined within the scope of this document so that apps and wallets have a common baseline to work from.",
+  "length": 207,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146117948"
+}
+{
+  "created_at": "2026-09-30T15:08:13Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe server has ultimate responsibility of processing correctly the requests. The server SHOULD process a signed payload request in the following order, rejecting on the first failure:\n```\n\nBecause you are proscribing things such as writing an audit record, these requirements cannot be enforced, being that they are best practices, SHOULD is more appropriate here.",
+  "length": 378,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146153234"
+}
+{
+  "created_at": "2026-09-30T15:13:06Z",
+  "login": "Crypto2099",
+  "body": "I think the rest of this section actually argues in favor of including the requested credential within the payload. Because the section above recommends preserving the payload as the audit path, by including the requested credential within the payload (`addr1...`, `stake1...`, `drep1...`) then it is unambiguous which key was originally requested/expected by the application. Leaving the key identifier as an external artifact allows for data loss/manipulation at the very step that the audit is designed to enforce/protect.",
+  "length": 525,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#discussion_r4146204391"
+}
+{
+  "created_at": "2026-10-01T16:29:08Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Block Producer ID Payloads\r\nCategory: Tools\r\n```\r\n1. The validator doesn't care whether these are quoted or not, but it's not necessary & isn't done in our other headers.\r\n2. Block producers have an uncountable number & huge variety of \"payloads\" so can we make this more specific? (this is just one suggestion)",
+  "length": 333,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4157877491"
+}
+{
+  "created_at": "2026-10-01T16:30:05Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nImplementors: []\r\n```\r\nAlso valid syntax but helps to have it consistent with other headers (e.g. I often use `grep []` myself).",
+  "length": 143,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4157886121"
+}
+{
+  "created_at": "2026-10-01T16:31:34Z",
+  "login": "rphair",
+  "body": "```suggestion\n    -   CIP-0203 PR: https://github.com/cardano-foundation/CIPs/pull/1276/\n```\nWe've given authors license to drop the leading `0`s everywhere, but we've always used the canonical 4-digit numbers in headers.",
+  "length": 221,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4157899829"
+}
+{
+  "created_at": "2026-10-01T19:44:27Z",
+  "login": "Crypto2099",
+  "body": "Very true, we could also use the updated Dijkstra-era name of `self_reported_software_tag` so something like \"Block Producer Software Tag Payloads\"?",
+  "length": 148,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4159731170"
+}
+{
+  "created_at": "2026-10-01T19:47:42Z",
+  "login": "Crypto2099",
+  "body": "Bringing this one back up due to @rphair calling my bluff on my extension to this CIP (#1282). What about using the CDDL-defined name here:\r\n\r\n`Block Producer Software Tag Registry`?",
+  "length": 182,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4159758502"
+}
+{
+  "created_at": "2026-10-02T00:35:47Z",
+  "login": "rphair",
+  "body": "@Crypto2099 if nobody has a title that everybody falls in love with over the next week or two of review (airing some choice(s) as PR title(s) in the meantime) we could bikeshed for & confirm a title at the next CIP meeting.",
+  "length": 223,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4161836506"
+}
+{
+  "created_at": "2026-10-02T00:50:37Z",
+  "login": "rphair",
+  "body": "@Crypto2099 @yHSJ that would indeed make sense to have 2 companion CIPs easily relatable to each other:\r\n* `CIP-0203? | Block Producer Software Tag Registry` = [#1276 > comment](https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4159758502)\r\n* `CIP-????  | Block Producer Software Tag Payloads` = [#1282 > comment](https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4159731170)",
+  "length": 405,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4161902886"
+}
+{
+  "created_at": "2026-10-02T00:52:48Z",
+  "login": "rphair",
+  "body": "**p.s.** or we could confirm https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4161902886 & stay out of the bikeshed altogether ⚡",
+  "length": 144,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4161912584"
 }

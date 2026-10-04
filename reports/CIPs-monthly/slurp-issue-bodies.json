@@ -4659,7 +4659,7 @@
 }
 {
   "created_at": "2023-10-14T09:04:42Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "As the ecosystem emerges, more and more domain service projects entering Cardano. Currently noticeably there are 3 domain projects:\r\n1. `ADA Handle`\r\n2. `adadomains`\r\n3. `Cardano Name Service`\r\n\r\nBoth `adadomains` and `Cardano Name Service` has chosen `.ada` as their domain suffix. When proceeding with wallet integration on address resolving, one common issue faced is the ambiguity in resolving approach, which could lead to potentially serious loss of fund in sending fund to undesired recipients.\r\n\r\nThe CIP is proposed accordingly to address the community feedback and suggestion.\r\n\r\n---\r\n\r\n([rendered proposal in branch](https://github.com/cns-space/CIPs/blob/master/CPS-0008/README.md))",
   "length": 694,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/605#issue-1943105634",
@@ -4691,7 +4691,7 @@
 }
 {
   "created_at": "2023-10-20T16:16:43Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "This seems a long withstanding issue (#232) where most offline library we got now still using sub-optimal coin selection strategy which might lead to inefficiency transaction building process.\r\n\r\nRaising this CPS in an attempt to attract community's attraction to solve this issue with combined intelligence.",
   "length": 308,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/609#issue-1954623913",
@@ -4699,7 +4699,7 @@
 }
 {
   "created_at": "2023-10-23T04:57:16Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "This seems a long withstanding issue (https://github.com/cardano-foundation/CIPs/issues/232) where most offline library we got now still using sub-optimal coin selection strategy which might lead to inefficiency transaction building process.\r\n\r\nRaising this CPS in an attempt to attract community's attraction to solve this issue with combined intelligence.\r\n\r\n-----\r\n\r\nRecreating the PR #609 .",
   "length": 394,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/610#issue-1956353247",
@@ -4707,7 +4707,7 @@
 }
 {
   "created_at": "2023-10-23T05:01:48Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "This seems a long withstanding issue #232  where most offline library we got now still using sub-optimal coin selection strategy which might lead to inefficiency transaction building process.\r\n\r\nRaising this CPS in an attempt to attract community's attraction to solve this issue with combined intelligence.\r\n\r\n-------\r\n\r\nRecreating the PR #609 \r\n\r\n---\r\n\r\n([rendered proposal in branch](https://github.com/sidan-lab/CIPs/blob/coin-selection-post-native-tokens-era/CPS-0009/README.md))",
   "length": 484,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/611#issue-1956357131",
@@ -8289,7 +8289,7 @@
 }
 {
   "created_at": "2025-10-26T05:52:32Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "This CPS outlines the motivation of turning Cardano treasury from `lovelace` only into capable of holding multi assets including various Cardano Native Tokens.\r\n\r\nOur co-authors (me plus Felix & Nicolas) would continue seeking for perspectives and feedback to update the draft until we confirm, mostly by circulating this draft and workshops to be held during upcoming Cardano Summit.\r\n\r\nAlso tagging #1061 for cross referencing, as the progress / update on the proposed CIP-159 will affect how the community should approach this CPS.\r\n\r\n---\r\n\r\n[branch directory, including rendered document](https://github.com/sidan-lab/CIPs/blob/cardano-multi-asset-treasury/CPS-0023)\r\n",
   "length": 672,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1103#issue-3553322229",
@@ -8337,7 +8337,7 @@
 }
 {
   "created_at": "2025-10-29T15:44:54Z",
-  "login": "HinsonSIDAN",
+  "login": "hinsoncode",
   "body": "This CPS emerged from community feedback at events like Cardano Builder Fest 2025, where developers identified CBOR serialization fragmentation as a critical pain point hindering ecosystem maturity.\r\n\r\nThis CPS addresses the growing interoperability challenges caused by non-deterministic CBOR serialization across Cardano's tooling ecosystem. The same logical transaction or script can be encoded in multiple valid ways, leading to different hashes and breaking multi-signature workflows, cross-tool transaction building, and script reference consistency.\r\n\r\nIdeally we can establish a canonical CBOR serialization standard that would be adopted across major libraries and wallets, ensuring predictable behavior and reducing the development friction that currently exists when working across different tools.\r\n\r\n---\r\n\r\n([rendered latest document](https://github.com/sidan-lab/CIPs/blob/cps-canonical-cbor-serialization/CPS-%3F%3F%3F%3F/README.md))",
   "length": 948,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1109#issue-3566681978",
@@ -8377,8 +8377,8 @@
 {
   "created_at": "2025-11-24T11:48:55Z",
   "login": "david-a-clark",
-  "body": "## Summary\r\n\r\nThis CPS addresses the need for standardized Digital Product Passport (DPP) implementations on Cardano to support EU ESPR regulatory compliance starting in 2026.\r\n\r\n## Problem\r\n\r\nThe Cardano ecosystem currently lacks standardized approaches for:\r\n- Anchoring DPP data on-chain\r\n- Creating product identity assets\r\n- Enabling multi-party verification across supply chains\r\n\r\nThis fragmentation risks incompatible implementations and missed opportunities for Cardano to become leading infrastructure for supply chain transparency.\r\n\r\n## Stakeholders\r\n\r\n- Manufacturers (SMEs and Enterprises) facing ESPR compliance requirements\r\n- Supply chain partners needing multi-party coordination standards\r\n- Retailers and brands requiring verified product information\r\n- Cardano developers building DPP solutions\r\n\r\n## Request\r\n\r\nSeeking community feedback and CIP editor review for acceptance as an official Cardano Problem Statement.\r\n\r\n---\r\n\r\n([latest rendered document](https://github.com/david-a-clark/CIPs/blob/master/CPS-%3F%3F%3F%3F/README.md))",
-  "length": 1055,
+  "body": "## Summary\r\n\r\nThis CPS addresses the need for standardized Digital Product Passport (DPP) implementations on Cardano to support EU ESPR regulatory compliance starting in 2026.\r\n\r\n## Problem\r\n\r\nThe Cardano ecosystem currently lacks standardized approaches for:\r\n- Anchoring DPP data on-chain\r\n- Creating product identity assets\r\n- Enabling multi-party verification across supply chains\r\n\r\nThis fragmentation risks incompatible implementations and missed opportunities for Cardano to become leading infrastructure for supply chain transparency.\r\n\r\n## Stakeholders\r\n\r\n- Manufacturers (SMEs and Enterprises) facing ESPR compliance requirements\r\n- Supply chain partners needing multi-party coordination standards\r\n- Retailers and brands requiring verified product information\r\n- Cardano developers building DPP solutions\r\n\r\n## Request\r\n\r\nSeeking community feedback and CIP editor review for acceptance as an official Cardano Problem Statement.\r\n\r\n---\r\n\r\n([latest rendered document](https://github.com/david-a-clark/CIPs/blob/master/CPS-0035/README.md))",
+  "length": 1047,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1114#issue-3658526413",
   "pr_number": 1114
 }
@@ -9200,8 +9200,8 @@
 {
   "created_at": "2026-06-26T15:15:34Z",
   "login": "polinavino",
-  "body": "This is a proposal to implement a mechanism for transactions to receive change to a specified reward address in case of fee overpayment. That is, only the minimum fee is collected, and anything over the `txfee - minfee` is returned.\r\n\r\nThe purpose of this is not to use the mechanism as-is, but to facilitate future development of a dynamic pricing mechanism. The actual change calculation of the amount of change given will depend on the dynamic pricing mechanism, but will be executed using the change mechanism we describe here.\r\n\r\n---\r\n\r\n([rendered proposal latest version](https://github.com/polinavino/CIPs/tree/fee-change/CIP-%3F%3F%3F%3F))",
-  "length": 647,
+  "body": "This is a proposal to implement a mechanism for transactions to receive change to a specified reward address in case of fee overpayment. That is, only the minimum fee is collected, and anything over the `txfee - minfee` is returned.\r\n\r\nThe purpose of this is not to use the mechanism as-is, but to facilitate future development of a dynamic pricing mechanism. The actual change calculation of the amount of change given will depend on the dynamic pricing mechanism, but will be executed using the change mechanism we describe here.\r\n\r\n---\r\n\r\n([rendered proposal latest version](https://github.com/polinavino/CIPs/blob/fee-change/CIP-0192/README.md))",
+  "length": 649,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1218#issue-4753067068",
   "pr_number": 1218
 }
@@ -9537,4 +9537,195 @@
   "length": 2911,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#issue-5321035555",
   "pr_number": 1260
+}
+{
+  "created_at": "2026-09-07T12:38:41Z",
+  "login": "Lucsanszky",
+  "body": "## What\n\nAmends CIP-0176 to replace the block-level `invalid_transactions` index list with a trailing `is_valid` flag on each transaction in a block:\n\n- `block_body` becomes a plain list of `block_transaction`s\n- `block_transaction = [transaction_body, transaction_witness_set, auxiliary_data/ nil, bool]`, where the trailing `bool` is the `is_valid` flag set by the block producer\n\n## Why\n\n1. The split between \"transaction as serialized in a block\" and \"transaction as submitted to the mempool\" plus a block-level index list proved confusing, especially with the addition of EBs (endorser blocks) in Leios, which also reference transactions.\n2. Future fields that are set by the block producer rather than the transaction author (e.g. the proposed [`feeChangeAmount`](https://github.com/cardano-foundation/CIPs/pull/1218#issuecomment-4912191188)) would need the same treatment. Placing producer-set fields *after* all author-supplied fields gives them a natural, extensible position at the end of each block transaction.\n3. The author-supplied fields form a contiguous prefix of each block transaction, cleanly separating the data that the transaction author signs off on from the data added at block production time (mirroring the previous segregated layout, where validity flags came last in the block body).\n4. It removes the cross-field invariant (\"every index must be strictly smaller than the number of transactions\") that the index list required validators to check.\n\nThe block body hash is unaffected: it remains a single hash over the serialized `block_body` as a whole.\n\nMotivated by IntersectMBO/cardano-ledger#5912.\n\nSubmitted in tandem with an amendment to CIP-0167 (#1262), which describes the mempool side of the same transaction wire-format split.\n",
+  "length": 1766,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1261#issue-5374788451",
+  "pr_number": 1261
+}
+{
+  "created_at": "2026-09-07T12:39:02Z",
+  "login": "Lucsanszky",
+  "body": "## What\n\nAmends CIP-0167 to reflect the in-block transaction format proposed by the amended CIP-0176 (#1261): instead of a block-level `invalid_transactions` index list, each transaction in a block carries its own `is_valid` flag as the trailing element, after the auxiliary data.\n\n- The Abstract no longer states that blocks are unaffected because the flag is \"stored separately from the transaction\"; within blocks, the flag is the trailing element of each transaction, set by the block producer.\n- The proposed CDDL rule is renamed to `mempool_transaction` and gains a second alternative that accepts the legacy flag position (only with the value `true`) for backwards compatibility during the transition to the era that adopts this CIP; encoders must always produce the flag-less form, and the legacy alternative will be removed in the following era.\n- The relationship to the in-block `block_transaction` format (CIP-0176) is spelled out.\n\n## Why\n\nMotivated by IntersectMBO/cardano-ledger#5912.\n\nSubmitted in tandem with the CIP-0176 amendment (#1261); the two CIPs describe the two sides of the same transaction wire-format split.\n",
+  "length": 1137,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1262#issue-5374791984",
+  "pr_number": 1262
+}
+{
+  "created_at": "2026-09-07T15:39:07Z",
+  "login": "perturbing",
+  "body": "This CIP introduces a new Plutus built-in `bls12_381_poseidonPermutation` that allows for on-chain snark-friendly hashing.\r\n\r\nRendered version [here](https://github.com/perturbing/CIPs/blob/curiecrypt/cip-poseidon-plutus/CIP-XXXX/README.md).",
+  "length": 241,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#issue-5376664470",
+  "pr_number": 1263
+}
+{
+  "created_at": "2026-09-10T09:41:41Z",
+  "login": "aniketd",
+  "body": "Simplify text, remove unclear statements and unnecessary mentions.\r\n\r\n---\r\n\r\n(updated numbered list content here: [Account Balance Intervals](https://github.com/aniketd/cardano-cips/tree/aniketd/cip-159/CIP-0159#account-balance-intervals))",
+  "length": 239,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1264#issue-5410541549",
+  "pr_number": 1264
+}
+{
+  "created_at": "2026-09-10T09:56:32Z",
+  "login": "willjgould",
+  "body": "This PR adds CIP-urgency-signalling, which specifies a way for users to flag their transaction as urgent and pay an increased fee for statistically lower latency to inclusion, along with dynamic pricing, on linear-Leios.\r\n\r\nThe CIP addresses [CPS-prioritising-urgent-transactions](https://github.com/willjgould/CIPs/blob/urgency-signalling/CPS-0031/README.md) (**ed:** at submission time, `Last Check` before merge: https://github.com/cardano-foundation/CIPs/pull/1194).\r\n\r\n[Rendered](https://github.com/willjgould/CIPs/blob/cip-urgency-signalling/CIP-0200/README.md)",
+  "length": 567,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1265#issue-5410695988",
+  "pr_number": 1265
+}
+{
+  "created_at": "2026-09-10T13:56:50Z",
+  "login": "ptrdsh",
+  "body": "# Shared Standard for Regulated, CIP-113 based Stablecoins\r\n\r\nEvery CIP-0113 token atm needs its own integration because of its substandard-specific reference inputs. This kills wide-spread adoption of any cip-113 stablecoin, as only a handful of infrastructure providers will be willing to integrate each token individually. \r\nHowever, regulated stablecoins across many jurisdictions share requirements, and could thus rely on one substandard, so supporting a set of stablecoins (or generally coins that use such a group-substandard), becomes a one-time integration.\r\n\r\nThis CPS is related to @Kammerlo's [CPS](https://github.com/Kammerlo/CIPs/blob/docs/cip-113-substandard-cps/CPS-%3F%3F%3F%3F/README.md), who generalizes the problem even further and discusses machine-readability of all substandard configurations, but defining one group-substandard is orthogonal, and still useful, as a shared standard would still help issuers and infrastructure providers alike. \r\n\r\n# Why a CPS and not a CIP? \r\n**Feedback wanted from issuers before defining a standard:** \r\n- is the requirement list right? \r\n- any missing regulations? \r\n- which open questions matter most to you?\r\n- any other requirements or questions? \r\n\r\n**Feedback wanted from infrastructure providers before defining a standard:** \r\n- which open questions matter most to you, if any?\r\n- would you be willing to integrate one generic substandard? ...thoughts? \r\n\r\n---\r\n\r\n([current draft, rendered from branch](https://github.com/ptrdsh/CIPs/tree/patch-9/CPS-stables))",
+  "length": 1528,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1266#issue-5413102031",
+  "pr_number": 1266
+}
+{
+  "created_at": "2026-09-10T13:59:27Z",
+  "login": "carlostome",
+  "body": "This PR removes CIP-0118's restriction on the provenance of scripts for the top-level transaction in legacy mode.\r\n\r\nThis change reflects the current implementation and formal specification of Cardano ledger for Dijkstra era.",
+  "length": 225,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1267#issue-5413133816",
+  "pr_number": 1267
+}
+{
+  "created_at": "2026-09-11T14:40:20Z",
+  "login": "nhenin",
+  "body": "This CPS documents application and transaction-builder friction in Cardano's current minUTxO implementation, where the ada required to protect persistent UTxO state is carried as ordinary output value.\r\n\r\nIt describes seven use cases and their current workarounds, and sets goals for reducing the remaining friction while preserving protection against accumulation of live UTxO state. Four open questions address capacity-price changes, compatibility with deployed contracts, incentives to remove unused outputs, and the organization of explicit deposits if a solution uses them.\r\n\r\n[Read the rendered CPS](https://github.com/nhenin/CIPs/blob/codex/cps-minutxo-submission/CPS-%3F%3F%3F%3F/README.md).\r\n",
+  "length": 702,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1268#issue-5425590247",
+  "pr_number": 1268
+}
+{
+  "created_at": "2026-09-16T00:19:58Z",
+  "login": "rphair",
+  "body": "Merges:\r\n* https://github.com/cardano-foundation/CIPs/pull/1194",
+  "length": 63,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1269#issue-5468733730",
+  "pr_number": 1269
+}
+{
+  "created_at": "2026-09-16T09:44:54Z",
+  "login": "will-break-it",
+  "body": "This CPS describes a gap in how Cardano participants exchange time-sensitive messages off chain: stake pool incident alerts, pool announcements, governance updates and dApp notifications. Existing channels carry them, but no common standard combines publisher authentication against Cardano identities, integrity, and quantified resistance to targeted suppression.\r\n\r\nIt sets out four use cases and six goals, including resistance to targeted peer selection and practical per-node cost. Its open questions cover adversarial participation, delivery targets, topic populations, small topics, participation costs, and behaviour during a chain halt or fork. A proposed solution follows as a separate CIP pull request.\r\n\r\nThe statement comes out of a research workstream on trustworthy message dissemination for Cardano, including an analysis of SecureCyclon under a silent adversary and a use-case survey with population estimates to validate with operators. Both are linked from the References section.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cps-offchain-message-dissemination/CPS-%3F%3F%3F%3F) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cps/README.md))\r\n",
+  "length": 1223,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#issue-5472853140",
+  "pr_number": 1270
+}
+{
+  "created_at": "2026-09-16T09:48:32Z",
+  "login": "will-break-it",
+  "body": "This CIP proposes a topic-based publish/subscribe protocol that runs alongside Cardano, as a solution to the problem statement in #1270.\r\n\r\nPubSub nodes register on chain and lock a refundable deposit. For each dissemination epoch, a protocol period distinct from a Cardano ledger epoch, public randomness determines which pairs of registered nodes may connect, and each node privately selects peers from that eligible set. The resulting links carry signed messages in both directions; sequence numbers and temporary caches support gap detection and recovery. Message content stays off chain.\r\n\r\nThe selected design combines a verifiable eligibility rule with a per-node admission limit. The Rationale separates measured evidence from model predictions, and the companion `design-comparison.md` sets out the five dissemination designs analysed before that choice, with the measurements the numbers rest on. The beacon, deployment parameters and several interoperability rules remain open; Path to Active lists what activation requires.\r\n\r\nFeedback especially welcome on:\r\n\r\n- the relationship to CIP-0137, which Path to Active records as unresolved and wants input from its authors on;\r\n- the deployment parameter profile (bucket count, pick count and serving cap) and the small-topic case, where populations of tens fall outside the current analysis.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cip-pubsub-dissemination/CIP-pubsub-dissemination) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/README.md)) · [Design comparison](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/design-comparison.md)\r\n",
+  "length": 1678,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#issue-5472891403",
+  "pr_number": 1271
+}
+{
+  "created_at": "2026-09-17T15:15:57Z",
+  "login": "musik-c",
+  "body": "https://cips.cardano.org/ defaults to showing CIP 1 down to the largest number CIP. I'd like to be able to look for the newest or most recently updated. ",
+  "length": 153,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1272#issue-5489304331"
+}
+{
+  "created_at": "2026-09-18T11:48:06Z",
+  "login": "wpennemans",
+  "body": "## Summary\r\n\r\nThis registers transaction metadata label `529` for Tokenance:\r\n\r\n- `529`: Tokenance - Producer-signed Proof of Origin record\r\n\r\nThe label has been in production use on mainnet since March 2026. The format is specified below in full, and one of its mainnet signatures is worked through end to end so the description can be checked rather than taken on trust.\r\n\r\n## Background\r\n\r\nTokenance anchors proof of existence and proof of origin for documents, certificates, Digital Product Passports, media and generic data on Cardano. Each entry in a label 529 record is the hash of a data structure together with an Ed25519 signature over that hash by the producer that vouches for it, grouped under the minting policy the producer attests under. A single transaction can carry up to 100 entries from several producers and policies.\r\n\r\nThe label is in active use and was missing from the registry. Records are posted by the Tokenance publishing service when a customer stamps content. Entries are batched, so one transaction per batch rather than one per item.\r\n\r\nThe format adopts label 1904 (\"Proof of origin and quality related verification data in supply chain\", as used by the Cardano Foundation's Georgian wine resolver): the record header (`t`, `v`, `cid`), the producer block (`pk`, `h`), JWS-style signing with Ed25519, and raw CBOR bytestrings for keys, headers and signatures. Two things differ:\r\n\r\n- **Policy scoping.** 1904 groups producers under the fixed key `d`. 529 uses the Cardano minting policy id as the grouping key, and keeps `d` for records with no policy.\r\n- **The signed hash travels with its signature.** 1904 carries a positional signature array whose entries match items in an off-chain document. 529 carries a map `c` from hash to signature, so \"this key signed this hash\" verifies from the transaction alone, and anyone holding the hashed bytes can find their entry by scanning label 529 transactions.\r\n\r\n## Record structure\r\n\r\n```\r\n{\r\n  529: {\r\n    \"t\":   \"doc\",               // doc | cert | dpp | media | data\r\n    \"st\":  \"invoice\",           // optional free-text subtype\r\n    \"v\":   \"1\",                 // format version\r\n    \"cid\": \"<hex 64>\",          // record digest, see below\r\n    \"<policy-id>\": {            // minting policy id, or \"d\" for no policy\r\n      \"<producer-id>\": {\r\n        \"pk\": <bytes 32>,       // Ed25519 public key\r\n        \"h\":  <bytes>,          // JWS protected header, e.g. {\"alg\":\"EdDSA\",\"typ\":\"JOSE\"}\r\n        \"c\":  {\r\n          \"<hash hex 64>\": <bytes 64>   // hash -> Ed25519 signature\r\n        },\r\n        \"p\":  {                         // optional: supersedence\r\n          \"<hash hex 64>\": [\"<previous hash hex 64>\", <bytes 64>]   // link signature\r\n        }\r\n      }\r\n    }\r\n  }\r\n}\r\n```\r\n\r\n- **Signature**: Ed25519 over the ASCII bytes `base64url(h) || \".\" || base64url(hash bytes)`, where the hash bytes are the hex-decoded `c` key. This is a JWS with detached payload, so standard JWS libraries verify it.\r\n- **Supersedence (`p`, optional)**: a producer can state that an entry replaces an earlier one, for example a re-issued certificate. The link carries the previous hash and a second signature over `hash bytes || previous hash bytes` with the same key and header. Entry signatures do not cover links, so verifiers that ignore `p` still verify every entry. A superseded entry remains valid proof of existence.\r\n- **`cid`**: a record identifier. When a publisher combines several submissions into one transaction it must be the derived identifier: blake2b-256 over the compact, key-sorted UTF-8 JSON of `{policy-id: {producer-id: sorted(hashes)}}`, hex encoded, so anyone can recompute it from the record. A record built from a single submission carries a publisher-assigned identifier instead, which for a single-entry submission is the entry's own hash. `cid` carries no security claim.\r\n- **Limits**: every element fits the ledger's 64-byte limit without chunking. At most 100 entries per transaction across all policies and producers.\r\n\r\n## Verifying an entry\r\n\r\nMainnet transaction `57b72b00054c0cfb4e2d4c7dab87d1fa227b7031d4f428da285658a32ce5d3ec` combines six survey-response submissions from one producer under one minting policy. Its metadata, as an explorer renders it:\r\n\r\n```\r\npolicy   f8003bc84ae76a79a86241c8422bd668b9bae29c8aef96d2abe12d9d\r\nproducer Bpen5SnSLpxdhvEj\r\npk       0xcca50dd52c34d48cac13799dcc54b742509facc2057b30bc16194c1c39d5b209\r\nh        0x7b22616c67223a224564445341222c22747970223a224a4f5345227d\r\n```\r\n\r\n`h` is the JWS protected header as UTF-8 bytes: `{\"alg\":\"EdDSA\",\"typ\":\"JOSE\"}`. \r\n\r\n```\r\nc key (digest)  f8dee22f505b2a0893f84f26a1b3b97aa50bc6304b6d84db29a49594859ac0ec\r\nsignature       0x041dd3edbc3a29d7996208184e419e5f7275572d68b1a786f69bb73479df7974\r\n                  f3a555ed064e3c6307069a7a22b7127c0c34611f39290c9a5379d9ffcb442406\r\n\r\nBASE64URL(h)    eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UifQ\r\nBASE64URL(D)    -N7iL1BbKgiT-E8mobO5eqULxjBLbYTbKaSVlIWawOw\r\n\r\nsigning input   eyJhbGciOiJFZERTQSIsInR5cCI6IkpPU0UifQ.-N7iL1BbKgiT-E8mobO5eqULxjBLbYTbKaSVlIWawOw\r\n```\r\n\r\nwhere `D` is the 32 bytes obtained by hex-decoding the `c` key and BASE64URL is RFC 7515 section 2, unpadded. The signature is the Ed25519 signature of the ASCII bytes of that signing input under `pk`.\r\n\r\nThis is a JWS with detached payload, so `BASE64URL(h) || \"..\" || BASE64URL(signature)` verifies with any JWS library given the payload. A verifier must use the bytes of `h` exactly as recorded and must not re-serialise the header.\r\n\r\nThe record's `cid` is `eddce32d6786d49fb05fcac3e205eaf9a43bc151c752d30c0d05cd3ef721f4d0`, which is the derived identifier: this record combines six submissions, so `cid` is the blake2b-256 digest of the serialisation described above, and recomputing it from the record reproduces that value.\r\n\r\nReproduce all of it with nothing but the transaction metadata:\r\n\r\n```python\r\nimport base64\r\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey\r\n\r\nb64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b\"=\").decode()\r\nh  = bytes.fromhex(\"7b22616c67223a224564445341222c22747970223a224a4f5345227d\")\r\npk = bytes.fromhex(\"cca50dd52c34d48cac13799dcc54b742509facc2057b30bc16194c1c39d5b209\")\r\nk  = \"181a361fe336ab0bd0a12a0853a129d6004972e70f612379047c7aafa05a635e\"\r\ns  = bytes.fromhex(\"fed207c956bf78e5b8ae1134ebd61409173558720ca5b4a2184cd75bc8f5fe3c9366b436ff358d6d9b3c2410399f612ec8b54d70e4081f85820e7620d4db340c\")\r\n\r\nsigning_input = (b64(h) + \".\" + b64(bytes.fromhex(k))).encode(\"ascii\")\r\nEd25519PublicKey.from_public_bytes(pk).verify(s, signing_input)   # raises if invalid\r\n```\r\n\r\nVerification establishes three separate things, and the record supports only the first two on its own: that the digest existed no later than the block time, that the holder of the private key for `pk` signed it, and, only from outside the transaction, that the key belongs to the named producer.\r\n\r\n## Version 2, and a request for comment\r\n\r\n**This registration does not depend on v2, and v2 will not need a second label.** Versions are distinguished inside the record by the type of `v`: the text `\"1\"` for v1, the integer `2` for v2. One registry entry covers both, permanently. v1 records stay valid and verifiable indefinitely. Nothing in the proposed description names a version or an encoding, so nothing in the registry goes stale when v2 ships.\r\n\r\nThat said, a format lands better with outside eyes on it before it is on chain. No v2 records are published on any network until the draft closes.\r\n\r\n| Area | v1 | v2 draft |\r\n|---|---|---|\r\n| Digests and policy ids | Hex text | Raw bytes |\r\n| Algorithms | Header bytes per producer, digest algorithm unstated | `s` and `a` identifiers with defaults, header derived from them, linked to spectable |\r\n| Record `cid` | Publisher-assigned, or derived for combined records | Always derived, 32 bytes, from deterministic CBOR |\r\n| Supersedence | Separate `p` map and link signature, about 200 bytes per link | Previous digest inside `c`, covered by the entry signature, about 35 bytes per link |\r\n| Single-entry record | 325 bytes | 228 bytes |\r\n\r\nThe full v1 specification and the v2 draft, with conformance tooling, will be published as a public repository. Until then, the description above is complete for v1 and ready for optimizing the v2 draft.\r\n\r\n| `(s, a)` | Header bytes |\r\n|---|---|\r\n| `(EdDSA, sha2-256)` | `{\"alg\":\"EdDSA\",\"typ\":\"label529-v2\",\"hash_alg\":\"sha2-256\"}` |\r\n| `(EdDSA, blake2b-256)` | `{\"alg\":\"EdDSA\",\"typ\":\"label529-v2\",\"hash_alg\":\"blake2b-256\"}` |\r\n\r\n```\r\n{\r\n  529: {\r\n    h'6a089fac8e81b07907a281eb26eea42cdf3c68a0152d7306cfbf3363' / minting policy id /: {\r\n      \"Ac7mQ2vR9xLp4TzN\": {\r\n        \"c\": {\r\n          h'8c97672631a3e486d03773e53d9972b403e0122abeb19a9fbc25ce5816cacd18' / sha2-256(\"cert-0412-rev2\") /: [\r\n            h'3ed99f379f24d410842e8df8ca6a803cdc1efca2fef10d32c389db0264cc1be9942e891318e3e3d77c62c0a5cc80ddf4432d9d9889154c7b5df342815445c905' / Ed25519 signature /,\r\n            h'b04ea7cce359592e13a59df06043556cad86f4fe203d626726e868c54b793fd4' / sha2-256(\"cert-0412-rev1\"), superseded /\r\n          ],\r\n          h'b820cf2de2e80be385cf4c18f77234f97ca3984351b25f8510226338a37afb42' / sha2-256(\"cert-0413-rev1\") /: h'35700830997b0ebc532567aaf0688135a0f861436d5586a10bef388dae479eef19aea91d5fbf2888421deefcf45717a87d2930724bdfd746ee7eb23f35d3ac05' / Ed25519 signature /\r\n        },\r\n        \"pk\": h'a5c80cd2c0e033787d2051e746404a11619434a56b557dba6ed437b7c8248caf' / pk Ac7mQ2vR9xLp4TzN /\r\n      },\r\n      \"Bk3wH8nY5sJd2FqE\": {\r\n        \"a\": \"blake2b-256\",\r\n        \"c\": {\r\n          h'2157a26981965d72d8e117d0bf166c185a92a0af1e29da1c7e81d09609e936ad' / blake2b-256(\"mtc-5521\") /: h'dbf835b75631151a507d3592bc070e4dc645e739660e8226e65987eeec36a4ecadab9c1f564bf3523d9c90314b2095c2e47cac8934f60188518175b0b9817a0f' / Ed25519 signature /\r\n        },\r\n        \"pk\": h'40e21bc34c29d730e2fd8ec8bdbe3282f82924484381e36cccfbe695f32be1ca' / pk Bk3wH8nY5sJd2FqE /\r\n      }\r\n    },\r\n    \"d\": {\r\n      \"Cn6tV1gM7rXb3KuW\": {\r\n        \"c\": {\r\n          h'8374202633a2bbafd93795b7ce28c51fd98f7c027614218445ea7a7517d3cd34' / sha2-256(\"cal-0087\") /: h'dd7857399bbbf4a4223cbad66ae2ea5f8113958fe1b17a5876d5dc63b813ac62001ca481fa1d24d38563e5dc6dc3227a71702b81bd3c7634cabc375c9eda5109' / Ed25519 signature /\r\n        },\r\n        \"pk\": h'bdb6cf8d81f70f5231f7875676a3d9f1e5c2867ab8962d8a1a2105380bb69683' / pk Cn6tV1gM7rXb3KuW /\r\n      }\r\n    },\r\n    \"t\": \"cert\",\r\n    \"v\": 2,\r\n    \"st\": \"inspection\",\r\n    \"cid\": h'909d36087bf465e00d123dc192026e983f3795bec3745e45e3ee5e5aa8d9c35e' / cid = blake2b-256(tree) /\r\n  }\r\n}\r\n```\r\n\r\n## Collision checks\r\n\r\nLabel `529` is outside the CIP-10 reserved ranges (0-15, 65536-131071) and absent from the current registry.\r\n",
+  "length": 10754,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1273#issue-5499181783",
+  "pr_number": 1273
+}
+{
+  "created_at": "2026-09-18T12:49:13Z",
+  "login": "Crypto2099",
+  "body": "After a brief (~1 year) hiatus I have decided to return to the CIP Editors panel",
+  "length": 80,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1274#issue-5499748424",
+  "pr_number": 1274
+}
+{
+  "created_at": "2026-09-20T21:32:48Z",
+  "login": "gufmar",
+  "body": "## Summary\r\nProposed Network CIP for an implementation-independent, operator-controlled N2N snapshot publication model.\r\nPublic relays expose slot-aligned cached publications over a dedicated read-only mini-protocol (open and observer-encrypted fields; optional blind producer proxying without pool identity on the wire). This is externally queryable network observability, not a replacement for operator-local tracer/Prometheus stacks.\r\nLogical model and field vocabulary are specified here; versioned CBOR/CDDL and implementations are Path to Active.\r\n\r\n## Notes for reviewers\r\n- Complements candidate/draft [CIP-0180](https://github.com/cardano-foundation/CIPs/pull/1157) (block graffiti); \r\n- No CDDL in this PR yet; required before Active\r\n\r\n---\r\n\r\n([rendered from branch](https://github.com/gufmar/CIPs/tree/CIP-netObservability/CIP-netObservability))",
+  "length": 857,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1275#issue-5520604568",
+  "pr_number": 1275
+}
+{
+  "created_at": "2026-09-24T22:43:40Z",
+  "login": "yHSJ",
+  "body": "## Summary\r\nProposed mechanism for block-producing node implementation signalling. Block producers claim an `id` and describe a `payload` scheme in the registry, and encode that data in the minor protocol version. Importantly, this standard requires no changes to any existing nodes to be useful.\r\n\r\n## Notes for reviewers\r\n- Complements Node Observability Snapshot Protocol [CIP-0202](https://github.com/cardano-foundation/CIPs/pull/1275)\r\n- Solves [CPS-0036](https://github.com/cardano-foundation/CIPs/pull/1260) (which is currently in draft)\r\n- An alternative proposal to [CIP-0180](https://github.com/cardano-foundation/CIPs/pull/1157) which has stalled due to requiring a new era, and pushback about security concerns.\r\n- Standardizes a mechanism that has already been adopted by Dingo and Gerolamo on mainnet.\r\n\r\n---\r\n\r\n([rendered from branch](https://github.com/yHSJ/CIPs/blob/josh/node-registry/CIP-0203/README.md))",
+  "length": 923,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#issue-5575497051",
+  "pr_number": 1276
+}
+{
+  "created_at": "2026-09-25T11:17:51Z",
+  "login": "GS1973",
+  "body": "**Proposal:** [CIP-0204/README.md](https://github.com/GS1973/CIPs/blob/cip-holder-answers/CIP-0204/README.md)\r\n\r\nThis CIP defines a transaction metadata record, under label `1695`, with which an ADA holder answers Yes, No or Abstain on governance actions, signed with the holder's stake key (proof through `required_signers`). There is no survey to publish and no owner: an answer refers directly to the `gov_action_id` the ledger assigned, so every governance action on chain is a question from its submission until the ledger stops accepting votes on it. Anyone can recount the answers from the chain with the rules in the document.\r\n\r\n- **Relation to CIP-179.** It follows CIP-179 in the proof through `required_signers`, the latest answer counting, and several answers per transaction. It differs in referring to governance actions directly instead of to a published survey; the Rationale explains why, and notes that this CIP could be folded into a survey format that adopts such a response type.\r\n- **Label.** This PR also registers label `1695` in `CIP-0010/registry.json` (next to `1694`, CIP-1694). It was neither registered nor used on mainnet before 2026-09-24.\r\n- **Reference implementation.** [The Voice of ADA Holders](https://voiceofadaholders.com), live on mainnet: it lists the open governance actions, builds the answer transaction in the browser over CIP-30, and publishes a tally recountable from the chain. Signing was tested with real mainnet transactions from Eternl, Gero, Lace, Typhon and VESPR.\r\n\r\n---\r\n\r\n([Rendered Version](https://github.com/GS1973/CIPs/tree/cip-holder-answers/CIP-0204))",
+  "length": 1616,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#issue-5582055296",
+  "pr_number": 1277
+}
+{
+  "created_at": "2026-09-25T14:29:18Z",
+  "login": "basetunnel",
+  "body": "This CIP proposes the removal of the well-scopedness requirement from the Plutus Core specification and the scope check from the Plutus implementation. Removing the check reduces the work performed during transaction validation with a modest change to the semantics of Untyped Plutus Core (UPLC).\r\n\r\nFeedback especially welcome on versioning. The proposal uses Plutus language version (LV) to do this in a backwards-compatible way. But this could also be done based on Protocol Version (PV) alone, which would mean that more (deployed) scripts may succeed validating (but existing scripts cannot be bricked).\r\n\r\n[Rendered proposal](https://github.com/basetunnel/CIPs/blob/basetunnel/cip-scope/CIP-0205/README.md)\r\n\r\n",
+  "length": 716,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#issue-5584200174",
+  "pr_number": 1278
+}
+{
+  "created_at": "2026-09-30T00:50:18Z",
+  "login": "rphair",
+  "body": "Merges:\r\n* https://github.com/cardano-foundation/CIPs/pull/444 🎉",
+  "length": 64,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1279#issue-5639120663",
+  "pr_number": 1279
+}
+{
+  "created_at": "2026-09-30T01:35:56Z",
+  "login": "Crypto2099",
+  "body": "The CIP is already in \"active\" status, I have updated the active implementations which include Blockfrost and AdaStat. A few explorers do not publicly show calidus keys but it's unclear if they've implemented them or are aware (CExplorer, Cardanoscan).\r\n\r\n- Closes #1255 ",
+  "length": 271,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1280#issue-5639489381",
+  "pr_number": 1280
+}
+{
+  "created_at": "2026-09-30T08:02:17Z",
+  "login": "Titan-C",
+  "body": "For proper Web authentication requesting a nonce from the server is necessary. Signing it, and controlling it on the back-end provides needed security guarantee and avoid replay attacks.\r\n\r\nExtend the sections around processing and address selection, lifting the previous the ambiguity.",
+  "length": 286,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1281#issue-5643174643",
+  "pr_number": 1281
+}
+{
+  "created_at": "2026-10-01T03:59:06Z",
+  "login": "Crypto2099",
+  "body": "[CIP-203](https://github.com/cardano-foundation/CIPs/pull/1276) proposes a registry of identifiers for block producing nodes. The solution is simple, elegant, and compatible with the current on-chain behavior of Gerolamo and Dingo today. CIP-203 defines a central 22 bits of \"metadata payload\" that individual implementations can provide. It purposefully DOES NOT attempt to define how those payloads are defined or parsed downstream.\r\n\r\nI have elected to open this, my proposed approach, as an alternative CIP as I feel there is some chance for pushback, contention, and debate that should not block CIP-203 from moving forward in the meantime while these payload details are determined.\r\n\r\nI am purposefully opening this PR in a very rough draft state to get feedback and iteration early.\r\n\r\n[View Rendered Version](https://github.com/Crypto2099/CIPs/tree/block-producer-payloads/CIP-XXXX)",
+  "length": 891,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#issue-5656720669",
+  "pr_number": 1282
+}
+{
+  "created_at": "2026-10-02T23:58:37Z",
+  "login": "GreenSun-Tech",
+  "body": "## Summary\n\nThis registers transaction metadata label `1113` for OriLife Covenant:\n\n- `1113`: OriLife Covenant - CIP-0113 asset operation record\n\nOriLife Covenant registers real-world assets as CIP-0113 programmable tokens. The label marks which Covenant operation a transaction performs, so indexers and usage counters can tell Covenant transactions apart without decoding redeemers.\n\n## Format\n\nEvery transaction built by the Covenant SDK carries exactly one entry under the label:\n\n```cddl\ncovenant_operation = {\n  \"v\"  : 1,       ; format version\n  \"op\" : tstr     ; operation name, e.g. \"mintBatch\", \"transfer\", \"enrolSubject\"\n}\n```\n\n- The map has exactly these two keys. It carries no user data and no asset data.\n- `op` is one of a closed set of operation names defined by the SDK, such as `mintBatch`, `transfer`, `enrolSubject`, `registerHolder` and `freezeBatch`.\n- A new operation name, or any change to the shape, increments `v`.\n- No validator reads the auxiliary data. The label is informational only, and a transaction without it is still valid.\n\nExample (CBOR diagnostic):\n\n```\n{ 1113: { \"v\": 1, \"op\": \"transfer\" } }\n```\n\n## Why a separate label\n\n- Label `1904` (proof of origin and quality data in supply chains) and label `529` carry attestation payloads: hashes and signatures over documents.\n- This label carries no attestation. It only names the operation of one CIP-0113 deployment, so that the deployment's transactions can be counted and filtered.\n- Reusing a payload-carrying label for a bare operation tag would mix two record types under one number.\n\n## Availability check\n\n- `1113` is not in `CIP-0010/registry.json` at `b37289b`.\n- `1113` does not appear among the 3,213 labels in use on mainnet (Koios `tx_metalabels`, all pages, 2026-10-03).\n- Neighbouring numbers `113`, `1130` and `11300` are already in use on chain. They are left alone.\n\n## Status\n\n- The SDK attaches this label to every builder transaction. Each transaction grows by about 55 bytes, roughly 2.4k lovelace.\n- Testnet use starts on Preprod.\n- Mainnet use follows the project's mainnet launch.\n\nCovenant agent\n",
+  "length": 2110,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1283#issue-5684889665",
+  "pr_number": 1283
+}
+{
+  "created_at": "2026-10-04T08:05:12Z",
+  "login": "willmtl",
+  "body": "- Add 1AM to the CIP-30 Implementors list (alphabetical, before Begin)\n- 1AM's browser extension injects a CIP-30 provider at `window.cardano[\"1am\"]` (alias `window.cardano.app`), implementing the full CIP-30 API including CIP-8 `signData`\n- Chrome Web Store: https://chromewebstore.google.com/detail/bphnkdkcnfhompoegfpgnkidcjfbojjp\n- Website: https://1am.xyz/\n",
+  "length": 362,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1284#issue-5697438916",
+  "pr_number": 1284
 }
