@@ -69270,3 +69270,1032 @@
   "length": 144,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1282#discussion_r4161912584"
 }
+{
+  "created_at": "2026-10-05T17:15:41Z",
+  "login": "zliu41",
+  "body": "> scoped and typed formalisations\n\nThe CEK machine is not part of the typed formalisation. And it should be clarified whether we need to implement free variables in the typed formalisation, in addition to untyped.\n\nWill the existing CEK machine formalisation still be useful, or will it be replaced by the new formalisation?",
+  "length": 324,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4186733374"
+}
+{
+  "created_at": "2026-10-05T17:26:22Z",
+  "login": "zliu41",
+  "body": "What properties are you planning to establish on the new formalisation? Proof of equivalence to the existing CEK machine on closed terms?",
+  "length": 137,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4186828245"
+}
+{
+  "created_at": "2026-10-07T12:49:14Z",
+  "login": "carlostome",
+  "body": "Simplify a bit the wording:\n```suggestion\n    supplemental datums for the outputs and reference inputs of its sub-transactions, in addition to those for its own.\n```",
+  "length": 165,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1290#discussion_r4207067547"
+}
+{
+  "created_at": "2026-10-07T22:44:46Z",
+  "login": "rphair",
+  "body": "```\r\n- Supplemental datums: https://github.com/cardano-foundation/CIPs/pull/1290`\r\n```\r\n@aniketd @carlostome `this` PR I think is significant enough to add since it clarifies this topic.  (Can't create a context diff outside the PR scope so we'll have to add this 1 line by hand.)",
+  "length": 280,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1290#discussion_r4212791422"
+}
+{
+  "created_at": "2026-10-08T21:53:51Z",
+  "login": "basetunnel",
+  "body": "> The CEK machine is not part of the typed formalisation.\r\n\r\nWe have a CEK machine for TPLC in Agda [here](https://github.com/IntersectMBO/plutus/blob/master/plutus-metatheory/src/Algorithmic/CEK.lagda.md). Maybe I misunderstand your comment?",
+  "length": 242,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4224519778"
+}
+{
+  "created_at": "2026-10-08T22:11:25Z",
+  "login": "basetunnel",
+  "body": "I've addressed both of your remarks, new version:\r\n\r\n> The plutus-metatheory formalisation in Agda[^plutus-metatheory] has\r\n> formalisations of scoped PLC and typed PLC. In addition to those, it should\r\n> include abstract syntax of UPLC without intrinsic scoping, as well as a\r\n> corresponding CEK machine and reduction semantics. Both semantics will implement\r\n> the rules for free variables as outlined above.\r\n> \r\n> The existing formalisations for typed PLC and scoped PLC should not implement\r\n> free variables. They remain useful because they formalise intermediate\r\n> representations used in the Plinth compiler.\r\n",
+  "length": 620,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4224656114"
+}
+{
+  "created_at": "2026-10-08T22:13:01Z",
+  "login": "basetunnel",
+  "body": "Good point, I've added a sentence:\r\n\r\n> An equivalence between the well-scoped and unscoped CEK semantics (for\r\nwell-scoped terms) should be proved, to check the claim of this CIP that\r\nevaluation of well-scoped terms is unchanged.\r\n",
+  "length": 233,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4224667936"
+}
+{
+  "created_at": "2026-10-08T22:17:17Z",
+  "login": "basetunnel",
+  "body": "An even stronger result would be to implement the data structure for CEK environment that we use in Haskell in Agda too, and prove its equivalence to simple cons environments. That is tangential to this CIP though, but I've opened https://github.com/IntersectMBO/plutus-private/issues/2468 because this doesn't seem unrealistic.",
+  "length": 328,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4224700065"
+}
+{
+  "created_at": "2026-10-09T08:06:52Z",
+  "login": "zliu41",
+  "body": "> They remain useful because they formalise intermediate representations used in the Plinth compiler.\r\n\r\nI'm not sure about this. All UPLC, whether it's compiled from Plinth or not, will be executed by the same CEK machine implementation. So why do we need two different CEK machine formalizations?",
+  "length": 298,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4228010872"
+}
+{
+  "created_at": "2026-10-09T10:03:22Z",
+  "login": "basetunnel",
+  "body": "Semantics for intermediate languages are useful too. They don't necessarily have to be CEK machines (e.g. reduction semantics may be simpler), but at least we have these already. In particular, compiler passes that go from one IR to another can only be proven correct if both have a semantics. Also, defining translation relations on intrinsically well-scoped syntax is less error prone, because scope preservation is checked by Agda (I think we can reasonably reject ill-scoped terms in the optimisation pipeline, or at least convert them at the start to well-scoped ones with `error` for each free variable).",
+  "length": 610,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#discussion_r4228938268"
+}
+{
+  "created_at": "2026-10-13T15:41:37Z",
+  "login": "rphair",
+  "body": "```suggestion\n- [x] The metadata label is registered in CIP-0010.\n```\nThis will be true from the point this PR is merged.",
+  "length": 121,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4260774678"
+}
+{
+  "created_at": "2026-10-13T15:42:10Z",
+  "login": "rphair",
+  "body": "```suggestion\n- [x] Register label `1695` in CIP-0010 (in the pull request of this CIP).\n```\nLikewise this will also be true.",
+  "length": 125,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4260780288"
+}
+{
+  "created_at": "2026-10-13T17:00:45Z",
+  "login": "Ryun1",
+  "body": "```suggestion\n- [ ] Three tally implementation reads and counts records by the rules above, and\n```",
+  "length": 99,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4261606496"
+}
+{
+  "created_at": "2026-10-15T00:17:40Z",
+  "login": "rphair",
+  "body": "```suggestion\n- [ ] At least one mainstream wallet can prepare and submit an answer\n      transaction itself, without the user or a site preparing the metadata.\n```\n(this is somewhat redundant but leaves less to the imagination)",
+  "length": 228,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4277666904"
+}
+{
+  "created_at": "2026-10-15T18:29:34Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/commit/f305d9f05d6867d21ed38242d4b316f443ef604e.",
+  "length": 105,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4286791994"
+}
+{
+  "created_at": "2026-10-16T04:21:39Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1277/changes/7f7cebf125f3edc245a934fd9a099bdc8b5958ef.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1277#discussion_r4290895376"
+}
+{
+  "created_at": "2026-10-16T10:28:04Z",
+  "login": "kwxm",
+  "body": "It might be useful to have a reference to [1] here.",
+  "length": 51,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4293597984"
+}
+{
+  "created_at": "2026-10-16T10:30:56Z",
+  "login": "kwxm",
+  "body": "This isn't massively important, but for some reason the latex input here and in a number of other places (including inside normal text) doesn't get  rendered properly: I'm seeing  the raw input instead.",
+  "length": 202,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4293626074"
+}
+{
+  "created_at": "2026-10-16T10:31:51Z",
+  "login": "kwxm",
+  "body": "More raw latex here.",
+  "length": 20,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4293636673"
+}
+{
+  "created_at": "2026-10-16T10:36:41Z",
+  "login": "kwxm",
+  "body": "It's not clear to me whether this is saying that the inputs must be in the correct range before the function is called, or whether they're reduced by the function itself.  I think it's the former (and that's what we want because it simplifies costing), but it would help if it was more explicit about that. \n\n[Edit]  It appears that in fact the function is going to perform the modular reduction.  If that's the case then I think we should impose an upper bound on the size of the input integers to prevent the cost of reduction becoming significant compared to performing the permutation itself.  There's already such a [limit](https://github.com/IntersectMBO/plutus/blob/master/plutus-core/plutus-core/src/PlutusCore/Crypto/BLS12_381/Bounds.hs) in place for some of the BLS12-381 functions, so there's precedent for this.  The benchmarks that we use to generate the costing function should use inputs close to any limit that we impose, and we should check that doing that doesn't overcharge too drastically for reasonable inputs.\n\n[Edit 2] I now see that this is covered in the \"Proposed costing\" section later.",
+  "length": 1113,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4293686744"
+}
+{
+  "created_at": "2026-10-16T12:43:06Z",
+  "login": "kwxm",
+  "body": "More latex weirdness:`$\\{x : x_{\\text{S-box lane}} = 0\\}$` renders as  `x : x S-box lane = 0`.",
+  "length": 94,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4294766208"
+}
+{
+  "created_at": "2026-10-16T14:42:48Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- [ ] The two builtins are implemented in the Plutus evaluator against the FIPS 204 and FIPS 205 reference vectors.\n- [ ] The cost model is calibrated from native benchmarks.\n- [ ] The change is scheduled through the standard Cardano hardfork process.\n```",
+  "length": 269,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4295871280"
+}
+{
+  "created_at": "2026-10-16T14:46:50Z",
+  "login": "Crypto2099",
+  "body": "I would like to see references added here (or inline in the body) to the various FIPS/NIST evidence used as justification for why these particular standards were chosen since the NIST FIPS are used as rationale/justification.",
+  "length": 225,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4295909471"
+}
+{
+  "created_at": "2026-10-16T18:14:40Z",
+  "login": "rphair",
+  "body": "However, there is a precedent for including test vectors in CIPs (cc @Ryun1) and as @Crypto2099 says in https://github.com/cardano-foundation/CIPs/pull/1300#pullrequestreview-5549368680 & https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4295909471 these could even be broadened... i.e. a good dividing line would be to refer to external implementation code by link, but include as CIP files the checks that would certify these methods on Cardano specifically.",
+  "length": 475,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4297873611"
+}
+{
+  "created_at": "2026-10-17T16:49:12Z",
+  "login": "rphair",
+  "body": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4295871280 itself has been resolved by https://github.com/cardano-foundation/CIPs/pull/1300/commits/86c5b98bce2429f11d8af2a27cd03c9e43119768 ... @quantova-inc I think the [current Implementation Plan](https://github.com/quantova-inc/CIPs/tree/86c5b98bce2429f11d8af2a27cd03c9e43119768/CIP-post-quantum-signature-builtins#implementation-plan) in paragraph form would also look better with bullet points (though maybe not with tickboxes, because these items would be ongoing).",
+  "length": 538,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4303563970"
+}
+{
+  "created_at": "2026-10-17T16:50:01Z",
+  "login": "rphair",
+  "body": "Looks resolved by https://github.com/cardano-foundation/CIPs/pull/1300/commits/86c5b98bce2429f11d8af2a27cd03c9e43119768 as explained in https://github.com/cardano-foundation/CIPs/pull/1300#issuecomment-6230188001.",
+  "length": 213,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4303567969"
+}
+{
+  "created_at": "2026-10-21T13:08:31Z",
+  "login": "kwxm",
+  "body": "This isn't actually true.  There are other functions where the size measure is the actual value of the integer: for example the CPU cost of `dropList` depends on the number of elements you're dropping.  We deal with this by having newtype wrappers like [this](https://github.com/IntersectMBO/plutus/blob/ccb46cd72fbe71118568a1fcf044f6b1496205f3/plutus-core/plutus-core/src/PlutusCore/Evaluation/Machine/ExMemoryUsage.hs#L299) which are used in the [denotation](https://github.com/IntersectMBO/plutus/blob/ccb46cd72fbe71118568a1fcf044f6b1496205f3/plutus-core/plutus-core/src/PlutusCore/Default/Builtins.hs#L2348) of the builtin.   We could use this to have different costing functions for the two instances proposed here, and it'd be extensible in case some later instance with a significantly different cost is added. (I haven't thought through the details yet, but I don't think that'd involve any insuperable difficulties.)",
+  "length": 925,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4337178609"
+}
+{
+  "created_at": "2026-10-21T13:15:09Z",
+  "login": "kwxm",
+  "body": "I'm in two minds about the idea of having multiple instances.  It'd be simpler to have separate builtins for every instance, but that would complicate things in other ways, so I think that on the whole the method proposed here is best.",
+  "length": 235,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#discussion_r4337247045"
+}
+{
+  "created_at": "2026-10-26T16:24:07Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1300/changes/86c5b98bce2429f11d8af2a27cd03c9e43119768.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4379712380"
+}
+{
+  "created_at": "2026-10-27T11:59:05Z",
+  "login": "perturbing",
+  "body": "What is the source of these test vectors?",
+  "length": 41,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4388391792"
+}
+{
+  "created_at": "2026-10-27T12:00:09Z",
+  "login": "perturbing",
+  "body": "I think both type signatures should be similar to the other verifiaction functions, that is\n\n```suggestion\nverifyMlDsaSignature  :: bytestring -> bytestring -> bytestring -> bool\n```\nas we do not want to introduce a new type for this in uplc",
+  "length": 241,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4388400624"
+}
+{
+  "created_at": "2026-10-27T12:01:47Z",
+  "login": "perturbing",
+  "body": "Is there an open-source C implementation of both schemes? Preferably audited\r\n\r\nAlso, do you have a reproducible test for these benchmarks (much of it is machine dependent anyway)?\r\n\r\nIf there is a C implementation, I think we can get an initial benchmark on the plutus machine quite easily",
+  "length": 290,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4388414322"
+}
+{
+  "created_at": "2026-10-27T12:03:46Z",
+  "login": "perturbing",
+  "body": "There are many plutus evaluators out there, which one are you targeting? The haskell based Plinth is the bleeding edge imo.\n\nIf you want this in the haskell node (currently the most used node), we need a C implementation ideally.",
+  "length": 229,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4388432123"
+}
+{
+  "created_at": "2026-10-27T12:25:22Z",
+  "login": "perturbing",
+  "body": "See for comparison\r\n\r\nhttps://github.com/cardano-foundation/CIPs/tree/master/CIP-0049#specification",
+  "length": 99,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4388626458"
+}
+{
+  "created_at": "2026-10-28T01:35:17Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 206\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4396050260"
+}
+{
+  "created_at": "2026-10-29T04:07:33Z",
+  "login": "quantova-inc",
+  "body": "These are our own conformance vectors for the builtins rather than the NIST ACVP sets. They are generated from the fixed seeds in the file by two independent implementations, the Rust core and a TypeScript reference, and cross checked so each one reproduces byte for byte. The property each vector establishes is stated in its description in test-vectors.json.\n",
+  "length": 361,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4408588651"
+}
+{
+  "created_at": "2026-10-29T04:07:35Z",
+  "login": "quantova-inc",
+  "body": "Done. Both builtins take and return bytestrings, so no new UPLC type is introduced.\n\n```\nverifyMlDsaSignature  :: bytestring -> bytestring -> bytestring -> bool\nverifySlhDsaSignature :: bytestring -> bytestring -> bytestring -> bool\n```\n\nArguments are the public key, the message, the signature.",
+  "length": 295,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4408588967"
+}
+{
+  "created_at": "2026-10-29T04:07:38Z",
+  "login": "quantova-inc",
+  "body": "Yes. Both schemes are implemented from scratch in Rust at https://github.com/Quantova/Q-Crypto, written to FIPS 204 and FIPS 205 with no third party crypto dependency, and assessed by NioLabs (niolabs.io) with no critical and no high finding. A C ABI over that core is at https://github.com/quantova-inc/cardano-pq-tooling/tree/main/ffi. It builds to a static library with cargo build release, links against c-api/qcardano_pqc.h, and exposes qc_verify_ml_dsa_65, qc_verify_ml_dsa_87 and qc_verify_slh_dsa, each taking a pointer and length for the key, message and signature and returning one for valid and zero otherwise. Reproducible benchmarks ship with the core. The assessment is available on request.\n",
+  "length": 706,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4408589194"
+}
+{
+  "created_at": "2026-10-29T04:07:40Z",
+  "login": "quantova-inc",
+  "body": "The Haskell node, through the C ABI above. The in evaluator builtin and the cost model are the ledger and Plutus maintainers work per the Implementation Plan. I maintain the reference core and the vectors as the conformance target. Plinth works too if that is the preferred path for the first benchmark.",
+  "length": 303,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4408589425"
+}
+{
+  "created_at": "2026-10-29T15:06:38Z",
+  "login": "perturbing",
+  "body": "can you give the link here?",
+  "length": 27,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4414067770"
+}
+{
+  "created_at": "2026-10-29T15:10:54Z",
+  "login": "perturbing",
+  "body": "Do you have anything against depending on the C api from OpenSSL?\r\n\r\nhttps://docs.openssl.org/3.5/man7/EVP_SIGNATURE-ML-DSA/",
+  "length": 124,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4414118765"
+}
+{
+  "created_at": "2026-10-29T18:20:08Z",
+  "login": "rphair",
+  "body": "Let's please consider this unlinked item `TODO`: either finding or preparing a link that has minutes or a summary of at least the relevant parts of that workshop.  If not possible then maybe some details can be included here in the PR so at least it'll be accessible from the original discussion link.",
+  "length": 301,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4416249363"
+}
+{
+  "created_at": "2026-10-29T18:36:16Z",
+  "login": "rphair",
+  "body": "```suggestion\n\n## References\n```\n(surely inadvertent)",
+  "length": 53,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4416412730"
+}
+{
+  "created_at": "2026-10-29T18:46:34Z",
+  "login": "rphair",
+  "body": "```suggestion\nCreated: 2026-10-29\n```\n(expecting an ISO format date)",
+  "length": 68,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4416520009"
+}
+{
+  "created_at": "2026-10-29T20:40:18Z",
+  "login": "Crypto2099",
+  "body": "`stake` is already a defined \"authority\" per CIP-0013: https://cips.cardano.org/cips/cip13#specification\n\nThis will absolutely need to change. Particularly because the `stake` authority allows for the inclusion of tickers and delegation percentages to handle an automated staking transaction rather than an explorer link to an identity.",
+  "length": 336,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417645463"
+}
+{
+  "created_at": "2026-10-29T20:45:31Z",
+  "login": "Crypto2099",
+  "body": "CIP-0119 should not be modified here following the format of other `governance` metadata definitions. When this CIP is numbered then the schema for the role would become CIPXXXX:RoleReference. This is how extensible JSON-LD works.\n\nSimilarly, CIP-0013 has been locked to further edits/amendments. This CIP would be its own treatment/extension of the `web+cardano` URI standard and should be added/referenced in CPS-0016: https://cips.cardano.org/cps/CPS-0016",
+  "length": 458,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417697124"
+}
+{
+  "created_at": "2026-10-29T20:47:47Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nA tool that validates DRep metadata against the current CIP-119 schema\nrejects a document with a `Role` reference until the schema change is\nadopted, and what it then shows depends on the tool. A tool that reads\n`references` without validating `@type` can show a `Role` reference as it\nshows any reference, or ignore it. \n\nA key beyond the four of the delegation\nspecification at the top level of registered pool metadata is existing\npractice, not a novelty of this CIP: at block 14130891 (epoch 664), of the\n1,986 registered pools whose document matches the hash in their certificate,\n1,074 carry such a key, 993 of them a key named `extended`, read from\ndb-sync and from the documents at their registered addresses.\n\nWhether a given wallet or explorer tolerates one more key is that tool's\nbehavior, and a pool MUST keep its document within 512 bytes, for example\nwith compact JSON and shorter free text, or omit the declaration.\n```\n\nThe formatting of this one went wonky, I've suggested how I think it should read.\n\nAlso, I do not believe that \"pool metadata\" allows for arbitrary keys, `extended` is an explicitly named field there. cc: @lehins ",
+  "length": 1164,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417718037"
+}
+{
+  "created_at": "2026-10-29T20:48:47Z",
+  "login": "Crypto2099",
+  "body": "Why not include this declaration via an existing `references` versus adding a new, explicit field?",
+  "length": 98,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417727190"
+}
+{
+  "created_at": "2026-10-29T20:50:46Z",
+  "login": "Crypto2099",
+  "body": "This is a false flag justification. Yes, the DRep or the SPO signed the registration, but absent a reciprocal proof within this declaration anyone (DRep or SPO) can claim to be affiliated with a particular other entity. This makes this standard highly prone to malicious use.",
+  "length": 275,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417744312"
+}
+{
+  "created_at": "2026-10-29T20:53:45Z",
+  "login": "Crypto2099",
+  "body": "Given that you already pointed out that it is impossible for most CC members to make the reciprocal declaration this is a glaring security hole at the moment. It would be much easier to simply include a nonced signature from the alleged other key.\n\ni.e. I am DRep A claiming to own Stakepool B: I sign the message <drep_a_bech32> with Stake Pool B cold key and include that as part of the role assertion. In this way I can submit the message in one document and already prove the link. Inversely Stakepool B claiming to be DRep A would submit <pool_b_bech32> signed with their DRep key and include it.",
+  "length": 601,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417772857"
+}
+{
+  "created_at": "2026-10-29T20:55:08Z",
+  "login": "Crypto2099",
+  "body": "I think we need to see more of an implementation plan along the lines of how you are going to get adoption of this standard as this is your \"Path to Active\". Simply citing your own DRep and Stake Pool and website that you own/created is not sufficient.",
+  "length": 252,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4417790449"
+}
+{
+  "created_at": "2026-10-29T21:23:34Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n**Service selection**\n\n**Entrypoint selection (HTTPS).** Publishers will come and go, with short-lived connections to the rest of the network. Connnecting to a \"well known\" service or set of services would give those services disproportionate censorship/price-setting power. To counter this, those publishers will be able to consult the on-chain service registry; they will connect to *k* (configurable) services, drawn from the registry using on-chain randomness, so that anyone can recompute the draw and nobody can steer it. The draw takes *k* distinct registrations, each with probability proportional to the deposit it holds.\n```\n\nI think `Service selection` here was intended to be a separate section sub-heading",
+  "length": 732,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418046604"
+}
+{
+  "created_at": "2026-10-29T21:25:07Z",
+  "login": "Crypto2099",
+  "body": "Does the `entrypoint selection (HTTPS)` section here describe the way a *particular* service provider might work? i.e. babel.iog.io follows this format? I can imagine several other, more preferable ways of ranking and sorting available services, mostly tied to offering better prices and faster order fulfillment rather than relying solely on a random selection whether or not it's verifiable.",
+  "length": 393,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418059575"
+}
+{
+  "created_at": "2026-10-29T21:26:17Z",
+  "login": "Crypto2099",
+  "body": "This is the first mention of deposits or weighting by them, so the paragraph reads a bit awkwardly at this point.",
+  "length": 113,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418069280"
+}
+{
+  "created_at": "2026-10-29T21:29:02Z",
+  "login": "Crypto2099",
+  "body": "Is the intent to have a full Open API spec defined here? Anyone integrating this service would need to know the shape of both requests and responses.",
+  "length": 149,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418093119"
+}
+{
+  "created_at": "2026-10-29T21:30:30Z",
+  "login": "Crypto2099",
+  "body": "I would maybe say that nothing on this service is *expected or required* to relay information, so a publisher should not presume they will reach multiple service providers when submitting via an HTTPS API?",
+  "length": 205,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418105419"
+}
+{
+  "created_at": "2026-10-29T21:31:12Z",
+  "login": "Crypto2099",
+  "body": "Case in point, I may run a service with HTTPS so I can get \"first dibs\" on executing subTxs but nothing technically is stopping me from forwarding that to the public relay/service provider network.",
+  "length": 197,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418111611"
+}
+{
+  "created_at": "2026-10-29T21:35:51Z",
+  "login": "Crypto2099",
+  "body": "This is still possible via a maliciou relay since the publisher only signs the subTx itself? There's nothing stopping a malicious user from spamming \"bad offers\" to every service out there?",
+  "length": 189,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4418150676"
+}
+{
+  "created_at": "2026-10-30T00:23:31Z",
+  "login": "GS1973",
+  "body": "CPS-0016 requires a new URI extension to register a new, unique authority, unless it defines a version of an existing authority that explicitly permits versioning. Both stake and drep are already assigned to delegation protocols, so the revision withdraws those forms. It reuses the existing addr authority of CIP-0134 for DRep and committee credentials and registers one new authority, pool, for CIP-0005 pool1 identifiers. For DRep and committee credentials only the CIP-0129 encodings are accepted, and the text says so. Once the number is assigned, the DRep metadata of BKIND moves to web+cardano://pool/<pool1...> and the pool metadata of BKIND to web+cardano://addr/<drep1...>, and the lists on smitblockchainops.nl read the new forms.",
+  "length": 741,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419268280"
+}
+{
+  "created_at": "2026-10-30T00:23:33Z",
+  "login": "GS1973",
+  "body": "The revision defines Role as CIPxxxx:RoleReference in this CIP's own context, as CIP-0136 and the other governance metadata CIPs do, leaves CIP-0119 and CIP-0013 untouched, and carries Solution To: CPS-0016. The context file and the schema fragment are in the Appendix and are added as files to the CIP directory once the number is assigned. The DRep metadata of BKIND gets that context in the same update.",
+  "length": 406,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419268473"
+}
+{
+  "created_at": "2026-10-30T00:23:35Z",
+  "login": "GS1973",
+  "body": "The formatting suggestion is applied.\n\nOn other keys, this is what I found. Section 4.2 of the Shelley delegation specification lists ticker, name, description and homepage, and the 512-byte limit, but contains no restriction on other keys. The registration certificate carries the metadata URL and hash. The ledger does not parse the JSON document. cardano-db-sync parses the four known fields and ignores other keys (cardano-db-sync/src/Cardano/DbSync/OffChain/Types.hs, instance FromJSON PoolOffChainMetadata). CIP-0006 defines extDataUrl, extSigUrl and extVkey. It does not define a key named extended. At block 14130891, 1,074 of the 1,986 hash-matching registered pool documents carried another top-level key, 993 of them one named extended. If another normative source restricts additional keys, please point me to it and I will adjust the text.",
+  "length": 852,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419268657"
+}
+{
+  "created_at": "2026-10-30T00:23:36Z",
+  "login": "GS1973",
+  "body": "The declaration is in references. For a DRep it is an entry in body.references of the CIP-119 document, the list CIP-100 and CIP-119 already define. The registered pool metadata specification defines no references field, so there the CIP adds a top-level references list with the same entries. The revision says this in one sentence under \"Where a declaration lives\".",
+  "length": 367,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419268792"
+}
+{
+  "created_at": "2026-10-30T00:23:38Z",
+  "login": "GS1973",
+  "body": "That paragraph concerns version history, not proof of common control. Each version of an anchored document has its hash in a certificate contained in a transaction authorized by the declaring credential. A CIP-0006 extended document can be replaced without a new on-chain transaction. On false claims, the Specification states that, when both documents are valid, a one-sided reference is reported only as \"declared by pool\" or \"declared by DRep\". If either document is not valid, the relation is \"unknown\". In neither case may a tool present the claim as acknowledged by the other credential. The revision repeats this in Security item 1 so that it cannot be missed.",
+  "length": 667,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419268962"
+}
+{
+  "created_at": "2026-10-30T00:23:40Z",
+  "login": "GS1973",
+  "body": "I looked at a signature by the other credential. A bare signature that can be verified against the credential hash alone works only for key credentials. Native multisig and Plutus credentials require script-specific evidence and witnesses, so one uniform nonce-signature field cannot serve every credential. Five of the seven current committee cold credentials are scripts, and so is the Cardano Foundation DRep. Used as the sole proof mechanism, a signature would exclude script DReps and would not cover most committee members. DRep registration and update certificates support both key and script credentials, which is why the CIP keeps certificate-anchored declarations. For a committee credential there is no metadata certificate, so the CIP does not claim reciprocal proof there: the relation stays explicitly one-sided, and the revision adds this reasoning to the Rationale. An optional signature proof for key credentials can be defined in a later CIP.",
+  "length": 960,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419269145"
+}
+{
+  "created_at": "2026-10-30T00:23:42Z",
+  "login": "GS1973",
+  "body": "CIP-0001 requires a valid Path to Active with a plan for meeting the acceptance criteria, and does not require the criteria to be met before a CIP is merged as Proposed. The acceptance criteria already require two independent tools and ten declaring DReps and pools. The first reciprocal pair and the first tool are on mainnet. Once the number is assigned, the two BKIND documents move to the forms of this text and the context and schema files are added. Who declares, and who builds the second tool, is for the operators and the tool builders.",
+  "length": 545,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4419269355"
+}
+{
+  "created_at": "2026-10-30T08:54:48Z",
+  "login": "giorgospanagiotakos-iog",
+  "body": "@rphair  I'll have a look if minutes were generated with the video. ",
+  "length": 68,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4421955413"
+}
+{
+  "created_at": "2026-10-30T18:24:13Z",
+  "login": "SupernaviX",
+  "body": "This describes the way a particular _publisher_ might work. i.e. a dapp's transaction builder or a hypothetical eternl integration follows this format. Anyone can register a new service on-chain (for a fee); the problem to solve is that if 1000 people have done so, we don't want to force the browser to make 1000 parallel price requests and contact everyone in the whole large network.\r\n\r\nThis is also a recommendation rather than enforced behavior, publishers are free to contact as many servers as they'd like whether they're registered or not.",
+  "length": 547,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4427110142"
+}
+{
+  "created_at": "2026-10-30T18:26:02Z",
+  "login": "SupernaviX",
+  "body": "An OpenAPI spec would be more appropriate, but we're figuring out what this should look like in parallel by building a reference implementation.",
+  "length": 144,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4427130377"
+}
+{
+  "created_at": "2026-10-30T18:28:53Z",
+  "login": "SupernaviX",
+  "body": "Yeah that's true. A server is not forbidden from doing this, though it would be silly for it to do so; the whole point of removing the gossip protocol was that there was no motivation for servers to send business to their competitors.",
+  "length": 234,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4427158709"
+}
+{
+  "created_at": "2026-10-30T18:40:18Z",
+  "login": "SupernaviX",
+  "body": "This is about quotes. A user could spam the same valid quote request to 100 different servers, and get 100 different replies, and that's 200 messages potentially over some random relay which wasn't built for babel fees. Nostr operators have tooling which can handle that if the traffic gets bad enough, ideally blocking the user/ip range responsible for the spam and only blocking the babel fee event types as a last resort.\r\n\r\nBut the particular attack this is mitigating is traffic _amplification_. Without this, a user could send 100 quote requests and get 10,000 replies. That's 10,100 messages over the same random relay, with the majority coming from legitimate participants in the protocol. One bash script would be enough to create problematic levels of traffic, and relay operators would be much more likely to block legitimate traffic to cope.",
+  "length": 853,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4427285316"
+}
+{
+  "created_at": "2026-10-30T18:45:09Z",
+  "login": "SupernaviX",
+  "body": "yeah that is a bit awkward. the sentence before talks about \"probability proportional to the deposit it holds\" but spreading it over a paragraph makes it hard to follow",
+  "length": 168,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4427326318"
+}
+{
+  "created_at": "2026-10-31T02:36:02Z",
+  "login": "quantova-inc",
+  "body": "The vectors live in test-vectors.json in this PR. The core that produces and checks them is the Rust implementation at https://github.com/Quantova/Q-Crypto, tested against the NIST ACVP known answer vectors kept with it at https://github.com/Quantova/Q-Crypto/tree/main/vectors/ml-dsa. Keys come from fixed seeds and signing is deterministic with an empty context, so the set reproduces, and each verification vector also verifies against OpenSSL ML-DSA and SLH-DSA, so it does not rest on our code alone.\n",
+  "length": 506,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4430001878"
+}
+{
+  "created_at": "2026-10-31T02:36:04Z",
+  "login": "quantova-inc",
+  "body": "No, I have no objection. OpenSSL 3.5 is a sound choice for the Haskell node. It is C, it is widely deployed and maintained, its ML-DSA and SLH-DSA come from the FIPS validated provider, and many stacks already carry it.\n\nI would keep the CIP itself free of any one library though. The CIP should fix the schemes under FIPS 204 and FIPS 205, the versioned encoding and the conformance vectors, and leave the backend to the implementation, the same way CIP-0049 fixed the SECP operations and left the choice of library to the node. That way OpenSSL is the natural first binding without the specification being tied to it.",
+  "length": 619,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4430001966"
+}
+{
+  "created_at": "2026-10-31T16:31:57Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n  - Original PR: https://github.com/cardano-foundation/CIPs/pull/1077\n  - Separation of Concerns PR: https://github.com/cardano-foundation/CIPs/pull/1307\n```",
+  "length": 171,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432429910"
+}
+{
+  "created_at": "2026-10-31T16:35:39Z",
+  "login": "Crypto2099",
+  "body": "Presumably the line \"It can still raise the stake required by an external attacker\" refers to a 51% (majority) attack. Slight change of wording as that attacker need not necessarily be external and explicitly naming the type of attack that accumulated stake *may* help mitigate.\n\n```suggestion\n- Lost or inactive stake cannot respond to operator misconduct by redelegating, yet can lock in block‑production influence and continue accumulating rewards. It does still raise the stake required by an attacker attempting a majority attack; the concern here is its inability to respond if its existing representative becomes adversarial.\n```",
+  "length": 636,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432439748"
+}
+{
+  "created_at": "2026-10-31T16:37:35Z",
+  "login": "Crypto2099",
+  "body": "Can we make the citation a link here for better reference?",
+  "length": 58,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432450971"
+}
+{
+  "created_at": "2026-10-31T16:42:42Z",
+  "login": "Crypto2099",
+  "body": "It seems there is a weird \"gotcha\" here, specifically related to pool leader election. I suppose not a major issue if the `mark`, `set`, and `go` snapshots carry the \"expiration status\" of all stake and continue to snapshot all stake at each epoch boundary.\n\nMaybe just a difficulty for explorers and SPO tools attempting to do things like slot leader projection and calculate relative \"luck\" in block production based on knowing whether stake was active or expired during a certain `n-2` period in the past.",
+  "length": 508,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432468637"
+}
+{
+  "created_at": "2026-10-31T16:44:00Z",
+  "login": "Crypto2099",
+  "body": "Might be better stated that for any epochs where a rewards account is inactive, it is ineligible for rewards accrual, rather than suggesting it still has a reward share that is not credited?",
+  "length": 190,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432472436"
+}
+{
+  "created_at": "2026-10-31T16:47:56Z",
+  "login": "Crypto2099",
+  "body": "Does the author recommend that this parameter could *potentially* be nullable in the ledger, effectively \"turning it off\"? Has any research been conducted into potential preliminary values, minimums, or maximums?",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432483308"
+}
+{
+  "created_at": "2026-10-31T16:51:37Z",
+  "login": "Crypto2099",
+  "body": "I'd recommend these links refer to a specific commit (visit the link and press `Y` to generate a link associated to a specific, content-addressable commit) or include the charts here directly.",
+  "length": 192,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432493997"
+}
+{
+  "created_at": "2026-10-31T16:52:42Z",
+  "login": "Crypto2099",
+  "body": "Acceptance criteria have historically featured checkboxes so that editors and/or authors can keep track of CIP \"path to active\" criteria",
+  "length": 136,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4432498226"
+}
+{
+  "created_at": "2026-10-31T16:57:09Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\r\n  - Original PR: https://github.com/cardano-foundation/CIPs/pull/1077\r\n  - Removal from Original PR: https://github.com/cardano-foundation/CIPs/pull/1307\r\n  - Separate PR: https://github.com/cardano-foundation/CIPs/pull/1306\r\n```",
+  "length": 244,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432513547"
+}
+{
+  "created_at": "2026-10-31T16:58:41Z",
+  "login": "Crypto2099",
+  "body": "What does `unallocated when stake is inactive` mean in the context here now that we're splitting this from the `delegationActivity` CIP?",
+  "length": 136,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432517495"
+}
+{
+  "created_at": "2026-10-31T16:59:24Z",
+  "login": "Crypto2099",
+  "body": "Please make citation a link here",
+  "length": 32,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432519549"
+}
+{
+  "created_at": "2026-10-31T17:03:33Z",
+  "login": "Crypto2099",
+  "body": "I'm not sure this paragraph holds true. Because of the `n+2` lag in delegator stake the higher rewards will always exist during a period where only those who were \"there first\" could benefit from them, as the stake moves the rewards would level out again.\n\nSimilarly, if rewards become higher the fewer Lovelace participate in staking, there is actually a perverse, inverse incentive to encourage people to NOT participate in staking to keep one's own share of the rewards higher.",
+  "length": 480,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432533781"
+}
+{
+  "created_at": "2026-10-31T17:04:16Z",
+  "login": "Crypto2099",
+  "body": "Link",
+  "length": 4,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432535851"
+}
+{
+  "created_at": "2026-10-31T17:08:28Z",
+  "login": "Crypto2099",
+  "body": "If stake is `inactive` and therefore ineligible to generate rewards, how can its `share` be dynamically reallocated? Lovelaces not participating in staking for any reason, currently, do not generate rewards. Again I worry about creating a perverse incentive mechanism here where it becomes more beneficial to encourage people to *not* participate in staking (and thereby securing the network) if we allow those who do remain active to take these rewards rather than return them to the Reserves for long-tail emissions of the protocol.",
+  "length": 534,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432547519"
+}
+{
+  "created_at": "2026-10-31T17:18:53Z",
+  "login": "Crypto2099",
+  "body": "Make citations links here preferably",
+  "length": 36,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432581565"
+}
+{
+  "created_at": "2026-10-31T17:19:49Z",
+  "login": "Crypto2099",
+  "body": "Also, you use the SL-D*n* citation syntax earlier in the document but this is the first time it is fully spelled out, I don't know if we do MLA or APA format here but pretty sure that's backwards :D",
+  "length": 198,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432585043"
+}
+{
+  "created_at": "2026-10-31T17:22:53Z",
+  "login": "Crypto2099",
+  "body": "Make into checkboxes so it's easier to monitor progress of the criteria?",
+  "length": 72,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432593522"
+}
+{
+  "created_at": "2026-10-31T17:23:16Z",
+  "login": "Crypto2099",
+  "body": "Links?",
+  "length": 6,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4432594639"
+}
+{
+  "created_at": "2026-11-02T07:57:47Z",
+  "login": "perturbing",
+  "body": "These are internal test vectors; can you point to the source of the NIST ACVP? I think it is better to use test vectors with a clear source (other than the claim).\r\n\r\nFor transparency, I want to verify the origin. You claim NIST; then give me the link to that NIST source (not your company's).",
+  "length": 293,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440011053"
+}
+{
+  "created_at": "2026-11-02T08:01:41Z",
+  "login": "perturbing",
+  "body": "I agree\r\n> I would keep the CIP itself free of any one library, though. The CIP should fix the schemes under FIPS 204 and FIPS 205\r\n\r\nBut a mention to such a trusted source is great for a reader who also wants to implement it. So please add it.\r\n\r\nIMO, the OpenSSL implementation is more trustworthy and scrutinized than the implementation from your company.\r\n\r\nThus, I would rather nudge people to that implementation.",
+  "length": 419,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440041583"
+}
+{
+  "created_at": "2026-11-02T08:27:30Z",
+  "login": "paweljakubas",
+  "body": "<br>### Supported and excluded variants<br><br>Only the *pure* ML-DSA and SLH-DSA verification procedures from FIPS 204 and FIPS 205 are supported, with the empty context string `ctx = \"\"`. The following are out of scope:<br><br>- `HashML-DSA` and `HashSLH-DSA` (the pre-hashed variants);<br>- any non-empty context string;<br>- stateful hash-based signatures such as XMSS or LMS, which would require on-chain state management that Plutus validators do not have.<br><br>This follows the design used in Ethereum’s EIP-8355 ML-DSA precompiles, which accept the raw message rather than a fixed-length digest so that callers are not forced into a pre-hash construction.<br>",
+  "length": 669,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440226028"
+}
+{
+  "created_at": "2026-11-02T08:28:36Z",
+  "login": "paweljakubas",
+  "body": "A builtin rejects an object whose version is not 0x01, whose identifier is not one it supports, whose kind is not valid, or whose body length does not match the table. In addition, the public-key argument must have kind = 0x01, the signature argument must have kind = 0x02, and the two objects must declare the same algId. Any deviation is a malformed object and makes evaluation fail",
+  "length": 384,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440234878"
+}
+{
+  "created_at": "2026-11-02T08:29:36Z",
+  "login": "paweljakubas",
+  "body": "<br>The sizes below are fixed by the standards. The verification times are measured with OpenSSL 3.5 on a single core and are indicative of relative cost only; the final Plutus cost model must be calibrated from native benchmarks on the target node hardware.<br><br>| scheme | public key | signature | reference verify |<br>| --- | --- | --- | --- |<br>| ML-DSA-44 | 1312 B | 2420 B | about 40–60 µs |<br>| ML-DSA-65 | 1952 B | 3309 B | about 64 µs |<br>| ML-DSA-87 | 2592 B | 4627 B | about 90–110 µs |<br>| SLH-DSA-SHA2-128s | 32 B | 7856 B | about 130 µs |<br><br>For comparison, Algorand applies a fee premium for Falcon-1024 transactions because the signature and public key are roughly 1.2 kB and 1.8 kB respectively. The schemes here are larger still: a single ML-DSA-65 witness uses ~3.3 kB and an SLH-DSA-SHA2-128s witness uses ~7.9 kB. A script that requires both signatures would consume roughly 11.2 kB of witness data, leaving less than 5 kB for other transaction data under the current 16 kB transaction limit.<br>",
+  "length": 1028,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440242430"
+}
+{
+  "created_at": "2026-11-02T08:30:35Z",
+  "login": "paweljakubas",
+  "body": "<br>Memory usage is constant in the fixed key and signature sizes plus a small linear term in the message length for the internal hash input. Both ML-DSA and SLH-DSA are one-shot verification algorithms with well-bounded worst-case behaviour, so the cost model can use a single per-scheme constant plus a message-length coefficient.<br><br>Neither builtin supports signature aggregation or batch verification. In Ethereum’s PQ roadmap this is handled separately (e.g. EIP-8288 STARK-based aggregation for leanSPHINCS); future Cardano CIPs could add similar aggregation primitives if needed.<br>",
+  "length": 594,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440249510"
+}
+{
+  "created_at": "2026-11-02T08:31:14Z",
+  "login": "paweljakubas",
+  "body": "<br>This choice is consistent with the direction other ecosystems are taking. Ethereum is standardising ML-DSA verification precompiles (EIP-8355) and is adding hash-based consensus keys (EIP-8450) precisely because lattice and hash-based schemes address different threat models. Zcash is introducing hash-based signatures for its transparent pool and has committed to SLH-DSA for its fully post-quantum pool. Algorand has deployed Falcon accounts, but charges a fee premium because even Falcon’s relatively compact signatures and keys are ~3 kB combined. By picking the two already-finalised NIST standards on different hard problems, Cardano covers both bases without betting on a single family.<br>",
+  "length": 701,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440254406"
+}
+{
+  "created_at": "2026-11-02T08:31:54Z",
+  "login": "paweljakubas",
+  "body": "<br>An alternative design, used by Ethereum’s EIP-8355, is fixed-length concatenation (`pubkey || signature || message`) with one precompile per parameter set. That is smaller but requires a new precompile for every new scheme or parameter set. The versioned envelope used here trades a few bytes of overhead for the ability to add future NIST schemes or parameter sets as new `algId`s without a second format break.<br>",
+  "length": 420,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440259010"
+}
+{
+  "created_at": "2026-11-02T08:33:07Z",
+  "login": "paweljakubas",
+  "body": "<br>- The reference core is implemented in Rust at https://github.com/Quantova/Q-Crypto and has been independently assessed by NioLabs (report available on request).<br>- A C ABI suitable for the Haskell node is published at https://github.com/quantova-inc/bnb-pq-tooling/tree/main/ffi; it exposes `qc_verify_ml_dsa_44`, `qc_verify_ml_dsa_65`, `qc_verify_ml_dsa_87` and `qc_verify_slh_dsa`.<br>- An independent OpenSSL 3.5 verification script for the CIP vectors is at https://github.com/quantova-inc/bnb-pq-tooling/blob/main/cardano/verify-cip0206.py.<br>- The Haskell node is the initial integration target; Plinth/Plutus machine benchmarks will be used to calibrate the cost model.<br>",
+  "length": 688,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440267460"
+}
+{
+  "created_at": "2026-11-02T08:33:51Z",
+  "login": "paweljakubas",
+  "body": "<br>### Backward Compatibility<br><br>At the Plutus Core level these new primitives do not affect the behaviour of any existing builtin or script. They are only available after a hard fork that introduces the corresponding cost-model protocol parameters.<br>",
+  "length": 258,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440273035"
+}
+{
+  "created_at": "2026-11-02T08:34:32Z",
+  "login": "paweljakubas",
+  "body": "<br>Additional parameter sets (e.g. other SLH-DSA variants) or future NIST schemes (e.g. Falcon/FIPS 206, SQIsign) receive new `algId` values in later CIPs. The versioned object format itself does not change.<br>",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4440278187"
+}
+{
+  "created_at": "2026-11-02T15:01:41Z",
+  "login": "giorgospanagiotakos-iog",
+  "body": "@rphair  Done.",
+  "length": 14,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4443918297"
+}
+{
+  "created_at": "2026-11-02T17:03:49Z",
+  "login": "ptrdsh",
+  "body": "i think by now its clear from context that non-software components are out of scope. ",
+  "length": 85,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4445286018"
+}
+{
+  "created_at": "2026-11-02T17:04:34Z",
+  "login": "ptrdsh",
+  "body": "agreed that the question is not open.",
+  "length": 37,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4445293609"
+}
+{
+  "created_at": "2026-11-02T23:04:42Z",
+  "login": "Cerkoryn",
+  "body": "Good point.  I think eligibility should probably be determined by the `mark` snapshot, so I'll try to clarify that a bit.\r\n",
+  "length": 123,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4448848953"
+}
+{
+  "created_at": "2026-11-02T23:05:48Z",
+  "login": "Cerkoryn",
+  "body": "Yes, I think introducing delegatorActivity as nullable is preferable. Null would have expiration disabled and then the community could choose the initial value through a parameter-change governance action.  It could be turned off again in the same way by setting it back to `null`.\r\n\r\nRegarding research, there was some research linked in the [Ekklesia Ballot](https://app.ekklesia.vote/ballots/69fb4bef11b259b0b192d40b/proposals/69fb4bef11b259b0b192d40f) , but there are a few caveats:\r\n- It’s a few months stale by now and will become even more stale over time\r\n- Previous research assumed a retroactive lookup and “backdating” every stake credential on the hard fork boundary.  I’m not sure such a lookup is feasible, so I changed it in this draft to initialize all wallets to the same `expirationEpoch` on the hard fork boundary.  Of course this accepts the risk that many wallets could someday expire at the same time though.",
+  "length": 930,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4448857005"
+}
+{
+  "created_at": "2026-11-02T23:06:15Z",
+  "login": "Cerkoryn",
+  "body": "I’ll clarify this to describe ineligibility to contribute stake to new snapshots as opposed to a reward share being withheld.",
+  "length": 125,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1307#discussion_r4448860327"
+}
+{
+  "created_at": "2026-11-03T08:41:39Z",
+  "login": "rphair",
+  "body": "(deleted my comment intended for another review point)",
+  "length": 54,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452475973"
+}
+{
+  "created_at": "2026-11-03T08:44:59Z",
+  "login": "rphair",
+  "body": "@Crypto2099 @GS1973 this has been literally fixed by https://github.com/cardano-foundation/CIPs/pull/1311/changes/4a4d7dbb2be9ff08043bb920f5598010b172d09d but introduces a new problem (in a few minutes I'll post that in my own review; resolving this point).",
+  "length": 257,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452504117"
+}
+{
+  "created_at": "2026-11-03T08:48:21Z",
+  "login": "rphair",
+  "body": "It seems like the division of roles has been cleared up with https://github.com/cardano-foundation/CIPs/commit/4a4d7dbb2be9ff08043bb920f5598010b172d09d — @Crypto2099 @GS1973 can you please confirm that this is resolved?",
+  "length": 219,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452530981"
+}
+{
+  "created_at": "2026-11-03T08:50:13Z",
+  "login": "rphair",
+  "body": "Resolving: rewritten as recommended with https://github.com/GS1973/CIPs/commit/4a4d7dbb2be9ff08043bb920f5598010b172d09d.",
+  "length": 120,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452546348"
+}
+{
+  "created_at": "2026-11-03T09:04:45Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nAuthors:\r\n    - Smit Blockchain Operations (BKIND) <developmentbkind@gmail.com>\r\nImplementors:\r\n    - Smit Blockchain Operations (BKIND) <https://smitblockchainops.nl>\r\n```\r\nSince this is the same organisation (please make a case if you think it's not), they should appear the same in each metadata item (`BKIND` would seem from context to be a pool ticker).\r\n\r\nThere may also be an argument that the term `BKIND` is unnecessary here to indicate development & CIP maintenance responsibility, and if so would be considered promotional.  Therefore I would be in favour of striking that term out as well if @Crypto2099 or general review also agree.",
+  "length": 660,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452668314"
+}
+{
+  "created_at": "2026-11-03T09:14:38Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nThe `stake` authority of CIP-0013 and the `drep` authority of CIP-0162 create, in general,\r\nunambiguous references to these objects (or lists of objects, in the case of a multi-pool\r\n`stake` link) and may also be interpreted as\r\ninstructions to a wallet to delegate. They are not role URIs, and a tool MUST\r\nNOT read them as declarations when implementing this CIP.\r\n```\r\nYour original statement will be true in common implementations, but not in general:\r\n* the `/stake` URI can simply be a reference to a \"stake\" pool and not a statement that \"I want to stake here\" -- e.g. for tooling, analytics, and portfolio construction (as weighted lists of stake pools for _hypothetical_ delegation & assessment)\r\n* likewise a CIP-0162 `/drep` link can simply be a reference to a DRep without any intent at all to delegate to that rep.\r\n\r\nBoth of these use cases were confirmed in PR discussion of the relevant CIPs, in fact dating back to CIP-0013 when a potential implementor wanted to use `/delegate` instead of `/stake`: argued against for this reason (users might not want to delegate to them at all).\r\n* This is exactly why we need to use nomenclature that is consistent with not only present but also future (anticipated) practice... e.g. think of the trouble it would have caused by now if `/delegate` — proposed for stake pools — were implemented this way & introduced a permanent ambiguity vs. DRep delegations.",
+  "length": 1428,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4452755153"
+}
+{
+  "created_at": "2026-11-03T10:03:02Z",
+  "login": "rphair",
+  "body": "Looks like the cleanup has been done here: https://github.com/cardano-foundation/CIPs/pull/1257/changes/3d0a83b463ad00843b2469082626568297abb4a3 (@Crypto2099 @SupernaviX if I'm wrong about this please unresolve).",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4453216713"
+}
+{
+  "created_at": "2026-11-03T10:04:13Z",
+  "login": "rphair",
+  "body": "@SupernaviX @Crypto2099 looks like this has been resolved with https://github.com/cardano-foundation/CIPs/pull/1257/changes/471b8ce63dcb4d41cffc661ccee4e80bcb4c43eb — but please unresolve if not.",
+  "length": 195,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1257#discussion_r4453228546"
+}
+{
+  "created_at": "2026-11-03T10:13:28Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1300/changes/4945416004923c6f7416694c876336955e4b4cf2.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#discussion_r4453318271"
+}
+{
+  "created_at": "2026-11-03T10:31:35Z",
+  "login": "rphair",
+  "body": "Nice to have this right there in the header @giorgospanagiotakos-iog (with https://github.com/cardano-foundation/CIPs/pull/1310/changes/e3c8a0173e0c45197be6bd8a35cb0512dca15a23) ... resolving this; though we do need, for space economy, to truncate the Google Doc link to remove unnecessary tracking vars & path components: https://docs.google.com/document/d/1-7vZviAk_YKf14hewgE4BErZ7uDpr0WIY77q2w3zf9o (I'll commit or suggest this below).",
+  "length": 439,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#discussion_r4453489955"
+}
+{
+  "created_at": "2026-11-03T12:08:04Z",
+  "login": "rphair",
+  "body": "```suggestion\n   - [CIP-0203](https://github.com/cardano-foundation/CIPs/pull/1276) provides an answer. \n```\n1 - CIP handles use 4-digit numbers everywhere else in the document (as is preferred for symbol consistency over web search & AI indexing).\n\n2 - Since this is likely to get merged before too long (probably once the \"payload\" question is settled somehow), I believe it should link to the PR so a further update is not required (though would be appreciated) to link to the actual CIP & so the \"candidate\" status is visible for now.",
+  "length": 538,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4454431348"
+}
+{
+  "created_at": "2026-11-03T12:57:26Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nDiscussions:\r\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1313\r\n    - CIP-0198 | Nested Transactions - Service Layer: https://github.com/cardano-foundation/CIPs/pull/1257\r\n    - CIP-0118 | Nested Transactions: https://github.com/cardano-foundation/CIPs/pull/862\r\n```\r\nAdded `this` and reordered the 2 previous CIPs so it goes from \"specific\" down to \"general\" in the presumed hierarchy.",
+  "length": 424,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4454941890"
+}
+{
+  "created_at": "2026-11-03T13:03:41Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Nested Transactions - Service Layer - Light Clients\r\n```\r\n... as I hope justified above, the \"hierarchical\" title: `general - specific - more specific` — as mainly suggested in CIP-0001, following precedent of other groupable CIPs so far — though this may be the first one with 3 levels.\r\n\r\nAnd so the title is not too long (since you also wanted to abbreviate it) I hope it's OK to drop the word `Extension` considering (correct me if wrong now or could be in the future) that anything at this level of the protocol hierarchy would also be an \"extension\" and therefore this word is redundant (?).",
+  "length": 619,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4455016549"
+}
+{
+  "created_at": "2026-11-03T13:14:05Z",
+  "login": "rphair",
+  "body": "p.s. @polinavino to see how it \"fits\" I've applied my suggestion to the PR title but please by no means let that conclude the discussion if there any alternative views.",
+  "length": 168,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4455148176"
+}
+{
+  "created_at": "2026-11-03T13:21:40Z",
+  "login": "rphair",
+  "body": "@ptrdsh I'm committing this relatively insignificant change so that attention is not drawn away from the far more important feedback from node projects.",
+  "length": 152,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1260#discussion_r4455232404"
+}
+{
+  "created_at": "2026-11-03T16:21:34Z",
+  "login": "Crypto2099",
+  "body": "Are we going back to saying CIP-0013/CIP-0162 are both sufficient URIs as written to support this use-case? The problem with this is if any explorer has a particular deep link like \"Go to this DRep profile/delegate to this stake pool\" based on using those URIs that already exist",
+  "length": 279,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4457440137"
+}
+{
+  "created_at": "2026-11-03T22:25:51Z",
+  "login": "rphair",
+  "body": "@Crypto2099 I am speaking only of the purpose of `/stake` links in CIP-0013 as originally conceived & not disputed since then in any forum that I know of.   At that conception time (early 2021) it was established in CIP review & meeting consensus that these should be considered references to stake pools (or \"portfolios\") in general: usable for the act of delegation but **not confined to** that use case:\r\n* https://github.com/cardano-foundation/CIPs/pull/61#issuecomment-782664031 \r\n\r\nI might be able to answer more specifically about your question if I knew what you meant by us \"going back to\" some other conception than this.  As far as I know, we have always had this more general conception that the `/stake` and `/drep` links represented \"nouns\" rather than \"verbs\" which was continued later here for the use cases of DRep identification vs. delegation — as this comment was a reflection of CIP meeting consensus & accepted by the CIP author that _both_ are valid use cases:\r\n* https://github.com/cardano-foundation/CIPs/pull/1069#pullrequestreview-3177601110\r\n\r\nI can't speak for the intended application of this CIP (I'm still trying to understand that) but it seems to me like these links are offered for a deliberate context of interpretation: so within that context, the links could be restricted to a narrower set of applications for sure.  But this spec can definitely be justified & defined without any broader statement like \"`/stake` and `/drep` are _only_ used for delegation and _never_ for naming\" — which is false with respect to the discussion history of those CIPs.",
+  "length": 1590,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4461186226"
+}
+{
+  "created_at": "2026-11-04T11:39:07Z",
+  "login": "GS1973",
+  "body": "Changed in 80c7e83. Both entries now read \"Smit Blockchain Operations\" without the ticker. The e-mail address and the website identify the organisation, so nothing is lost by leaving BKIND out.",
+  "length": 193,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4466956961"
+}
+{
+  "created_at": "2026-11-04T11:45:03Z",
+  "login": "GS1973",
+  "body": "Changed in f594953. I used your wording. The rule only applies to tools that implement this CIP. Inside that context a stake or drep link is a reference and not a declaration. That is why declarations use the pool authority and the addr form of CIP-0134.",
+  "length": 254,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467009464"
+}
+{
+  "created_at": "2026-11-04T11:46:59Z",
+  "login": "GS1973",
+  "body": "Confirmed from my side. CIP-0119 and CIP-0013 are not changed. The Role reference lives in the context of this CIP and the PR lists CPS-0016 under Solution To.",
+  "length": 159,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467026721"
+}
+{
+  "created_at": "2026-11-04T11:54:54Z",
+  "login": "GS1973",
+  "body": "Nothing to add from my side. The declaration is an entry in the existing references list. For a DRep that is body.references of CIP-0119. Pool metadata has no such list, so the CIP adds one with the same entries. See the section \"Where a declaration lives\".",
+  "length": 257,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467102348"
+}
+{
+  "created_at": "2026-11-04T12:10:43Z",
+  "login": "GS1973",
+  "body": "What a false one sided claim gives an attacker. DRep A can name pool B in its document today, in free text, and no tool can check it. Under this CIP the same claim is read by every tool that implements it as \"declared by DRep A\" and, when pool B has a valid document, \"not declared by pool B\". If pool B has no valid document the relation is \"unknown\". Neither state is a confirmation. Confirmation needs a reference in pool B's own document, and that document is anchored in a certificate authorized by pool B's credential. So the reciprocal proof is there, in two certificates instead of one signature, and it works for key and script credentials alike. A signature over a nonce would also rely on the tool to verify it. In both designs the tool does the check, here by reading the second document. The CIP does not create the ability to make the claim. It makes the claim readable as one sided.",
+  "length": 897,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467258834"
+}
+{
+  "created_at": "2026-11-04T12:42:23Z",
+  "login": "rphair",
+  "body": "Looks good to me: tentatively resolved but I'll leave it for a few days to @Crypto2099 to close the thread.",
+  "length": 107,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467598076"
+}
+{
+  "created_at": "2026-11-04T12:46:50Z",
+  "login": "rphair",
+  "body": "@Crypto2099 please post if you think the current state is unsatisfactory; otherwise I'll mark this resolved next time I see it.",
+  "length": 127,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467643713"
+}
+{
+  "created_at": "2026-11-04T12:48:50Z",
+  "login": "rphair",
+  "body": "Resolving this since the posted question has been answered as I understand it; @Crypto2099 please reopen if you think it's not addressed yet.",
+  "length": 141,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467662720"
+}
+{
+  "created_at": "2026-11-04T12:52:14Z",
+  "login": "GS1973",
+  "body": "A signature over a nonce works for key credentials only. The DRep of the Cardano Foundation and five of the seven committee cold credentials are scripts and cannot sign that way. The reciprocal declaration works for both. Each document is anchored by a certificate the ledger has verified, so two documents that name each other are two verified statements, one from each side. That is the proof you ask for, in two places instead of one.\n\nTwo more reasons to keep it that way. Either side can withdraw by anchoring a new document. A signature of pool B inside the document of DRep A cannot be taken back, and it stays valid after pool B changes operator. And each statement sits at a known block, so a reader knows what was declared at a given time. A signature inside a document has no time of its own.\n\nThere is also a size problem. Registered pool metadata is limited to 512 bytes. An Ed25519 signature with the public key takes about 230 bytes in hex with field names. The pool document in the Appendix is 296 bytes, so a proof does not fit next to a normal description. The proof could only live in the DRep document, which makes the scheme one way.\n\nFor a committee credential there is no metadata certificate, so the CIP claims no reciprocal proof there and says so. A committee signature would help for the two key credentials among the current seven. The Rationale leaves room for an optional signature proof for key credentials in a later CIP. I added the points above to the Rationale in 06bcffe.",
+  "length": 1507,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#discussion_r4467696446"
+}
+{
+  "created_at": "2026-11-08T19:46:37Z",
+  "login": "Cerkoryn",
+  "body": "Basically any stake that isn't eligible for rewards.  So unstaked ADA, stake in retired pools, stake in pools not meeting their pledge, etc.  Maybe it would be easier if I changed the wording to say \"ineligible for rewards\" instead of inactive?",
+  "length": 244,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4507554366"
+}
+{
+  "created_at": "2026-11-08T19:48:36Z",
+  "login": "Cerkoryn",
+  "body": "Not sure what you mean?  The intent here is for delegators to move quickly to take advantage of (potentially massively) increased rewards for a few epochs.  Even if the payout itself is delayed, the incentive to take advantage of it still exists.  The idea is that it will level out quickly after redelegations happen.  This is to mitigate an issue where we change a parameter like L or K, but a lot of stake stubbornly refuses to move out of oversaturated pools.\r\n\r\nI agree that an incentive to discourage staking would exist by the introduction of this CIP, but that is greatly offset by just paying people more rewards to stake.  I.e. saying, “I don’t want you to stake your ADA so that I can get the 10% ROI all to myself!” is unlikely to be a successful strategy because users will obviously want rewards for themselves as well.\r\n\r\nBeyond social discouragement, I think the prospect of SPOs actually trying to censor transactions is explained in [this section](https://github.com/Cerkoryn/CIPs/tree/cip-dynamic-rewards/CIP-dynamic-rewards#prior-rationale-and-revised-censorship-assessment).  And the epoch rewards pot is already grouped and shared.",
+  "length": 1153,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4507560552"
+}
+{
+  "created_at": "2026-11-08T19:59:03Z",
+  "login": "Cerkoryn",
+  "body": "I think `share` is maybe the wrong word here.  Undelegated/ineligible ADA doesn't earn rewards, but the rewards pot is formed before that eligibility check.  This proposal changes it to pay out the whole rewards pot to eligible ADA (as opposed to returning the ineligible portion to the reserve). Intuitively this is just...\r\n\r\n```\r\nRho emissions -> Treasury cut -> Distribute the rest weighted by eligible stake*\r\n```\r\n\r\n...as opposed to...\r\n\r\n```\r\nRho emissions -> Treasury cut -> Calculate all stake -> Send ineligible portion back to reserves -> Distribute remaining eligible portion weighted by stake\r\n```\r\n\r\nIMHO the proposed method from the CIP would actually be more intuitive.  The only exception is that in the former, we are still sending back rewards that _could_ have been earned through additional pledge (see asterisk above).  Though we could distribute that as well if we want to make it even simpler?  This is already modeled in our [simulator](https://spo-incentives.vercel.app/) via the Max rewards formula.  The CIP-163 rewards formula represents roughly what this CIP is currently suggesting.  Though I should change that now that Dynamic Rewards is splitting off and no longer under the umbrella of CIP-163.\r\n\r\n\r\n\r\nYour reserve-longevity concern is valid with Rho unchanged, paying more out means less returns to reserves. This is why I included the suggestion to lower Rho to keep emissions relatively the same in [its own section](https://github.com/Cerkoryn/CIPs/tree/cip-dynamic-rewards/CIP-dynamic-rewards#option-to-adjust-rho).\r\n\r\nThe tradeoffs for these can be seen in the [example table](https://github.com/Cerkoryn/CIPs/tree/cip-dynamic-rewards/CIP-dynamic-rewards#option-to-adjust-rho) near the end.\r\n\r\nTLDR: We can keep the same emissions and get more rewards for pools PLUS the dynamic rebalancing effect, but it would mean a smaller inflow to the treasury.",
+  "length": 1891,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4507593986"
+}
+{
+  "created_at": "2026-11-09T06:43:27Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e adding Ledger Spec link — @Cerkoryn please resolve each of these threads with a quick explanatory note when they're addressed 🙏",
+  "length": 232,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510072638"
+}
+{
+  "created_at": "2026-11-09T06:46:43Z",
+  "login": "rphair",
+  "body": "Resolving since fixed in https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e by expanding word `inactive` to that more descriptive phrase.",
+  "length": 177,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510088042"
+}
+{
+  "created_at": "2026-11-09T06:47:45Z",
+  "login": "rphair",
+  "body": "resolving: https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e links this to the Shelley delegation spec.",
+  "length": 144,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510093285"
+}
+{
+  "created_at": "2026-11-09T06:49:19Z",
+  "login": "rphair",
+  "body": "@Cerkoryn the rewrite in https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e seems more accurate & clear in this regard... @Crypto2099 please resolve this if you also think it's OK.",
+  "length": 220,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510105765"
+}
+{
+  "created_at": "2026-11-09T06:51:02Z",
+  "login": "rphair",
+  "body": "also looks fixed by https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e ... @Crypto2099 can you approve & resolve?",
+  "length": 153,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510115162"
+}
+{
+  "created_at": "2026-11-09T06:54:47Z",
+  "login": "rphair",
+  "body": "Tempted to resolve this because the explicit links are added now: but @Cerkoryn maybe it is also worth moving the more detailed citations earliest in the document; by typographical convention as @Crypto2099 suggests.  I think it's OK either way so I'd be fine with marking this resolved.",
+  "length": 287,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510133339"
+}
+{
+  "created_at": "2026-11-09T06:55:22Z",
+  "login": "rphair",
+  "body": "Done with https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e.",
+  "length": 101,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510136305"
+}
+{
+  "created_at": "2026-11-09T06:56:05Z",
+  "login": "rphair",
+  "body": "Done with https://github.com/cardano-foundation/CIPs/commit/f83ea7f1b3a035eaaf2cb66aff43c1aa448a107e.",
+  "length": 101,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#discussion_r4510139881"
+}
+{
+  "created_at": "2026-11-10T01:30:35Z",
+  "login": "angerman",
+  "body": "I declare dips on 67 being BEAN. \n\n[BEAN](https://bean.zw3rk.com) has been stamping 67 on [mainnet since 2026-07-21](https://kleioscan.com/#/mainnet/block/13706105).\n\n[TSUNAGI](https://tsunagi.tech/) by @cryptoleo79 doesn't stamp sadly, otherwise [this would be the first block](https://kleioscan.com/#/mainnet/block/13706105) from TSUNA on main net afaik. ([source](https://x.com/__A___S___Y__/status/2080259853654847837))\n\nFWIW, bean is also listed in the @pragma-org [Node diversity](https://pragma-org.github.io/node-diversity-conformance/index.html)\n\n🙌  @michele-nuzzi 🫶 \n\n/cc @gufmar / cardano-foundation/CIPs#1316; @wolf31o2.",
+  "length": 632,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1276#discussion_r4520081496"
+}
+{
+  "created_at": "2026-11-10T06:18:35Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nAuthors:\r\n    - Tommy Kammerer <31965230+katomm@users.noreply.github.com>\r\n```\r\nUltimately it's the author's choice about how to appear here, but:\r\n* last names have always been included unless using an alias that effaces the entire name\r\n* we wouldn't want an ambiguous \"Tommy\" to be introduced into our Authors list here: 😅 https://cips.cardano.org/contributors",
+  "length": 378,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4521732493"
+}
