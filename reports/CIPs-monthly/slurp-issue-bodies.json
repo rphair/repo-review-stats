@@ -8899,8 +8899,8 @@
 {
   "created_at": "2026-04-21T12:43:14Z",
   "login": "thenic95",
-  "body": "This PR introduces a new CIP for \"Governance Action Addendums.\" Currently, proposers lack a standardized, on-chain mechanism to provide verifiable updates or clarifications to their active governance actions, leading to severe information asymmetry among voters (where only highly connected DReps receive off-chain context). \r\n\r\nThis standard solves this by allowing authors to publish append-only, cryptographically verified updates using a dedicated transaction metadata label (1695) and an extension of the CIP-0100 JSON-LD schema. This ensures all voters have equal access to proposal refinements and rationale updates while strictly preserving the immutability of the original governance action.\r\n\r\n---\r\n([Rendered latest version](https://github.com/thenic95/CIPs/tree/governance-action-addendums/CIP-Governance-Action-Addendums))",
-  "length": 835,
+  "body": "This PR introduces a new CIP for \"Governance Action Addendums.\" Currently, proposers lack a standardized, on-chain mechanism to provide verifiable updates or clarifications to their active governance actions, leading to severe information asymmetry among voters (where only highly connected DReps receive off-chain context). \n\nThis standard solves this by allowing append-only, cryptographically verified updates under the existing CIP-0100 metadatum label 1694, using a CIP-0100 JSON-LD extension. All voters get equal access to clarifications while the original governance action stays immutable. Updates come from the original authors. Where a proposal has no valid author signature, the deposit return account can post clearly labelled, informational updates.\n\n---\n([Rendered latest version](https://github.com/thenic95/CIPs/tree/governance-action-addendums/CIP-0185))\n",
+  "length": 873,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issue-4302654239",
   "pr_number": 1180
 }
@@ -9557,7 +9557,7 @@
 {
   "created_at": "2026-09-07T15:39:07Z",
   "login": "perturbing",
-  "body": "This CIP introduces a new Plutus built-in `bls12_381_poseidonPermutation` that allows for on-chain snark-friendly hashing.\r\n\r\nRendered version [here](https://github.com/perturbing/CIPs/blob/curiecrypt/cip-poseidon-plutus/CIP-XXXX/README.md).",
+  "body": "This CIP introduces a new Plutus built-in `bls12_381_poseidonPermutation` that allows for on-chain snark-friendly hashing.\r\n\r\nRendered version [here](https://github.com/perturbing/CIPs/blob/curiecrypt/cip-poseidon-plutus/CIP-0199/README.md).",
   "length": 241,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1263#issue-5376664470",
   "pr_number": 1263
@@ -9893,8 +9893,8 @@
 {
   "created_at": "2026-10-27T23:59:17Z",
   "login": "Cerkoryn",
-  "body": "This CIP was extracted from [CIP-0163](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0163) which I decided to split into two parts.  The CIP naturally had two pieces, Time-Bound Delegation and Dynamic Rewards.  I left Time-Bound Delegation as the original CIP and extracted Dynamic Rewards into this one.\r\n\r\nMost of the changes are minor clarifications and cosmetic.  The reason for the split is not a technical one, but a social/governance one.  For advocating to include these CIPs in a future hard fork vote it makes sense to have them separately, even with the chance that one could be accepted and one might not.  I still think they have a strong synergy together, but I don't think it would be overly problematic if one passed and the other didn't.\r\n\r\nHappy to adjust my approach here if the editors don't like it.\r\n\r\n([rendered](https://github.com/Cerkoryn/CIPs/tree/cip-dynamic-rewards/CIP-dynamic-rewards))",
-  "length": 928,
+  "body": "This CIP was extracted from [CIP-0163](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0163) which I decided to split into two parts.  The CIP naturally had two pieces, Time-Bound Delegation and Dynamic Rewards.  I left Time-Bound Delegation as the original CIP and extracted Dynamic Rewards into this one.\r\n\r\nMost of the changes are minor clarifications and cosmetic.  The reason for the split is not a technical one, but a social/governance one.  For advocating to include these CIPs in a future hard fork vote it makes sense to have them separately, even with the chance that one could be accepted and one might not.  I still think they have a strong synergy together, but I don't think it would be overly problematic if one passed and the other didn't.\r\n\r\nHappy to adjust my approach here if the editors don't like it.\r\n\r\n([rendered](https://github.com/Cerkoryn/CIPs/tree/cip-dynamic-rewards/CIP-0207))",
+  "length": 917,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1306#issue-6069878906",
   "pr_number": 1306
 }
@@ -9925,16 +9925,16 @@
 {
   "created_at": "2026-10-29T12:24:43Z",
   "login": "giorgospanagiotakos-iog",
-  "body": "This PR adds cps-data-availability, which frames the problem of a lack of a dedicated layer 1 data availability capability on Cardano. It's been written in response to the data availability technical workshop, hosted by @giorgospanagiotakos-iog on 3/9/26. \n\n[Rendered](https://github.com/giorgospanagiotakos-iog/CIPs/tree/cps-data-availability/CPS-%3F%3F%3F%3F#readme)",
-  "length": 368,
+  "body": "This PR adds cps-data-availability, which frames the problem of a lack of a dedicated layer 1 data availability capability on Cardano. It's been written in response to the data availability technical workshop, hosted by @giorgospanagiotakos-iog on 3/9/26. \r\n\r\n[Rendered](https://github.com/giorgospanagiotakos-iog/CIPs/blob/cps-data-availability/CPS-0039/README.md)",
+  "length": 365,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1310#issue-6099573068",
   "pr_number": 1310
 }
 {
   "created_at": "2026-10-29T13:40:14Z",
   "login": "GS1973",
-  "body": "**Proposal:** [CIP-role-disclosure/README.md](https://github.com/GS1973/CIPs/blob/cip-role-disclosure/CIP-role-disclosure/README.md)\n\nThis CIP defines how a stake pool or a DRep declares, in the metadata that a certificate already anchors on chain, which other governance roles the same person or entity holds: a reference of type `Role` in `references`, whose URI names the credential of the other role under the `web+cardano:` scheme of CIP-0013 (`stake?<hex pool id>`, `drep?<drep1...>`, `cc?<cc_cold1...>`). The Constitution (Article II, Section 3, paragraph 2) requires anyone holding multiple roles to disclose the overlap publicly, but gives no place and no form. This CIP gives the disclosure a machine-readable form, defines how a tool reads it (document status, the relation between a pool and a DRep, a committee role current or former) and states what a tool must not conclude: a declaration proves no common ownership, and the CIP does not judge whether a disclosure is complete.\n\n- **Changes to other CIPs.** CIP-0119: `Role` in the enum of `@type` of a reference and the term `\"Role\": \"CIP119:RoleReference\"` in the context file. CIP-0013: the keywords `drep` and `cc` next to `stake`. Both are described in the Specification. I can add them to this PR or to a follow-up PR, as the editors prefer.\n- **On mainnet.** The DRep metadata and the registered pool metadata of BKIND declare each other since 2026-10-29 (anchor hash, metadata hash and the two transactions are in the Implementation Plan), the first reciprocal pair. The pool document is 438 bytes, within the 512-byte limit of registered pool metadata.\n- **First tool.** The pool list and the DRep list of https://smitblockchainops.nl read declarations over every registered pool and DRep on mainnet daily and show document status and relation for the pools and DReps they list.\n- **Measured before writing.** At block 14130891 (epoch 664): of the 850 DReps in the voting power distribution, 449 have a document whose bytes hash to their anchor; 129 of those mention a stake pool in free text and 1 contains a real pool ID. Of the 2,885 registered pools, 1,986 have a matching document and 2 contain a real DRep ID. No committee credential appears in any document. None of this is readable by a tool as a declaration, which is the gap this CIP fills. The method (db-sync queries and a hash-verifying script) is reproducible at that block and available on request.\n\nI am glad to answer questions and to adjust the text to the editors' remarks.",
-  "length": 2516,
+  "body": "**Proposal:** [CIP-0208/README.md](https://github.com/GS1973/CIPs/blob/cip-role-disclosure/CIP-0208/README.md)\n\nThis CIP defines how a stake pool or a DRep declares, in the metadata that a certificate already anchors on chain, which other governance roles the same person or entity holds: a reference of type `Role` in `references`, whose URI names the credential of the other role in the form of the `web+cardano:` scheme of CIP-0013 (`pool/<pool1...>` for a stake pool, `addr/<drep1...>` for a DRep, `addr/<cc_cold1...>` for a committee cold credential). The Constitution (Article II, Section 3, paragraph 2) requires anyone holding multiple roles to disclose the overlap publicly, but gives no place and no form. This CIP gives the disclosure a machine-readable form, defines how a tool reads it (document status, the relation between a pool and a DRep, a committee role current or former) and states what a tool must not conclude: a declaration proves no common ownership, and the CIP does not judge whether a disclosure is complete.\n\n- **Changes to other CIPs.** None. The `Role` reference type lives in the namespace of this CIP, and CIP-0119 and CIP-0013 are not changed. The `addr` form comes from CIP-0134. The `pool` form is defined here for use inside a `Role` reference only.\n- **On mainnet.** The DRep metadata and the registered pool metadata of BKIND declare each other since 2026-10-29 (anchor hash, metadata hash and the two transactions are in the Implementation Plan), the first reciprocal pair. The pool document is 438 bytes, within the 512-byte limit of registered pool metadata.\n- **First tool.** The pool list and the DRep list of https://smitblockchainops.nl read declarations over every registered pool and DRep on mainnet daily and show document status and relation for the pools and DReps they list.\n- **Measured before writing.** At block 14130891 (epoch 664): of the 850 DReps in the voting power distribution, 449 have a document whose bytes hash to their anchor; 129 of those mention a stake pool in free text and 1 contains a real pool ID. Of the 2,885 registered pools, 1,986 have a matching document and 2 contain a real DRep ID. No committee credential appears in any document. None of this is readable by a tool as a declaration, which is the gap this CIP fills. The method (db-sync queries and a hash-verifying script) is reproducible at that block and available on request.\n\nI am glad to answer questions and to adjust the text to the editors' remarks.",
+  "length": 2491,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#issue-6100901005",
   "pr_number": 1311
 }
@@ -9988,8 +9988,152 @@
 {
   "created_at": "2026-11-09T17:38:34Z",
   "login": "katomm",
-  "body": "- Proposes an on-chain register of DRep groups (councils, parties, collectives) in transaction metadata, with multisig control, open and permissioned groups, and exit without permission\r\n- Uses transaction metadata label 8416, registered in CIP-0010 in #1317\r\n- The label is in use by the reference implementation in the version 1 format, the payload's version field keeps those events readable if the format changes in review\r\n- Open question for the editors: register the bech32 prefix `group` in CIP-0005 in this PR or separately\r\n- Reference library: https://github.com/katomm/cardano-drep-groups (npm `drep-groups`), kept separate from DRepTalk on purpose so other governance tools can adopt the format by the same rules, reference implementation: https://dreptalk.com/groups/ (also on preprod with example DRep Council: https://preprod.dreptalk.com/groups/ )\r\n\r\nDisclosure: I am the creator and maintainer of DRepTalk and of the reference library.\r\n\r\n[View Rendered Version](https://github.com/katomm/CIPs/blob/cip-drep-groups/CIP-XXXX/README.md)",
-  "length": 1052,
+  "body": "- Proposes an on-chain register of DRep groups (councils, parties, collectives) in transaction metadata, with multisig control, open and permissioned groups, and exit without permission\n- Uses transaction metadata label 8416, registered in CIP-0010 in #1317\n- The label is in use by the reference implementation in the version 1 format, the payload's version field keeps those events readable if the format changes in review\n- Registers the bech32 prefix `drep_group` for group ids in CIP-0005\n- Reference library: https://github.com/katomm/cardano-drep-groups (npm `drep-groups`), kept separate from DRepTalk on purpose so other governance tools can adopt the format by the same rules, reference implementation: https://dreptalk.com/groups/ (also on preprod with example DRep Council: https://preprod.dreptalk.com/groups/ )\n\nDisclosure: I am the creator and maintainer of DRepTalk and of the reference library.\n\n[View Rendered Version](https://github.com/katomm/CIPs/blob/cip-drep-groups/CIP-0210/README.md)\n\n",
+  "length": 1010,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#issue-6291349327",
   "pr_number": 1318
+}
+{
+  "created_at": "2026-11-10T10:51:26Z",
+  "login": "mezuny",
+  "body": "This CIP extends CIP-30 for the Dijkstra ledger era, where transactions can carry sub-transactions (CIP-118) and accounts can receive deposits (CIP-159). It adds three methods and amends one:\r\n\r\n- `api.cip209.balanceAndSignTx(tx)`: an upgrade of `signTx`. The dApp passes one CBOR string; the wallet balances it when needed, signs it, and submits it when complete. A dApp can express its intent as sub-transactions and leave fees, collateral and funding of the top-level transaction to the wallet.\r\n- `api.cip209.signSubTxs(subTxs, format?)`: the wallet signs sub-transactions (or ordinary transactions) as a participant, for another party to wrap and submit.\r\n- `api.cip209.getBalances(utxoPaginate?)`: UTxOs (in `getUtxos` format) and account balances in one call.\r\n- `api.signTx`: minimally amended for Dijkstra transactions (guards, sub-transactions) when the extension is enabled, following the CIP-95 precedent.\r\n\r\nIntent lifecycle (publishing, pending, cancelling) is out of scope; see Rationale.\r\n\r\nFollows up on #170 (CIP-0030 balanceTx), where reviewers asked for a separate, optional extension.\r\n\r\nRendered proposal: https://github.com/mezuny/CIPs/blob/cip-balance-sign-submit/CIP-0209/README.md",
+  "length": 1206,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1319#issue-6305336676",
+  "pr_number": 1319
+}
+{
+  "created_at": "2026-11-11T07:31:28Z",
+  "login": "hjeljeli32",
+  "body": "Adds a subsection to the Problem section, \"Measured impact: Falcon as the KES\nleaf\", based on a prototype in cardano-base that replaces the Ed25519 leaf of\n`Sum6KES` with Falcon-512. It states the requirement KES places on the leaf\nscheme (deterministic key generation), compares sizes and timings with Ed25519,\nand lists four findings: size is the main constraint, verification is\nunchanged, block producers pay more off the critical path, and locked memory\nfits.\n\nAlso updates the email addresses of three authors (Hamza Jeljeli, Gamze Kilic,\nDamien Robissout).\n\n@perturbing @curiecrypt could you review? Thomas, as discussed, feel free to\nadd the part on `activeSlotsCoeff` (what it does and the impact of lowering\nit), here or in a follow-up PR.\n\n([rendered](https://github.com/hjeljeli32/CIPs/blob/hjeljeli32/cps-0030-falcon-kes/CPS-0030/README.md))\n",
+  "length": 855,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#issue-6323824083",
+  "pr_number": 1320
+}
+{
+  "created_at": "2026-11-11T13:44:55Z",
+  "login": "gitmachtl",
+  "body": null,
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1321#issue-6329774892",
+  "pr_number": 1321
+}
+{
+  "created_at": "2026-11-15T18:49:16Z",
+  "login": "katomm",
+  "body": "- Proposes an optional `category` field in CIP-0108 governance action metadata: an Info Action defines a category, later Treasury Withdrawals and Info Actions point at it by governance action ID\r\n- Lets tools count how much was withdrawn against an approved allocation, checked against the recipients the definition lists, with amounts taken only from the ledger\r\n- Independent of any one budget process. Funding by domain or category is likely to become more common (see the discussion of the 2027 budget approach: https://dreptalk.com/t/a-more-strategic-2027-cardano-budget-approach-released-for-d-jgsvng), and this is a first step towards tools tracking it the same way\r\n- No implementation exists yet. Following the review of #1318, the format is up for review first, and no tool writes it on mainnet before the editors confirm it\r\n\r\n---\r\n\r\n([rendered version](https://github.com/katomm/CIPs/tree/cip-governance-action-categories/CIP-0211))\n",
+  "length": 945,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#issue-6408007348",
+  "pr_number": 1322
+}
+{
+  "created_at": "2026-11-17T11:22:18Z",
+  "login": "Robariano",
+  "body": "Registers metadata label 8420 for Nightlane (nightlaneloads.com), which records US trucking carrier checks on Cardano. Each record stores what the FMCSA public registry showed for a carrier on a given date (operating authority, out-of-service status, insurance on file, truck count) plus a SHA-256 fingerprint, written from Nightlane's own wallet. No tokens are minted, and carriers don't need a wallet.\n\nSpec: https://github.com/Robariano/midnight-loadboard-app/blob/main/docs/cardano-label-8420.md\nLive lookup (preprod): https://www.nightlaneloads.com/verify\n\nChecked that 8420 is not already in the registry.",
+  "length": 611,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1323#issue-6443439009",
+  "pr_number": 1323
+}
+{
+  "created_at": "2026-11-19T13:46:50Z",
+  "login": "giorgospanagiotakos-iog",
+  "body": "This PR adds CPS-0040, which frames the problem of horizontal L1 scaling on Cardano and its relation to sharding and  the [Leios roadmap](https://www.iog.io/news/the-leios-roadmap-to-solving-the-blockchain-trilemma).\r\n\r\n[Rendered](https://github.com/giorgospanagiotakos-iog/CIPs/blob/cps-sharding/CPS-0040/README.md)",
+  "length": 316,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1325#issue-6491000887",
+  "pr_number": 1325
+}
+{
+  "created_at": "2026-11-19T16:33:04Z",
+  "login": "keyan-m",
+  "body": "A Plutus contract may want to release funds only after a specific CIP-1694 governance action takes effect. [The current workaround](https://github.com/anastasia-labs/aiken-design-patterns/pull/31) infers enactment from a Plutus cost-model change and trusts a multisig to set proposal lifetimes.\r\n\r\nThis CIP proposes an optional `required_enactments` transaction-body field, modeled on required signers. For a transaction marked valid, the ledger checks each listed action ID in phase 1. Scripts can read those IDs in `TxInfo` and act on them in the same transaction. The ledger would retain enacted IDs from activation onward, so contracts could still use them after later actions enact.\r\n\r\nWe'd welcome feedback from Ledger and Plutus reviewers on whether `TxInfo` should also expose the original proposal for each ID and, if so, how best to authenticate its contents.\r\n\r\n---\r\n\r\n[Rendered proposal](https://github.com/keyan-m/CIPs/blob/script-governance/CIP-0212/README.md)",
+  "length": 974,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#issue-6494289572",
+  "pr_number": 1326
+}
+{
+  "created_at": "2026-11-23T14:51:32Z",
+  "login": "nhenin",
+  "body": "Funding a transaction output can increase its encoded size and raise the minimum ADA that it requires. This proposal addresses that calculation problem in [CPS-0037](https://github.com/cardano-foundation/CIPs/tree/master/CPS-0037).\n\nThe proposed formula uses the address size, the number of distinct native assets, and the sizes of any datum and reference script. Transaction builders can calculate the minimum before choosing how much ADA to include. The proposal compares this rule with the current formula and alternatives across 85.7 million Conway-era mainnet outputs.\n\n[Read the full proposal](https://github.com/nhenin/CIPs/blob/codex/utxo-storage-cost-formula/CIP-%3F%3F%3F%3F/README.md)",
+  "length": 695,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1328#issue-6561979284",
+  "pr_number": 1328
+}
+{
+  "created_at": "2026-11-24T10:22:25Z",
+  "login": "Emmanuel-Tyty",
+  "body": "Hey team,\n\nSpotted a broken link in CIP-0093, so I ran `check-links.py --internal-only` on master to see if there were more. It flagged 50. I fixed the ones where the right target was obvious:\n\n- CIP-0026, 0071, 0086, 0088: anchors not matching the headings\n- CIP-0095, 0108: #acknowledgements vs the heading \"Acknowledgments\"\n- CIP-0075: .xlxs typo, should be .xlsx\n- CIP-0093: ./CIP-0008 and ./CIP-0030 should be ../\n- CIP-0105: extra parentheses around a reference link\n- CIP-0140: (memory) missing the #, plus a = typo in an anchor\n- CIP-0161: double parentheses on the arXiv link, and ./Readme.md should be ./README.md\n\nDidn't touch CIP-0118 or CIP-0164 since there are open PRs on them. Also skipped the CIP-0161 table of contents for now, the emoji headings make the anchors weird and I want to check how GitHub renders them first. #1281 edits CIP-0093 too but not this line.\n\nLet me know if anything looks off. Thanks!",
+  "length": 926,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1329#issue-6579636919",
+  "pr_number": 1329
+}
+{
+  "created_at": "2026-11-24T14:39:25Z",
+  "login": "Ryun1",
+  "body": "CIP-0100 is extended by several CIPs (CIP-0108, CIP-0119, CIP-0136, CIP-0169,\r\nCIP-0179), but there is no single place to find them or to learn how they\r\ninteract. Implementers keep hitting the same JSON-LD and signing problems.\r\n\r\nThis PR adds an informative [Extension Index](https://github.com/Ryun1/CIPs/blob/cip-0100-extension-index/CIP-0100/extensions.md) to\r\nCIP-0100, linked from the README.\r\n\r\nAnd some minor wording improvements to CIP-100.\r\n\r\n### Follow-ups (separate PRs)\r\n\r\nAddressing the current set of gotchas in extension index.\r\n\r\n- Add the missing terms to the CIP-0108, CIP-0119 and CIP-0136 contexts:\r\n  `comment` and `externalUpdates` in all three, plus `doNotList`, `Link`,\r\n  `Identity`, `contentUrl` and `sha256` in CIP-0119.\r\n- Align the reference type case in the CIP-0100 context\r\n  (`governanceMetadata` → `GovernanceMetadata`).",
+  "length": 856,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#issue-6584291852",
+  "pr_number": 1330
+}
+{
+  "created_at": "2026-11-24T15:16:26Z",
+  "login": "Ryun1",
+  "body": "Fixes mismatches between the CIP-0108, CIP-0119 and CIP-0136 specifications and\ntheir JSON schemas. These were found while writing the CIP-0100 extension index\n(#1330).\n\nNo JSON-LD contexts, examples or test vectors are changed, so every existing\nsignature and hash is unaffected.\n\n### CIP-0108\n\n- Mark `title`, `abstract`, `motivation` and `rationale` as compulsory, and list\n  them in the Application section.\n- Replace the wording about referring to references \"via the index\", since no\n  index field exists. Also fixes a \"freefrom\" typo.\n\n### CIP-0119\n\n- `doNotList`: the README specifies a boolean, but the schema only allowed the\n  strings `\"true\"`/`\"false\"`. The schema now accepts both forms. The README\n  recommends booleans and asks tooling to accept the string form for\n  compatibility.\n\n### CIP-0136\n\n- `internalVote` counts are now non-negative integers (README and schema).\n  Previously they were \"positive integers\", which excluded `0`.\n- Schema: `internalVote` is now referenced from `body`. It was defined but\n  never validated.\n- Schema and README: allow the `CIP-0008` witness algorithm defined by\n  CIP-0108. The schema only allowed `ed25519`, which made the\n  `parameter-change-abstain` example invalid.\n- Fix the `RelevantArticles` heading case in the rationale.\n\n### Validation\n\n- Every example was validated with ajv against the old and new schemas. No\n  example becomes invalid, and `CIP-0136/examples/parameter-change-abstain`\n  now passes.\n- One behaviour change: documents with negative or non-integer `internalVote`\n  counts now fail schema validation.\n  - This was the original intent, so unlikely to break existing tooling.",
+  "length": 1654,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1331#issue-6585069496",
+  "pr_number": 1331
+}
+{
+  "created_at": "2026-11-24T15:24:48Z",
+  "login": "Ryun1",
+  "body": "This PR adds [`cip-0179.common.jsonld`](CIP-0179/cip-0179.common.jsonld): the\nCIP-0108 context with the `CIP179` namespace and the `cip179` term\n(`specVersion`, `kind`, `surveyTxId`, `surveyIndex`) merged into the `body`\ncontext. Linking anchors can use it directly as their `@context`.\n\nThe README's normative term definitions are unchanged. It now points to the\nfile and warns against putting it in a `@context` array with the CIP-0108\ncontext: both define `body`, and the later definition replaces the earlier\none, silently dropping its terms.\n\nThis was found while writing the CIP-0100 extension index (#1330).\nI thought i might be nice to bring this up to parity with the other CIP-0100 extensions.\n\ncc @Thomas-nada @Cerkoryn @mpizenberg ",
+  "length": 743,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1332#issue-6585244014",
+  "pr_number": 1332
+}
+{
+  "created_at": "2026-11-24T19:59:09Z",
+  "login": "Emmanuel-Tyty",
+  "body": "Hey @rphair,\r\n\r\nThis is a follow up on #1329 . I already had the fix in my working branch and I thought i'd save you the hustle of creating an issue. @Ryun1 please feel free to check  this out. Let me know if anything looks off. Thanks!\r\n\r\n",
+  "length": 240,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1333#issue-6590258532",
+  "pr_number": 1333
+}
+{
+  "created_at": "2026-11-25T03:29:53Z",
+  "login": "scasplte2",
+  "body": "Registers Scarab as `(scheme, id) = (0, 73)` in the CIP-0203 Block Producer Identifier Registry.\n\n- Implementation: Scarab, a Cardano node implementation in Scala 3\n- Requested identifier: scheme 0, ID 73\n- Maintainer: scasplte2\n- Repository: https://github.com/KD5UJC-XYZ/scarab\n- Eligibility: Scarab produces blocks on a public testnet. Pool SCRB1 (`pool1w2lex5jy4sg8rw4dt4e7s3slrl68vjld7fl788kaapr5sl2jcm2`) on the Leios public testnet (Musashi) has forged 32 blocks ([SCRB1 on KleioScan](https://kleioscan.com/#/musashi/pool/pool1w2lex5jy4sg8rw4dt4e7s3slrl68vjld7fl788kaapr5sl2jcm2)). Its forged headers will carry ID 73 in the minor protocol version.\n- Payload: none (payload 0); no payload definition is published\n\nValidation:\n- only `CIP-0203/registry.json` changes\n- the JSON parses, and `(scheme, id)` pairs remain unique\n- the registry passes `registry.schema.json` (draft-07, with formats checked)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "length": 973,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1334#issue-6596534253",
+  "pr_number": 1334
+}
+{
+  "created_at": "2026-11-25T04:47:19Z",
+  "login": "Crypto2099",
+  "body": "This CPS seeks to define the problem of how protocol features move from a proposal to a hard fork now that Cardano has multiple block-producing node implementations.\r\n\r\nSix independent node implementations now produce blocks on mainnet and public testnets, but no defined process decides which features a hard fork will contain, how each implementation builds and tests them, or how each implementation team acknowledges that it is ready. The CIP process covers proposals and on-chain governance covers the final switch, while the stages in between are assigned to no one.\r\n\r\nThe CPS describes that pipeline in five stages:\r\n\r\n1. **Proposed:** the feature is described, usually in a CIP.\r\n2. **Accepted:** the feature is chosen as a target for a specific hard fork.\r\n3. **Built:** every node implementation implements the feature.\r\n4. **Tested:** each implementation is shown to conform to the feature's specification.\r\n5. **Ready:** each implementation team acknowledges that a release contains the full set of target features.\r\n\r\nThe CPS excludes the ecosystem coordination that follows implementation readiness, such as SPO, exchange, and tooling upgrades and the timing of the governance action.\r\n\r\nThis CPS was [raised](https://discord.com/channels/971785110770831360/971785111030870087/1574832077831147613) during the CIP Editors Meeting on 2026-11-24.\r\n\r\n[Rendered Version](https://github.com/crypto2099/CIPs/blob/cps-multi-node-feature-coordination/CPS-XXXX/README.md)\r\n",
+  "length": 1478,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#issue-6597425765",
+  "pr_number": 1335
+}
+{
+  "created_at": "2026-11-25T07:50:45Z",
+  "login": "angerman",
+  "body": "Register Bean, an independent Cardano full node written in Java, as scheme 0, ID 67. Bean already produces mainnet blocks with this ID, as noted in [CIP-0203](https://github.com/cardano-foundation/CIPs/blob/99e1232ce26f38a3316b20045524055b93417963/CIP-0203/README.md#motivation). See the [mainnet `11.67` records](https://api.koios.rest/api/v1/blocks?proto_major=eq.11&proto_minor=eq.67&select=block_height,pool&order=block_height.asc&limit=1000) and [PRAGMA conformance profile](https://github.com/pragma-org/node-diversity-conformance/tree/main/nodes/cardano-bean).\n\nI’ve put the [public Bean project site](http://bean.zw3rk.com) in the `repository` field. It documents the implementation and publishes its conformance reports. The existing [TSUNAGI entry](https://github.com/cryptoleo79/tsunagi-preview) points to a public binary-distribution repository rather than the implementation source.\n\nOnly `CIP-0203/registry.json` changes. The registry passes its JSON Schema, and `(scheme, id)` pairs remain unique.",
+  "length": 1012,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1336#issue-6599796739",
+  "pr_number": 1336
+}
+{
+  "created_at": "2026-11-25T10:38:08Z",
+  "login": "rphair",
+  "body": "New documents merged:\n* https://github.com/cardano-foundation/CIPs/pull/1263\n* https://github.com/cardano-foundation/CIPs/pull/1276\n* https://github.com/cardano-foundation/CIPs/pull/1306\n* https://github.com/cardano-foundation/CIPs/pull/1244\n* https://github.com/cardano-foundation/CIPs/pull/1114\n* https://github.com/cardano-foundation/CIPs/pull/1260",
+  "length": 351,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1337#issue-6602560001",
+  "pr_number": 1337
+}
+{
+  "created_at": "2026-11-25T14:14:09Z",
+  "login": "Crypto2099",
+  "body": "This PR adds CI validation for the CIP-0203 registry, corrects the minor versions that CIP-0203 attributes to Bean and Gerolamo, and names Amaru and TSUNAGI among the implementations using the format.\n\n`registry.schema.json` cannot express several CIP-0203 registry rules, such as unique `(scheme, id)` pairs. `.github/scripts/validate-cip203-registry.py` checks them, and the `CIP-0203 - Validate Registry JSON` workflow runs it on every pull request that changes `CIP-0203/registry.json`. A pull request fails when:\n\n- `registry.json` is not valid JSON, repeats a key, or fails `registry.schema.json` with date and URI formats checked\n- a `(scheme, id)` pair or an implementation name appears twice\n- an entry uses a reserved identifier (0, 1 to 15, or 255) or a scheme other than 0\n- `status` and `retired` disagree, or an entry is retired before it was registered\n- an entry is removed, or a retired entry becomes active again\n- a new or changed `payload_definition` returns HTTP 404, or fails its format schema or the structural constraints\n\nThe workflow warns when an existing entry is changed by someone who is not a listed maintainer, when a pull request changes files besides `registry.json`, or when CI cannot fetch a payload definition. Editors can also run it by hand against an open pull request.\n\nSince epoch 365, every mainnet block with minor version `67` has come from the ZW3RK pool, which runs Bean, and no block has carried `42`. The test vectors, Rationale, and Backward compatibility sections attributed `67` to Gerolamo, and the Motivation said Gerolamo had already produced blocks with `42`. They now credit Bean with `67`, and the Motivation says Gerolamo will use `42`.\n\nThe Motivation, Rationale, and Backward compatibility sections now also name Amaru, which has produced mainnet blocks with `65` since November 2026. The Abstract lists Amaru, Bean, Dingo, Gerolamo, and TSUNAGI as committed to the format. The Rationale adds that TSUNAGI, registered as `79` alongside Amaru, produced mainnet blocks before this CIP and has committed to emitting its registered identifier.\n\n`Solution To` now cites the merged CPS-0036 with a `tree/master` link, as the CIP validator requires now that the CPS has a folder.\n\n[Rendered Version](https://github.com/crypto2099/CIPs/blob/cip203-housekeeping/CIP-0203/README.md)\n",
+  "length": 2334,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1338#issue-6606485703",
+  "pr_number": 1338
 }
