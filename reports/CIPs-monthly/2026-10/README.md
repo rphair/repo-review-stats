@@ -1,4 +1,4 @@
-## CIPs repo review stats - monthly - September 2026
+## CIPs repo review stats - monthly - October 2026
 
 To verify results, copy and run any command below.  Date boundaries are in UTC.
 
