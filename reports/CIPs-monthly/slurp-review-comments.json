@@ -72350,3 +72350,220 @@
   "length": 132,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1338#discussion_r4713177485"
 }
+{
+  "created_at": "2026-11-27T15:17:15Z",
+  "login": "perturbing",
+  "body": "Please reference the paper here \n\nhttps://github.com/IntersectMBO/cardano-base/blob/196a0a2910696bfd2b7487a3cc6ae00e7a225c05/cardano-crypto-class/src/Cardano/Crypto/KES/CompactSum.hs#L23",
+  "length": 186,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#discussion_r4721060446"
+}
+{
+  "created_at": "2026-11-27T15:21:38Z",
+  "login": "perturbing",
+  "body": "Please add a note that this is required for forward security (as the KES-agent currently provides)",
+  "length": 98,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#discussion_r4721100881"
+}
+{
+  "created_at": "2026-11-28T07:20:38Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: ML-DSA-44 KES Leaf for Post Quantum Consensus\r\n```\r\nI am usually trying to shorten these titles (only a little in this case) but also want to emphasise the consequences of not fixing this vulnerability: i.e. without a quantum-secure KES then the whole Consensus mechanism could be broken by a quantum adversary.",
+  "length": 333,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726003263"
+}
+{
+  "created_at": "2026-11-28T07:29:49Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n  - Proposal PR: https://github.com/cardano-foundation/CIPs/pull/1341\r\n  - CIP-0206? | ML-DSA and SLH-DSA Signatures: https://github.com/cardano-foundation/CIPs/pull/1300\r\n```\r\nThese changes are for consistency with other CIPs & also vs. redundancy because almost all of these Discussions, and all PR links, are \"threads\".\r\n\r\n@perturbing I will leave it to you to confirm that the discussion of the CIP-0206 candidate is relevant.  To me it seems not — because this discussion was about quantum-safe upgrades to conventional signatures, with verification & test vectors — not KES keys or anything to do with Consensus itself.  But from an expert perspective there may be other connections so it's not my own place to demand removing it.",
+  "length": 751,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726027767"
+}
+{
+  "created_at": "2026-11-28T07:36:01Z",
+  "login": "rphair",
+  "body": "The narrative description here is a bit rough.  The first sentence (an instruction, not an explanation) may actually be an inline header (see below) but isn't formatted as a header.  This material is very dense & certainly very useful but looks & reads like it was written in a hurry.\n\nAt my level (engineering, not PQ expertise) it has hard to separate the background narrative from the components of the specification itself.  With better English prose & typography (headings and perhaps lists of essential points) the specification would be easier to read & follow.",
+  "length": 568,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726043926"
+}
+{
+  "created_at": "2026-11-28T07:40:07Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### Verification is unchanged\r\n\r\nRecompute each node hash up the path, check equality\r\nwith the operational certificate key, and verify the ML-DSA-44 signature at the\r\nleaf.\r\n\r\n### Leaf scheme identifier\r\n\r\nThe operational certificate gains a two byte leaf scheme\r\nid so the KES leaf can move to a later scheme without a second format break. Id 1\r\nis Ed25519, the current leaf. Id 2 is ML-DSA-44. This is the same agility pattern\r\nused in CIP-0206, where a versioned encoding names the scheme rather than\r\ndispatching on field width.\r\n```\r\nThe inline headings appear to begin in the 2nd of these paragraphs; and perhaps in the first.  Actual inline headings would be in bold:\r\n> **Topic:** narrative paragraph\r\n\r\n... but I believe _outline_ headings as per this suggestion will work better to emphasise components of the specification... especially when you come to add more detail, as I believe would be likely for 1 of the 3 critical components of Cardano's whole post-quantum consensus strategy.\r\n\r\nOther advantages to outline headings:\r\n* They provide incoming links to this material (important to quote or reference a part of this specification or discussion)\r\n* They automatically render into outline components on GitHub & `cips.cardano.org` so readers can see your document structure & follow links within it immediately.",
+  "length": 1344,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726054685"
+}
+{
+  "created_at": "2026-11-28T07:45:37Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n## Rationale: How does this CIP achieve its goals?\r\n\r\n### Why ML-DSA-44. ML-DSA is the NIST standardized lattice signature under FIPS 204\r\n\r\nIt has a fixed signature size, which the KES fixed size serialization needs, and a\r\nmature constant time reference. I have direct experience with it. I authored\r\nCIP-0206, which adds an ML-DSA verification builtin to Plutus and is at Last Check.\r\nI maintain ML-DSA conformance vectors against the NIST ACVP set that are already\r\nvendored by a Bitcoin reference library. I know this scheme end to end and I know\r\nit is the right leaf for KES. It is the one choice that is mature, fixed size, and\r\nalready specified elsewhere in the Cardano post quantum work, which keeps the\r\necosystem on one scheme rather than many.\r\n\r\n### Consequences\r\n\r\n An ML-DSA-44 KES signature is 5364 bytes. A\r\nfull header is therefore about 6 kilobytes. The live block header limit is 1100\r\nbytes at protocol version 11. The Constitution guardrail MBHS-01 caps the header\r\nat 5000 bytes, while MBHS-03 requires the limit to be large enough for the largest\r\nvalid header. So this leaf requires raising maxBlockHeaderSize to about 7000 and\r\nlifting MBHS-01 to match. This is a bounded parameter and guardrail change inside\r\nthe normal governance process. It does not touch the block body limit of 90112\r\nbytes, the transaction limit of 16384 bytes, the slot schedule, or the tree\r\nstructure. The header is a small part of a block and a 6 kilobyte header sits\r\ncomfortably inside the existing body budget for diffusion.\r\n```\r\nContinued, regarding \"inline headings\": every time you begin each of your paragraphs with a sentence fragment, it should be a heading before that paragraph instead... and when you do this with every paragraph in a section, each of these paragraphs should have its own heading.\r\n* When you do this, you'll also find some of the longer paragraphs can be broken into smaller paragraphs & that other features like lists or tables may also be useful.\r\n* Then this \"outline\" will also allow easier & more readable additions of the document: again, something I think is very likely for such a critical & potentially complex subject.",
+  "length": 2180,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726070390"
+}
+{
+  "created_at": "2026-11-28T07:52:41Z",
+  "login": "rphair",
+  "body": "These should be links, likely in every case.\r\n\r\nPlease also check to see if you've referenced all of these in the document narrative itself: if so, they should be formatted as [GitHub Markdown footnotes](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#footnotes) so following each reference is returnable to the original place in the document (which would be important if & when this document gets longer & more detailed).",
+  "length": 521,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726091749"
+}
+{
+  "created_at": "2026-11-28T07:58:23Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nKES as one of the three cryptographic primitives at risk. This proposes replacing the\r\n```\r\nIt is _never_ appropriate for a CIP or CPS to be in the [first person](https://www.google.com/search?q=definition+first+person) point of view.  These documents are _from_ the repository _to_ unknown readers or implementors, so the point of view must be completely impersonal.\r\n\r\nThis needs to be changed in several places through the entire document... if you need help rephrasing anything please post that text under this comment.",
+  "length": 538,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726109549"
+}
+{
+  "created_at": "2026-11-28T08:05:12Z",
+  "login": "rphair",
+  "body": "This summary paragraph would be considered useful in general technical or marketing writing, but it's not useful here since this section <ins>only</ins> includes _Acceptance Criteria_ and _Implementation Plan_ which are generally lists: of steps in a plan, or criteria to tick off.  So:\r\n* Each of the items should be put on one of these two lists: and if it's not something concrete to do or to assess, it should be removed.\r\n* As mentioned above, don't use the word \"I\": if it's a responsibility of Quantova then specify that as you would in a proposal or contract.\r\n* You can remove any criteria that you think would obligate decision-makers from including this CIP in a hard fork: since I believe this responsibility of authors (and confirmation by editors) is drifting out of the CIP process and defaulting to governance decision & implementation teams alone (cc @Crypto2099 for confirmation).",
+  "length": 898,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726129068"
+}
+{
+  "created_at": "2026-11-28T08:07:40Z",
+  "login": "rphair",
+  "body": "**p.s.** to help verify that this may be a better title (cc @perturbing to ensure that it is) I've retitled the PR accordingly... this can be modified further, especially at the first CIP meeting in the confirmation stage.",
+  "length": 222,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726136804"
+}
+{
+  "created_at": "2026-11-28T12:00:04Z",
+  "login": "rphair",
+  "body": "The References are all much more useful as links, but the `cardano-base` and `cardano-ledger` links are not specific enough: they should point to the specific components that are mentioned.",
+  "length": 189,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726881861"
+}
+{
+  "created_at": "2026-11-28T12:00:45Z",
+  "login": "rphair",
+  "body": "```suggestion\n- [Cardano Constitution, guardrails MBHS-01 and MBHS-03](https://github.com/IntersectMBO/cardano-constitution/blob/main/cardano-constitution-2/cardano-constitution-2.txt.md#guardrails-17)\n```\n... likewise this should also be linked to a more specific resource at least valid at the time of writing.",
+  "length": 312,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4726884677"
+}
+{
+  "created_at": "2026-11-29T01:38:43Z",
+  "login": "quantova-inc",
+  "body": "Applied as outline headings. The wording is kept impersonal per the first person note, so the choice of ML-DSA-44 reads as Quantova authored CIP-0206 and maintains the ML-DSA conformance vectors rather than first person. The size consequence moved into its own Header size and propagation heading, which carries the diffusion analysis.",
+  "length": 335,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4729594362"
+}
+{
+  "created_at": "2026-11-29T01:38:45Z",
+  "login": "quantova-inc",
+  "body": "Done as a References section of links, and the cardano-base, cardano-ledger and Constitution entries now point to the specific module files and guardrail section per your later note. Kept them as a reference list rather than inline footnotes while the document is short, and will move to footnotes as it grows.",
+  "length": 310,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4729594433"
+}
+{
+  "created_at": "2026-11-29T06:49:11Z",
+  "login": "rphair",
+  "body": "looks good @quantova-inc: confirmed in https://github.com/cardano-foundation/CIPs/pull/1341#pullrequestreview-6097661005.",
+  "length": 121,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4730381889"
+}
+{
+  "created_at": "2026-11-29T15:09:57Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\r\noffers a solution to the scheme question for the KES and gives measured input to the size\r\n```\r\n\r\nI think some of the friction we've seen in comments is that this deterministically \"settles\" the KES Question of CPS-0030. Given @perturbing comments r.e. that any final solution to CPS-0030 would need to address all of the various signatures and keys holistically it may be better to rephrase the wording and offer this CIP as \"one potential solution\" of which there may ultimately be many.",
+  "length": 504,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731924765"
+}
+{
+  "created_at": "2026-11-29T15:13:08Z",
+  "login": "Crypto2099",
+  "body": "Here we specifically mention the Ouroboros Praos diffusion but with Leios imminent, we should also consider the impact that header size may have in the future. cc: @ch1bo ",
+  "length": 171,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731935985"
+}
+{
+  "created_at": "2026-11-29T15:15:58Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n[PR 1320][PR-1320] measures a Falcon-512 leaf in the same Sum6KES and reports that size is\n```\n\nSuggest making the first reference to \"PR 1320\" a link here to aid in the cross-referencing discussion ",
+  "length": 213,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731946361"
+}
+{
+  "created_at": "2026-11-29T15:18:18Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe Falcon measured in PR 1320 is not the scheme NIST is standardizing. It is\nAlgorand's deterministic Falcon-512. FN-DSA, the Falcon-based signature in\ndraft [FIPS 206][NIST-PQ], is not finalized and is not the same scheme as that variant.\nBuilding a KES on Falcon now would commit Cardano to a non-standard variant and a\nmigration to FN-DSA once it is published, which is a second format break.\n```\n\nCouple of grammatical changes here and also suggest providing a link to FIPS 206 for reader cross-referencing.",
+  "length": 526,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731954482"
+}
+{
+  "created_at": "2026-11-29T15:20:41Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nML-DSA-44 is also the scheme behind [CIP-0206](../CIP-0206), which adds an ML-DSA verification\n```\n\nAnother forward-looking link for cross-referencing",
+  "length": 164,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731963286"
+}
+{
+  "created_at": "2026-11-29T15:21:41Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- [ ] The ML-DSA-44 KES leaf and the two byte leaf scheme identifier are implemented\n  in the node and pass the conformance vectors published with this proposal.\n- [ ] `maxBlockHeaderSize` is raised and guardrail MBHS-01 is lifted so that a header\n  carrying an ML-DSA-44 KES signature is valid.\n- [ ] The header stays within the TCP initial congestion window so that block\n  diffusion is unchanged at one round trip, and block production and verification\n  interoperate across the activation.\n```",
+  "length": 511,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731966991"
+}
+{
+  "created_at": "2026-11-29T15:22:01Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- [ ] The ledger and consensus maintainers implement the leaf and the encoding in the\n  node against the vectors and semantics fixed here.\n- [ ] Quantova provides and maintains the reference instantiation and the conformance\n  vectors and supports conformance testing.\n- [ ] The parameter and guardrail change is proposed through the normal governance\n  process ahead of the hardfork that activates the leaf.\n```",
+  "length": 426,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731968249"
+}
+{
+  "created_at": "2026-11-29T15:26:19Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n\n[CPS-0030]: https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030\n[PR-1320]: https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030\n[cardano-base]: https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030\n[cardano-ledger]: https://github.com/IntersectMBO/cardano-ledger/blob/master/libs/cardano-protocol/src/Cardano/Protocol/Crypto.hs\n[FIPS-204]: https://csrc.nist.gov/pubs/fips/204/final\n[RFC-6928]: https://www.rfc-editor.org/rfc/rfc6928\n[NIST-PQ]: https://csrc.nist.gov/projects/post-quantum-cryptography\n[MBHS]: https://github.com/IntersectMBO/cardano-constitution/blob/main/cardano-constitution-2/cardano-constitution-2.txt.md#guardrails-17\n[REFERENCE]: https://github.com/quantova-inc/cardano-pq-tooling/tree/main/kes-mldsa\n\n```",
+  "length": 775,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731983815"
+}
+{
+  "created_at": "2026-11-29T15:27:48Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- [CPS-0030 Quantum secure settlement layer][CPS-0030]\n- [CPS-0030 PR 1320, measured impact of a Falcon KES leaf][PR-1320]\n- [cardano-base, Cardano.Crypto.KES.Sum][cardano-base]\n- [cardano-ledger, KES StandardCrypto][cardano-ledger]\n- [FIPS 204, ML-DSA][FIPS-204]\n- [RFC 6928, increasing TCP's initial window][RFC-6928]\n- [NIST post quantum cryptography, FN-DSA and FIPS 206 status][NIST-PQ]\n- [Cardano Constitution, guardrails MBHS-01 and MBHS-03][MBHS]\n- [Reference instantiation and conformance vectors][REFERENCE]\n```",
+  "length": 535,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731988885"
+}
+{
+  "created_at": "2026-11-29T15:29:43Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n[CPS-0030][CPS-0030] flags the KES as one of the base settlement layer primitives at risk\n```",
+  "length": 107,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731995601"
+}
+{
+  "created_at": "2026-11-29T15:29:58Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nKES with an ML-DSA-44 leaf under [FIPS 204][FIPS-204]. The MMM sum composition that Cardano\n```",
+  "length": 109,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731996451"
+}
+{
+  "created_at": "2026-11-29T15:30:54Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nown guardrails set the yardstick. Guardrail [MBHS-05][MBHS] asks that `maxBlockHeaderSize`\n```",
+  "length": 108,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731999395"
+}
+{
+  "created_at": "2026-11-29T23:40:22Z",
+  "login": "quantova-inc",
+  "body": "Good point on Leios. The argument here is deliberately diffusion bound rather than byte bound. The cost that matters for Praos is the number of round trips, and guardrail MBHS-05 keeps the header inside the first TCP congestion window of 14600 bytes so it still arrives in a single round trip. Under Leios as currently specified the ranking block remains the Praos style object that carries the KES signature and the VRF, so the same one round trip property governs it. At about 6000 bytes the KES header keeps that single round trip with room to spare, so moving to Leios does not change the KES conclusion. The larger and less settled artifact is the VRF, which this CIP keeps out of scope, and the full interaction with Leios block diffusion belongs with the consensus maintainers. cc @ch1bo",
+  "length": 794,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4733734673"
+}
+{
+  "created_at": "2026-11-30T06:31:48Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/pull/1341/changes/1f8cc37bdcf3af86fa78bd5f6c9c1572352cc0b7.",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4735698515"
+}
+{
+  "created_at": "2026-11-30T14:33:21Z",
+  "login": "perturbing",
+  "body": "Something to consider: note that we can decrease this by reducing the number of leafs. That is, consider for example `Sum3` or others. \n\nThe result will be that SPO's will need to register new keys more often.\n\nSecurity wise this reduction is even better, as rotation happens more often (though this is in the margin).",
+  "length": 318,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4740614208"
+}

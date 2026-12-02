@@ -57790,3 +57790,122 @@
   "length": 672,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1328#issuecomment-7195671514"
 }
+{
+  "created_at": "2026-11-27T17:44:49Z",
+  "login": "rphair",
+  "body": "@wolf31o2 can you provide a PR with complete registry info like we've had in the initial CIP-0203 registry + these 2 PRs since?\n* https://github.com/cardano-foundation/CIPs/pull/1334\n* https://github.com/cardano-foundation/CIPs/pull/1336",
+  "length": 237,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1339#issuecomment-7224742169"
+}
+{
+  "created_at": "2026-11-27T18:00:23Z",
+  "login": "wolf31o2",
+  "body": "It's coming. I'm tracking this as my own task.",
+  "length": 46,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1339#issuecomment-7225016927"
+}
+{
+  "created_at": "2026-11-28T05:39:38Z",
+  "login": "quantova-inc",
+  "body": "Thank you for the review and for letting me contribute on the quantum direction. The consensus side you pointed to is now open as its own proposal, a post quantum KES leaf under ML-DSA-44 answering CPS-0030, with a working reference and conformance vectors. It is open at https://github.com/cardano-foundation/CIPs/pull/1341 and ready for the team to review. I am glad to keep contributing here and to maintain the vectors and support conformance as this moves forward.\n",
+  "length": 470,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1300#issuecomment-7234805702"
+}
+{
+  "created_at": "2026-11-28T06:58:04Z",
+  "login": "rphair",
+  "body": "OK, I'm merging this now so we can all give it a go & look out next time using the merged script how the results might be more extensive (and likely more useful) ⚡ cc @Ryun1 @perturbing @ch1bo",
+  "length": 192,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1333#issuecomment-7235629432"
+}
+{
+  "created_at": "2026-11-28T11:08:40Z",
+  "login": "quantova-inc",
+  "body": "Thanks for the read @perturbing. Let me take your three points in turn.\n\nThe first is scope, and the scope is deliberate. CPS-0030 flags the KES alongside the VRF and the other digital signatures, and I kept this proposal to the KES leaf on purpose, so that it lands as a precise and implementable standard with test vectors rather than a broad note that never converges. The VRF, the other signatures, and the operational certificate cold key are separate pieces of work and the proposal says so. It is the KES piece, and it does not pretend to close CPS-0030.\n\nThe second is the artifact size, and the proposal does not leave it open. It states the exact header. An ML-DSA-44 KES signature is 5364 bytes, which puts the full header near 6 kilobytes, and it names the exact change that needs, raising maxBlockHeaderSize to about 7000 and lifting guardrail MBHS-01 to match. The propagation question and the activeSlotsCoeff margin are a consensus decision, and what the proposal does is put a fixed measured number in front of that decision instead of an estimate. Every lattice leaf crosses the current 1100 byte limit, the Falcon leaf in 1320 included, so the header change is needed for this whole direction no matter which leaf is chosen. That makes it a bounded governance step, not an open problem.\n\nThe third is 1320. That benchmark does not show that a leaf swap fails, it shows what one particular Falcon costs. The scheme measured there is Algorand's deterministic Falcon-512, not FN-DSA. FN-DSA, the Falcon based signature in draft FIPS 206, is not finalized and is not the same scheme as that variant, so choosing Falcon now would mean a non standard scheme and a migration once FN-DSA is published. A KES leaf also has to be deterministic, and Falcon signing is floating point, so 1320 runs it in integer emulation. Those are the real costs of a deterministic Falcon KES, and 1320 records them as a 411 millisecond key generation and a 6 to 210 millisecond key evolution.\n\nI measured ML-DSA-44 in the same Sum6KES against those numbers. It generates the full KES key in about 5.8 milliseconds where 1320 measures 411 for Falcon, it signs in about 0.2 milliseconds against 1.85, and it regenerates a leaf on evolution in about 0.1 milliseconds against 6 to 210. As a check that the harness matches the real construction, the Ed25519 baseline verifies in 20.8 microseconds, the same figure 1320 reports for that leaf. Falcon keeps the smaller signature and the quicker verify, and the proposal says so, but both of those are negligible against a block interval near twenty seconds. ML-DSA-44 is integer by design so it needs no emulation, it is finalized under FIPS 204 today, and it is the scheme in my CIP-0206, now at Last Check, so a node stays on one lattice scheme rather than two.\n\nThe reference that produces every number and the conformance vectors are linked in the proposal. I am glad to take it to Triage and to fold in whatever the consensus maintainers need on the propagation side.\n",
+  "length": 3009,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7238355818"
+}
+{
+  "created_at": "2026-11-28T11:29:17Z",
+  "login": "perturbing",
+  "body": "> The VRF, the other signatures, and the operational certificate cold key are separate pieces of work and the proposal says so.\r\n\r\nYes, the proposal says so. But I think that is a short cut we must not take. All three impact the same axis (bigger artifacts -> slower blocks), so all should be considered together for a secure design argument.\r\n\r\n> The second is the artifact size, and the proposal does not leave it open. It states the exact header. An ML-DSA-44 KES signature is 5364 bytes, which puts the full header near 6 kilobytes, and it names the exact change that needs, raising maxBlockHeaderSize to about 7000 and lifting guardrail MBHS-01 to match.\r\n\r\nI think this is a bit to easy. If this cip where to introduce this changes (of adding a PQ scheme to KES / signatures), the burden on how this is still secure on mainnet is on the author. So, this CIP should also consider the consensus / network side (which is the hard question add hand). Also note there is a reason guardrail MBHS-01 exists....\r\n\r\nWe know we can just swap our current schemes with quantum secure ones (except for the VRF). What is hard is the fact that the size increase, and this has a trickle down effect on the security of the network. Please read [this](https://www.iog.io/papers/ouroboros-praos-an-adaptively-secure-semi-synchronous-proof-of-stake-protocol) paper, it ties how network delays (due to message size etc) impact the security of the network. As mentioned in the CPS-0030, on mainnet we assume a budget of ~5 seconds for a block header (full validation and propagation). Use quantum schemes breaks this assumption.\r\n\r\nSo as a conclusion; just proposing a new scheme is not enough sadly",
+  "length": 1683,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7238584032"
+}
+{
+  "created_at": "2026-11-28T11:37:26Z",
+  "login": "rphair",
+  "body": "@perturbing @quantova-inc based on CIP & CPS working practice so far, we have several cases of CIPs agreed upon presented as CPS solutions even though it's been clear from the beginning that they only solve one aspect of the defined problem.\r\n\r\nFor a clear-cut example, see [CPS-0016](https://raw.githubusercontent.com/cardano-foundation/CIPs/refs/heads/master/CPS-0016/README.md) (cc @Crypto2099) which currently counts 6 proposed solutions: none of which \"solve\" the complete problem... as nothing ever could: since Cardano's URI Scheme scope should be able to expand unpredictably.\r\n\r\nTherefore unless an accomplished quantum expert like @perturbing can explain why a KES-scope solution is useless unless accompanied by a cooperative & _uniquely matched_ VRF & signature scheme, this CIP is admissible as a partial solution while we await alternatives in any of these 3 domains defined by CPS-0030.",
+  "length": 901,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7238673837"
+}
+{
+  "created_at": "2026-11-28T11:42:38Z",
+  "login": "perturbing",
+  "body": "@rphair  I am not against proposing one solution at a time. But each problem share the same issue, the fact that networking is a limiting factor for larger artifacts. So the solution to one, is the solution probably to the others. My comment\r\n\r\n> I think this is a bit to easy. If this CIP where to introduce this changes (of adding a PQ scheme to KES / signatures), the burden on how this is still secure on mainnet is on the author. So, this CIP should also consider the consensus / network side (which is the hard question add hand). Also note there is a reason guardrail MBHS-01 exists....\r\n\r\nremains, for this to be a CIP, it needs to explain why it is safe to raise the header size to 7000 (which is against the constitutional guardrail for a reason as it breaks down the network).\r\n\r\nI am not against introducing the same signature scheme as the plutus CIP, it would even make sense. Thing is, in the context of consensus the security argument is different.",
+  "length": 964,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7238731023"
+}
+{
+  "created_at": "2026-11-28T11:54:52Z",
+  "login": "rphair",
+  "body": "@quantova-inc as I suspected might be true, and as @perturbing emphasises above, there is effectively an interaction between solution components (via the networking constraint) & therefore it would likely be misleading to present this as a component of the overall solution needed for PQ consensus.  It might still be admissible as a CIP in its own right if there were an acknowledged use outside of that scope.",
+  "length": 411,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7238865570"
+}
+{
+  "created_at": "2026-11-28T14:52:41Z",
+  "login": "quantova-inc",
+  "body": "The diffusion cost of the KES leaf is bounded, and it is Cardano's own guardrails that bound it.\n\nMBHS-05 keeps the header inside TCP's initial congestion window, which RFC 6928 sets at 14600 bytes, and anything under that goes in one round trip. ML-DSA-44 takes the header from about 1100 bytes to about 6000, so it still goes in one round trip, adds no extra propagation, and costs 30 microseconds more on verify. maxBlockHeaderSize moves up to fit 6000 and stays well under 14600, which is what MBHS-05 asks for.\n\nMBHS-01 caps the header at 5000 to keep most of the block as payload, and its rationale already allows that cap to move when the protocol changes. 6000 bytes against a 90112 byte body keeps payload near 94 percent, which is the thing MBHS-01 protects.\n\nVRF and opcert are separate schemes and out of scope here by design. They draw on the same 14600 byte window when the time comes, and KES uses about 5.4k of it with the rest to spare. The KES leaf stands on its own, scheme and diffusion both, on numbers anyone can run.\n",
+  "length": 1040,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7241005965"
+}
+{
+  "created_at": "2026-11-29T16:04:46Z",
+  "login": "rphair",
+  "body": "@quantova-inc as @Crypto2099 suggests in https://github.com/cardano-foundation/CIPs/pull/1341#pullrequestreview-6103456951, the [Markdown \"shortcut\" reference links](https://github.github.com/gfm/#shortcut-reference-link) listed in https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4731983815 would be a great way to consolidate your external links to easily & clearly include _both_ inline _and_ in a list of references with commentary.",
+  "length": 452,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7258599440"
+}
+{
+  "created_at": "2026-11-29T23:40:11Z",
+  "login": "quantova-inc",
+  "body": "Thanks @Crypto2099 and @rphair. All of this is applied, pushed as 1f8cc37.\n\n**Links.** Every external reference is now a Markdown reference link. Each term is linked on its first mention in the body (CPS-0030, FIPS 204, FIPS 206, PR 1320, MBHS-05), CIP-0206 is linked relative to the repository as suggested, the full set is consolidated in the References list, and the definitions are collected at the foot of the document so a link reads the same inline and in the list. Each definition points at its own source, so PR 1320 resolves to the pull request and cardano-base to the `Cardano.Crypto.KES.Sum` module.\n\n**Framing.** The abstract and motivation now present this as one potential solution for the KES primitive rather than a settlement of it. That reflects the point you and @perturbing raised, that a complete answer to CPS-0030 has to treat the signatures, the VRF and the keys together. I left that thread open for you to confirm the wording reads the way you intended.\n\n**Grammar.** The Falcon paragraph, the acceptance criteria and the implementation plan are applied as suggested, the latter two as checklists.\n\n**Test vectors.** Every entry now carries a description of the property it checks, in the same style as CIP-0206, and a new Conformance test vectors section explains the coverage. The set is 30 cases over both leaf schemes at periods 0, 1, 31, 32 and 63, fixing that a genuine signature verifies at its own period, is rejected at any other period, and is rejected over a modified header. The Ed25519 cases reproduce the 448 byte Sum6 signature and the verification baseline PR 1320 reports, which anchors the harness to the real construction, and the full 64 period sweep sits in the linked reference instantiation.\n\nI replied on the Leios point separately and left it open for @ch1bo.\n",
+  "length": 1812,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7264635373"
+}
+{
+  "created_at": "2026-11-30T13:49:09Z",
+  "login": "Crypto2099",
+  "body": "Thanks for the speedy response @quantova-inc I look forward to getting some more feedback and review from our editors who are more familiar with the cryptography and network latency-related issues (Thomas and Sebastian) and hopefully some others within the community who are more familiar with advanced cryptography and what this particular solution could mean for Cardano if adopted.",
+  "length": 384,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7280407164"
+}
+{
+  "created_at": "2026-11-30T14:30:27Z",
+  "login": "perturbing",
+  "body": "@dkaidalov and @kitounliu could you review? Thanks!",
+  "length": 51,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7281482415"
+}
+{
+  "created_at": "2026-12-01T18:41:46Z",
+  "login": "GS1973",
+  "body": "@rphair What does this PR need to be placed under Review by name at the next CIP meeting, number 149 on 8 December? It was triaged at meeting 147 on 10 November and has been Confirmed since then. The three open review threads, on lines 292, 317 and 402, have had my replies since 4 and 11 November. The schema files are in the CIP directory, and the first reciprocal pair, the BKIND pool and DRep, has been on chain since 11 November.",
+  "length": 434,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#issuecomment-7321362724"
+}
+{
+  "created_at": "2026-12-02T10:05:12Z",
+  "login": "rphair",
+  "body": "@yHSJ this is a great initiative and I hope it's not too late in the year (or too close to the hard fork) to get the principals involved in the discussion; I've tagged it for `Triage` to talk about how such a CIP update might be produced & how to review it in advance of & after the submission of an update PR: https://hackmd.io/@cip-editors/149 - cc @Crypto2099 \n\n@lehins your perspective would be vital on this & also tagging @carlostome @Lucsanszky, for confirmation of the details, who I've understood are well qualified on the current Ledger specification.  It also would be good to bring in Nested Transaction reviewers (@fallen-icarus @colll78 @Quantumplation) to confirm the need for the update & any other details.",
+  "length": 723,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1342#issuecomment-7341939952"
+}
+{
+  "created_at": "2026-12-02T10:19:39Z",
+  "login": "rphair",
+  "body": "p.s. about \"review requests\" above, the JS review tag list is broken on Firefox (maybe only Linux) so it displays a truncated window & you can't see all the choices: leading to spurious selections & deselections 😖",
+  "length": 213,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7342305826"
+}
