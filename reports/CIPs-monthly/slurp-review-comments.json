@@ -72567,3 +72567,1613 @@
   "length": 318,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4740614208"
 }
+{
+  "created_at": "2026-12-02T13:41:23Z",
+  "login": "rphair",
+  "body": "```suggestion\n- [x] Review of this CIP by the CIP editors and by wallet, dApp and protocol engineers in the CIP pull request.\n```\nThis box should also be ticked during the review stage — though it will not be completely true _during_ it — because it will be true at whatever time the document is merged.",
+  "length": 303,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4770432080"
+}
+{
+  "created_at": "2026-12-02T14:04:48Z",
+  "login": "Drop-Table-Users",
+  "body": "Should be now resolved in the new commits:\r\n\r\nhttps://github.com/cardano-foundation/CIPs/pull/1343/commits/895e85dc5e8705ec339686f0ef157c3ffbbc8f69\r\nhttps://github.com/cardano-foundation/CIPs/pull/1343/commits/c24fa01ce69ece07d510082ccaea5da9e14eea98",
+  "length": 250,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4770767619"
+}
+{
+  "created_at": "2026-12-02T14:11:26Z",
+  "login": "rphair",
+  "body": "Looks resolved with https://github.com/cardano-foundation/CIPs/pull/1343/changes/c24fa01ce69ece07d510082ccaea5da9e14eea98 (@Drop-Table-Users this would have been a really easy one to do through the GitHub UI: which would have prepared the commit & resolved the review thread automatically).",
+  "length": 290,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4770858611"
+}
+{
+  "created_at": "2026-12-02T14:16:52Z",
+  "login": "rphair",
+  "body": "p.s, apologies @Drop-Table-Users: my Internet connection is so slow & lame (usually not this bad) I didn't get your comment above before posting my redundant comment 🥲",
+  "length": 167,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4770933053"
+}
+{
+  "created_at": "2026-12-03T04:54:15Z",
+  "login": "Crypto2099",
+  "body": "> §6.2\n\nI believe that section numbers were removed per @rphair guidance, the text should be reviewed to clean up these shorthand references to their named sections instead.",
+  "length": 173,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780083846"
+}
+{
+  "created_at": "2026-12-03T05:03:10Z",
+  "login": "Crypto2099",
+  "body": "IIRC `pointer address` has been officially deprecated, so not sure it's worth accommodating here?",
+  "length": 97,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780143994"
+}
+{
+  "created_at": "2026-12-03T05:04:31Z",
+  "login": "Crypto2099",
+  "body": "Just a minor note to clean up this sentence after a number is assigned",
+  "length": 70,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780153038"
+}
+{
+  "created_at": "2026-12-03T05:09:04Z",
+  "login": "Crypto2099",
+  "body": "Concerned here that we see here, as we have in the past, a situation where some/all hardware wallets are likely not to implement this method due to a combination of factors including inability to display the message correctly or the space required on-device for the various Cardano functions. This then will lead the developer community to implement \"workarounds\" (signing an expired tx, etc) as stop-gap solutions that weaken the very value prop this CIP proposes.",
+  "length": 465,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780183506"
+}
+{
+  "created_at": "2026-12-03T05:12:55Z",
+  "login": "Crypto2099",
+  "body": "Is there a weakness here in the event a library may canonicalize or otherwise sort JSON values while round-tripping through something like a database? Relying on a specific order rather than an integer-indexed (#) map seems like a weak spot in the spec here.",
+  "length": 258,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780210783"
+}
+{
+  "created_at": "2026-12-03T05:14:57Z",
+  "login": "Crypto2099",
+  "body": "Given that the spec currently states that `CardanoDomain` fields must be specified in an order which is not canonical, isn't there a fragility to the order of additive fields in terms of the order in which they are passed? Might be worth specifying that adding a new **REQUIRED** `CardanoDomain` field would predicate a version bump?",
+  "length": 333,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780224852"
+}
+{
+  "created_at": "2026-12-03T05:20:13Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nencodeType(Mail)          = Mail(Person from,Person to,string contents)\n```",
+  "length": 89,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780259553"
+}
+{
+  "created_at": "2026-12-03T05:20:58Z",
+  "login": "Crypto2099",
+  "body": "Might be worth demonstrating  a smaller/simpler example here such as a simple authentication? I would also recommend showing the \"in between\" steps such as what values go where... i.e.:\n\n```\nencodeType(CardanoDomain) = CardanoDomain(string name,string version,uint networkId,uint networkMagic,scripthash verifyingScriptHash)\nencodeType(Person)        = Person(string name,address wallet)\nencodeType(Mail)          = Mail(Person from,Person to,string contents)\n\nCardanoDomain = CardanoDomain('Ada Mail','1.0.0',0,1,'abc...xyz')\nAlice = Person('Alice','addr_testxyz...123')\nBob = Person('Bob','addr_test123...xyz')\nMail = Mail(Alice, Bob, 'Hi Bob!')\n```",
+  "length": 651,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780264532"
+}
+{
+  "created_at": "2026-12-03T05:25:18Z",
+  "login": "Crypto2099",
+  "body": "Given that we know that hardware wallets would necessarily need to display the hash rather than the full context of the message, is it enough to say that the application (wallet, etc) is the one that **SHOULD** show both full context as well as the hash so that a user using a hardware wallet can verify that the hash they are signing matches the data expected (since ultimately you are actually signing a hash)?",
+  "length": 412,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780293069"
+}
+{
+  "created_at": "2026-12-03T05:29:11Z",
+  "login": "Crypto2099",
+  "body": "Paging @gitmachtl in on this one but I believe some HW wallets have a 64-byte limit which is why sometimes CIP-8 messages are \"pre-hashed\" to truncate the data down.",
+  "length": 165,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780318726"
+}
+{
+  "created_at": "2026-12-03T06:48:18Z",
+  "login": "rphair",
+  "body": "thanks @Crypto2099; didn't notice that detail after commit https://github.com/cardano-foundation/CIPs/pull/1343/changes/895e85dc5e8705ec339686f0ef157c3ffbbc8f69 🙏",
+  "length": 162,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4780948450"
+}
+{
+  "created_at": "2026-12-03T15:52:31Z",
+  "login": "Drop-Table-Users",
+  "body": "I completely forgot to update those too 😅 Thanks.\r\n\r\nhttps://github.com/cardano-foundation/CIPs/pull/1343/commits/81473410969f07308879b1cf26ea83ae9e28016a",
+  "length": 154,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4787362182"
+}
+{
+  "created_at": "2026-12-03T16:04:43Z",
+  "login": "Drop-Table-Users",
+  "body": "I added it due to the \"just in case\" reasons - I wasn't exactly sure how much they were used in the past (whether something could not depend on it still).\r\n\r\nI'll be more than happy to drop it - It will simplify things for sure (+ Even if it turns out we need them in the future for whatever reason, adding them back shouldn't be a breaking change)",
+  "length": 348,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4787530891"
+}
+{
+  "created_at": "2026-12-03T16:11:18Z",
+  "login": "rphair",
+  "body": "... probably not found because it wasn't a link anchor: I assume pointing to the _JSON representation > Structure_ section, but not sure how exactly to phrase the text & link.",
+  "length": 175,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4787625725"
+}
+{
+  "created_at": "2026-12-03T16:18:38Z",
+  "login": "Drop-Table-Users",
+  "body": "This is intentional as per the [`encodeType `and `typeHash` section](https://github.com/Drop-Table-Users/CIPs/tree/master/CIP-typed-data-signing#encodetype-and-typehash)\r\n\r\n`encodeType(T) is the encoding of T, followed by the encodings of every other struct type that T references directly or transitively `\r\n\r\nIt is defined the same way in EIP-712 too ([section \"Definition of encodeType\"](https://eips.ethereum.org/EIPS/eip-712)).",
+  "length": 432,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4787728632"
+}
+{
+  "created_at": "2026-12-03T16:59:49Z",
+  "login": "Crypto2099",
+  "body": "Okay, well that is a rather goofy syntax IMO and definitely reads like a typo. We can dismiss this I guess unless there is a better way to show this",
+  "length": 148,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4788286300"
+}
+{
+  "created_at": "2026-12-03T17:19:22Z",
+  "login": "Drop-Table-Users",
+  "body": "That 7.1 is related to the section in RFC 8032 webpage.",
+  "length": 55,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4788557320"
+}
+{
+  "created_at": "2026-12-03T17:23:09Z",
+  "login": "Crypto2099",
+  "body": "If I'm remembering right, there were only ever like a handful of pointer addresses used and creating new ones is now blocked by the ledger in the Conway+ era. We should probably confirm that before removing this section (cc: @lehins) but agree that it would definitely simplify things.",
+  "length": 285,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4788616013"
+}
+{
+  "created_at": "2026-12-04T11:27:27Z",
+  "login": "Drop-Table-Users",
+  "body": "Postgres jsonb, sort_keys=True and RFC 8785 canonicalization only reorder object keys, never array elements afaik. JSON defines arrays as ordered (RFC 8259). So round-tripping through them will not change the hashed value.\r\n\r\nEverything in the typed data is accessed by key (e.g. domain.name, message.to in the JSON structure example), so the order of those keys doesn't matter. The only exception is the member lists inside types, which are arrays, so their order is preserved.\r\n\r\nUsing a map inside types would just turn types.CardanoDomain[0] into types.CardanoDomain[\"0\"]. It restates the position the array already gives. And if something did reorder the arrays, the out-of-order CardanoDomain should be rejected + a reordered struct changes its typeHash, so the signature won't verify.\r\n\r\nThis is also the same representation EIP-712 uses (types maps struct names to ordered member arrays - `EIP712Domain: {type: 'array'}`).",
+  "length": 930,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4799179197"
+}
+{
+  "created_at": "2026-12-04T11:44:18Z",
+  "login": "Drop-Table-Users",
+  "body": "Something like this perhaps?\r\n\r\n`\r\nHardware wallets and other devices that cannot display the full message MUST NOT sign unless the user has explicitly enabled a blind-signing mode on the device. In that mode the device MUST display `domainSeparator` and `hashStruct(message)` so the user can compare them against an independent source.\r\n`\r\n\r\n->\r\n\r\n`\r\nHardware wallets and other devices that cannot display the full message MUST NOT sign unless the user has explicitly enabled a blind-signing mode on the device. In that mode the device MUST display `domainSeparator` and `hashStruct(message)`. A wallet that sends a request to such a device MUST display both values alongside the decoded `domain` and `message`, so the user can match them against the device. Because `domainSeparator` is constant for a given domain, applications SHOULD publish it so users and wallets can recognise it independently.\r\n`",
+  "length": 904,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4799338178"
+}
+{
+  "created_at": "2026-12-04T11:51:13Z",
+  "login": "will-break-it",
+  "body": "Added in [`7b30d81`](https://github.com/cardano-foundation/CIPs/pull/1271/commits/7b30d818365411e627485f3aec4a2ce205faada4), together with the folder rename to `CIP-0201`.",
+  "length": 171,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4799409367"
+}
+{
+  "created_at": "2026-12-04T11:51:30Z",
+  "login": "will-break-it",
+  "body": "Applied in [`c51b021`](https://github.com/cardano-foundation/CIPs/pull/1270/commits/c51b021ccc16625db26a1839120287174ef4bc73), together with the folder rename to `CPS-0038`.",
+  "length": 173,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4799411835"
+}
+{
+  "created_at": "2026-12-04T11:51:44Z",
+  "login": "will-break-it",
+  "body": "Keeping the full title, since your short label in Proposed Solutions covers the width. Happy to shorten to \"Off-chain Message Dissemination\" if you prefer.",
+  "length": 155,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4799414069"
+}
+{
+  "created_at": "2026-12-04T12:13:00Z",
+  "login": "Drop-Table-Users",
+  "body": "`must be specified in an order which is not canonical` - It is canonical -> There is only 1 way to order them, any other results in rejection by the wallet.\r\n\r\nAs for the fragility, I do not think it should be fragile:\r\n- The new field does not reorder the old ones: it gets a fixed slot after salt in the canonical list, so existing domains (which don't use it) keep identical encodings and their signatures stay valid\r\n- New domains that use it have one valid position for it\r\n- Old wallets that don't know the field reject it\r\n\r\nYes, when adding a new Required CardanoDomain field the version must be bumped, the CIP does not specify this atm and it should. I suggest the following:\r\n\r\n```suggestion\r\nPurely additive changes, such as new atomic type tokens or new optional `CardanoDomain` fields appended after `salt`, do not change existing signatures and do not require a version change. Adding a REQUIRED `CardanoDomain` field, or making an existing field REQUIRED, makes existing typed data invalid and MUST increment the version. Wallets and verifiers MUST reject typed data that uses a token or field they do not implement.\r\n```\r\n\r\n",
+  "length": 1141,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4799624721"
+}
+{
+  "created_at": "2026-12-04T13:26:54Z",
+  "login": "rphair",
+  "body": "aha; that explains it 😅",
+  "length": 23,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800408242"
+}
+{
+  "created_at": "2026-12-04T13:30:31Z",
+  "login": "rphair",
+  "body": "Resolved with https://github.com/cardano-foundation/CIPs/commit/fd4179fd5a8bde55c4773d2f4631458d144c5c36 — @Drop-Table-Users please \"resolve\" these items when they are definitively fixed (to keep the review thread focused on remaining issues). 🙏",
+  "length": 245,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800448369"
+}
+{
+  "created_at": "2026-12-04T13:37:21Z",
+  "login": "Drop-Table-Users",
+  "body": "@rphair Sorry for the confusion, I missed in the comment from @Crypto2099 this part: \"We should probably confirm that before removing this section\".\r\n\r\nBecause of that I deleted that commit and did not set this as resolved, given this seems to need additional feedback.",
+  "length": 269,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800524173"
+}
+{
+  "created_at": "2026-12-04T13:38:55Z",
+  "login": "Crypto2099",
+  "body": "Maybe I misunderstood the structure here but it seemed this was an object with keys rather than an array? I suppose the \"missing piece\" here is that the message would define the `CardanoDomain` type itself with the optional values omitted?",
+  "length": 239,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800540717"
+}
+{
+  "created_at": "2026-12-04T13:40:11Z",
+  "login": "Crypto2099",
+  "body": "Looks good to me!",
+  "length": 17,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800553821"
+}
+{
+  "created_at": "2026-12-04T13:41:58Z",
+  "login": "Crypto2099",
+  "body": "I think this provides a good working solution, gives the user a way to match what is in their wallet interface to what is on the HW device, etc",
+  "length": 143,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800572441"
+}
+{
+  "created_at": "2026-12-04T13:47:39Z",
+  "login": "rphair",
+  "body": "@Drop-Table-Users @Crypto2099 my apologies since I guess I was looking too narrowly at the commit sequence & didn't see it was further updated. 🥲",
+  "length": 145,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800633853"
+}
+{
+  "created_at": "2026-12-04T13:58:46Z",
+  "login": "Drop-Table-Users",
+  "body": "Resolved in: https://github.com/cardano-foundation/CIPs/pull/1343/commits/4aea76ad60992ca01087be494e629a15a118598b",
+  "length": 114,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4800757846"
+}
+{
+  "created_at": "2026-12-04T14:15:09Z",
+  "login": "rphair",
+  "body": "```suggestion\nDiscussions:\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1271\n    - CPS PR: https://github.com/cardano-foundation/CIPs/pull/1270\n```\na final formatting nitpick: the only convention that governs the ordering of these lists — more important than chronology — is from highest to lowest relevance... and nothing is considered more relevant to a CIP or CPS than the pull request which creates it.",
+  "length": 428,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4800943047"
+}
+{
+  "created_at": "2026-12-04T14:34:14Z",
+  "login": "rphair",
+  "body": "OK it looks there are no objections to keeping the `Meta` category pending some work I promise do to (i.e. modernising its definition in CIP-0001 via the simple text change above).",
+  "length": 180,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#discussion_r4801171854"
+}
+{
+  "created_at": "2026-12-04T14:49:17Z",
+  "login": "rphair",
+  "body": "```suggestion\n- A proposed solution to this statement: [CIP-0201](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0201).\n```\nI am assuming the final & peer reviewed version of the document will serve the repository better.\n* Of course with this committed (saving another PR later) we would have the contingency of not merging the CPS unless/until the CIP is also merged.\n* Though I do think it's likely these 2 will remain paired, it's not inevitable so @will-break-it @Crypto2099 we should all together keep an eye on this.",
+  "length": 535,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4801353958"
+}
+{
+  "created_at": "2026-12-04T14:52:45Z",
+  "login": "rphair",
+  "body": "@will-break-it the difference isn't significant enough to sacrifice the meaning so let's keep it the way it is 😎",
+  "length": 112,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4801396174"
+}
+{
+  "created_at": "2026-12-05T09:02:09Z",
+  "login": "rphair",
+  "body": "```suggestion\nDiscussions:\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1344\n    - CIP early discussion: https://github.com/input-output-hk/arc-cardano-minutxo-alternatives/pull/61\n```\nWithout qualifying the pre-posting version as `early`, the first two items would be ambiguous... while `Original PR` is always first (by convention, in order of significance: not chronology)",
+  "length": 397,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4810170724"
+}
+{
+  "created_at": "2026-12-05T09:05:28Z",
+  "login": "rphair",
+  "body": "```suggestion\n    - CPS-0037 review: https://github.com/cardano-foundation/CIPs/pull/1268\n```\nNoted the CPS number is also below: but should also be qualified here since it appears first.",
+  "length": 187,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4810189786"
+}
+{
+  "created_at": "2026-12-07T13:12:08Z",
+  "login": "rphair",
+  "body": "Fixed in https://github.com/cardano-foundation/CIPs/pull/1271/changes/6e727036efab5a74ed221c4a349639ed40415bef.",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4825807648"
+}
+{
+  "created_at": "2026-12-07T13:15:04Z",
+  "login": "rphair",
+  "body": "Fixed in https://github.com/cardano-foundation/CIPs/pull/1270/changes/fa82ba8eaa9afc9f2ae08e8a311d2463a177962c.",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#discussion_r4825843296"
+}
+{
+  "created_at": "2026-12-07T13:19:01Z",
+  "login": "will-break-it",
+  "body": "Follow-up: [`fb95d76`](https://github.com/cardano-foundation/CIPs/pull/1271/commits/fb95d76f97651ca70d99066d7fe91682dbc573bf) adds an explicit acceptance item for rate and size limits and resource exhaustion outside admission.",
+  "length": 226,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4825891366"
+}
+{
+  "created_at": "2026-12-07T14:21:31Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n    \"CIP210\": \"https://github.com/cardano-foundation/CIPs/blob/master/CIP-0210/cip-0210.jsonld#\",\n```",
+  "length": 115,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826661460"
+}
+{
+  "created_at": "2026-12-07T14:21:57Z",
+  "login": "Crypto2099",
+  "body": "Replace DRG at other points in this file with CIP210 for consistency with CIP100 and other governance schemas",
+  "length": 109,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826667137"
+}
+{
+  "created_at": "2026-12-07T14:23:38Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nDReps already organize themselves into councils, parties and working groups, yet there is no on-chain record of who belongs to which group. Affiliations live in the databases of individual websites, or in one-sided statements that the DReps concerned never signed.\n```\n\nGiven that this is metadata and still subject to off-chain parsing and analysis to determine what is valid or invalid, I would not say that the \"chain\" would have a record of who belongs to which group but rather this CIP proposes an on-chain method. ",
+  "length": 535,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826688052"
+}
+{
+  "created_at": "2026-12-07T14:24:44Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThis CIP defines an on-chain register of DRep groups in transaction metadata under label 8416. A group is created by one metadata event and controlled by a native script, so a group can be run by one or several admins from the start. Groups are open (any registered DRep joins) or permissioned (an admission policy approves requests). Every DRep joins with its own signature and can always leave without anyone's consent. Every key a group lists as an admin has signed for its role, and can resign from it at any time.\n```",
+  "length": 536,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826702537"
+}
+{
+  "created_at": "2026-12-07T14:25:58Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe protocol records affiliation only. A group holds no voting power, casts no votes on chain and never changes a delegation. Many groups will agree to vote together, as a party or council would. That agreement is social, and each member still casts its own independent vote with its own DRep credentials.\n```",
+  "length": 323,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826720233"
+}
+{
+  "created_at": "2026-12-07T14:28:16Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n1. **Mutual consent.** A DRep is shown as a member of a group only when it signed its own join action and, in a permissioned group, only when the group's admission policy also approved it. A group is shown with an admin only when that admin signed.\n```",
+  "length": 266,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826753199"
+}
+{
+  "created_at": "2026-12-07T14:29:02Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n2. **Exit at any time.** A DRep can leave with its own signature at any time, whatever the group's policies are and even when the group has lost its keys. An admin can resign from the group's policies the same way.\n```",
+  "length": 232,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826763128"
+}
+{
+  "created_at": "2026-12-07T14:30:41Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n3. **Verifiable from the chain.** Membership can be determined from transaction history alone. No third-party website, database or cache decides a verdict, so every tool should show the same state.\n```",
+  "length": 215,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826784719"
+}
+{
+  "created_at": "2026-12-07T14:31:33Z",
+  "login": "Crypto2099",
+  "body": "Clarified just a bit here as, given that everyone will need to actually follow these records; every implementor will likely have their own website, database, and/or cache to display the results of the verdict. 😄 ",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826796078"
+}
+{
+  "created_at": "2026-12-07T14:32:48Z",
+  "login": "Crypto2099",
+  "body": "Recommend reviewing here and ensuring that all uses of these terms per RFC 2119 should follow the same format shown here (i.e. all caps)",
+  "length": 136,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826812419"
+}
+{
+  "created_at": "2026-12-07T14:33:36Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **Control policy**: native script that MAY change the group's policies and profile, or dissolve the group.\n```",
+  "length": 126,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826822972"
+}
+{
+  "created_at": "2026-12-07T14:33:58Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **Admission policy**: native script that MUST approve and MAY remove members. Required for permissioned groups, absent for open groups.\n```",
+  "length": 155,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826827866"
+}
+{
+  "created_at": "2026-12-07T14:37:34Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nEvents are carried under transaction metadata label **8416**.\n```\nNot sure that this sentence is strictly speaking necessary, as far as I know it is not possible to submit a transaction with two entries for the same metadata index? (might be worth a separate test)",
+  "length": 278,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826875370"
+}
+{
+  "created_at": "2026-12-07T14:39:57Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe CDDL below is the format that tools MUST produce. Indexers accept a wider set of bytes, defined by the [decoding layers](#decoding-layers) that follow it, and a mismatch with the CDDL alone MUST NOT make an indexer ignore a payload or an event. In particular the payload map is open to unknown keys, the pairing of `mode` and `admission` is fixed, and `update_map` is closed.\n```\n\nI'm a bit confused by this statement, we are defining a CDDL specification here, but then say that a payload that does not conform to the spec MUST NOT be ignored? Wouldn't violating the spec make the payload invalid?\n\nI think this was intended to show that there is future expandability by adding additional keys that should be ignored if present and the indexer doesn't know how to parse them. Perhaps we can clean up the wording here to make that more clear.",
+  "length": 860,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826906846"
+}
+{
+  "created_at": "2026-12-07T14:41:31Z",
+  "login": "Crypto2099",
+  "body": "A clear example of this that we've seen in other metadata standards before is what expected behavior should be if something like the `version` field is missing from the payload map when there is still only a singular version of this specification? It is not listed as optional.",
+  "length": 277,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826927891"
+}
+{
+  "created_at": "2026-12-07T14:46:00Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nhash28 = bytes .size 28\nhash32 = bytes .size 32\ntxtChunk = text .size (1..64)\ntx_hash = hash32\n```",
+  "length": 112,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826987704"
+}
+{
+  "created_at": "2026-12-07T14:46:17Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nanchor = [url: [+ txtChunk], data_hash: hash32]\n```",
+  "length": 65,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826991671"
+}
+{
+  "created_at": "2026-12-07T14:48:10Z",
+  "login": "Crypto2099",
+  "body": "This can be marked resolved from my POV. @styg-DRep ?",
+  "length": 53,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827016813"
+}
+{
+  "created_at": "2026-12-07T15:00:13Z",
+  "login": "Crypto2099",
+  "body": "Minor note, but we don't/shouldn't accept empty text strings... e.g. either an anchor has text data or it should be omitted",
+  "length": 123,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827183826"
+}
+{
+  "created_at": "2026-12-07T15:01:58Z",
+  "login": "Crypto2099",
+  "body": "Would it be better to create a cross-reference here to the actual CDDL spec of the Conway era just in case there is ever drift between the two?",
+  "length": 143,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827207299"
+}
+{
+  "created_at": "2026-12-07T15:04:52Z",
+  "login": "Crypto2099",
+  "body": "Suggest considering the URI Array Scheme as specified in CIP-88 for anchors but as defined it works as well... the logic here being that a platform can check just the first index to parse whether or not it is a known scheme they can support before fully decoding and attempting to fetch. There's a possible \"injection\" risk here in that the length of the URI is unbounded and so could be filled with ~15kb of gibberish just to cause problems in downstream explorers.\n\n```cddl \nuri.scheme = text .size (5..64)\nuri.path = text .size (1..64)\nuri = [\n    uri.scheme,\n    + uri.path,\n]\n```",
+  "length": 584,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827245707"
+}
+{
+  "created_at": "2026-12-07T15:05:15Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nscript_bytes = [+ bytes .size (1..64)]  ; one CBOR-encoded native script, chunked\n```",
+  "length": 99,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827250490"
+}
+{
+  "created_at": "2026-12-07T15:05:45Z",
+  "login": "Crypto2099",
+  "body": "As defined this would make a \"zero byte\" script (which doesn't exist) something that's valid?",
+  "length": 93,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827257618"
+}
+{
+  "created_at": "2026-12-07T15:06:17Z",
+  "login": "fallen-icarus",
+  "body": "This doesn't explain why storing creation time at the ledger level is preferred. \n\nStoring creation time instead means the ledger needs to look up the parameters and calculation formula at that slot time, look up the parameters and formula now, and then compute the difference. Maybe I'm missing something, but this seems clearly worse to me than just caching the lovelace paid for the deposit in the UTxO directly. Storing the exact deposit paid instead lets every UTxO be self-contained as in the core philosophy of Cardano's local state.",
+  "length": 540,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4827265158"
+}
+{
+  "created_at": "2026-12-07T15:07:38Z",
+  "login": "Crypto2099",
+  "body": "May be worth an explicit mention here whether or not unsigned integers supplied as text strings (purposefully or on accident) should be considered valid or invalid by downstream parsers.",
+  "length": 186,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827283317"
+}
+{
+  "created_at": "2026-12-07T15:08:50Z",
+  "login": "fallen-icarus",
+  "body": "Are hybrids allowed? AFAIU the answer is no, but why not? If the minimum deposit is 5 ADA and there is 2 ADA in the UTxO, why can't I just have 3 ADA stored separately in the deposit pot for this UTxO?",
+  "length": 201,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4827301235"
+}
+{
+  "created_at": "2026-12-07T15:09:09Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n1. **Payload.** The label 8416 value is decoded from its own bytes. It MUST be a map without duplicate keys, with key 0 equal to 1 and key 1 an array of 1 to 64 entries. Otherwise the whole payload is ignored, including its scripts. A payload with another version is ignored by indexers of this version. Unknown keys of the payload map MUST BE ignored, and their values are skipped without being inspected, however deeply they nest. Transaction metadata cannot carry CBOR tags or floats, so they need no rule.\n```\n\nCould be softened to SHOULD BE so that we future proof for extensions before a new, formal version is defined?",
+  "length": 639,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827305517"
+}
+{
+  "created_at": "2026-12-07T15:12:19Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n2. **Script list.** If key 2 is present, it MUST be a non-empty array of at most 8 entries. Otherwise only key 2 is ignored. Each entry is judged on its own. An entry MUST be a non-empty array of definite-length byte strings of at most 64 bytes each, its concatenated bytes MUST parse as a native script, and that script MUST have at most 64 nodes and a nesting depth of at most 8. An entry that breaks one of these rules is skipped: it resolves no script, and the other entries stay usable. Every `sig`, `all`, `any`, `n_of_k`, `after` and `before` counts as a node, and the outermost script has depth 1.\n```\n\n> An entry that breaks one of these rules is skipped\n\nNot sure if I love this because it potentially wastes processing time from explorers/observers of this spec and forces this weird situation where \"well, one of these 8 scripts all nested 8 layers deep with 64 nodes actually checks out so I guess I'll proceed\". I think this should be hardened that the entire payload MUST pass or it's considered invalid. This allows explorers to eject quickly when they encounter bad data in a payload.",
+  "length": 1115,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827354600"
+}
+{
+  "created_at": "2026-12-07T15:15:52Z",
+  "login": "Crypto2099",
+  "body": "Suggest the rule that...\n\n> Byte and text strings at interpreted positions MUST be definite-length\n> Text MUST be valid UTF-8\n\nI would add these to the general parsing rules at the top of the section rather than having them sort of buried down here?",
+  "length": 249,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827403656"
+}
+{
+  "created_at": "2026-12-07T15:17:02Z",
+  "login": "Crypto2099",
+  "body": "As mentioned above, I would maybe just say that a native script MUST conform to the specification defined in the Conway CDDL to avoid drift and only focus specifically on the limitations here (nesting max = 8, node max = 64)?",
+  "length": 225,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827420613"
+}
+{
+  "created_at": "2026-12-07T15:17:25Z",
+  "login": "Crypto2099",
+  "body": "What do we do if a script DRep uses a script that does not follow the max nesting/node rules?",
+  "length": 93,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827426999"
+}
+{
+  "created_at": "2026-12-07T15:18:44Z",
+  "login": "Crypto2099",
+  "body": "I was randomly thinking about this bit before, this spec could be expanded to require that the script be placed on chain as a reference script (if not being used as a payment, staking, or DRep credential) so that it would be validated by the ledger in advance... Just something to consider",
+  "length": 289,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827447018"
+}
+{
+  "created_at": "2026-12-07T15:21:09Z",
+  "login": "Crypto2099",
+  "body": "I think `is_valid` is being removed from transactions in the Dijkstra Era (next HF) so might be worth pointing out that `is_valid`, if present, must be `true`. cc: @lehins ",
+  "length": 172,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827487636"
+}
+{
+  "created_at": "2026-12-07T15:32:42Z",
+  "login": "Crypto2099",
+  "body": "How does specifying the key within `required_signers` change the fact that the wallet may have signed the transaction built by someone else and carrying a payload that it does not show? I don't think this is actually gaining the security that it seems to imply.",
+  "length": 261,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827665135"
+}
+{
+  "created_at": "2026-12-07T15:38:01Z",
+  "login": "Crypto2099",
+  "body": "This paragraph is very hard to read. On the one hand I believe it answers a question I had which is what happens to a control or admission policy if 2 of the 3 required signers have resigned? What happens if all 3 have resigned?\n\nOn one hand it says \"it's cool, still allow that to happen\" but then on the other it says that it is for some reason unacceptable to submit a create/update with one of the \"no sigs required\" scripts?",
+  "length": 429,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827740100"
+}
+{
+  "created_at": "2026-12-07T15:40:14Z",
+  "login": "Crypto2099",
+  "body": "This might be worthy of a mermaid diagram or similar",
+  "length": 52,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827769425"
+}
+{
+  "created_at": "2026-12-07T15:42:47Z",
+  "login": "Crypto2099",
+  "body": "Something here that is unclear...\n\n> the same holds for a new admission policy against the current admission policy\n\nThe control script is still required to perform the update to implement a new admission policy correct?",
+  "length": 220,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827804988"
+}
+{
+  "created_at": "2026-12-07T15:44:36Z",
+  "login": "Crypto2099",
+  "body": "Touched on this earlier but the \"everyone resigned from the control policy\" scenario deserves more than a footnote in this paragraph here I think because of the complicated nature of parsing these scripts and ensuring their criteria are met",
+  "length": 240,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827830065"
+}
+{
+  "created_at": "2026-12-07T15:45:53Z",
+  "login": "Crypto2099",
+  "body": "Also, I think I understand the rationale why a resignation triggers a sequence bump, but is there potentially some \"spike the football\" griefing that could happen here where I know that my group is about to replace me, has all the signatures necessary, but I resign before they can submit that tx and then make the group become defunct?",
+  "length": 336,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4827847525"
+}
+{
+  "created_at": "2026-12-07T16:24:20Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- A closed membership instance stays closed. Rejoining creates a new `join_id`, and in a permissioned group it needs a new approval.\n```",
+  "length": 150,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828395175"
+}
+{
+  "created_at": "2026-12-07T16:25:31Z",
+  "login": "Crypto2099",
+  "body": "Can you provide some additional context here, the DRep signed to join before they retired, then they retired, then their join was included after they have re-registered as a DRep?",
+  "length": 179,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828413319"
+}
+{
+  "created_at": "2026-12-07T16:26:22Z",
+  "login": "Crypto2099",
+  "body": "This could have weird, non-deterministic interpretation by allowing a mix of valid/invalid actions. Per earlier comments I would recommend that either the entire payload is valid or it is not.",
+  "length": 192,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828425360"
+}
+{
+  "created_at": "2026-12-07T16:33:02Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nMembership instance states are `pending`, `active` and `closed`. If a membership is `closed` then it MUST be shown with the reason: `left`, `removed`, `retired` or `dissolved`. \n\nA DRep is a **member** of a group when it has an `active` instance and the group is not dissolved. \n\nIndexers SHOULD expose per instance: `join_id`, credential, state, close reason, and the chain positions of the join, the approval and the close. \n\nThe approval position is absent in open groups and for instances that were never approved. \n\nAn instance closed with reason `removed` that has no approval position is a rejected request, and tools SHOULD show it as rejected. \n\nIndexers SHOULD expose, per group, the chain positions of its last profile change and its last policy change. The profile changes with the `create` and with every valid `update` that carries key 2. A policy changes with the `create`, with every valid `update` that carries key 0 or 1, and with every valid `resign`. Tools compare these positions with the join position of an instance.\n```\n\nNote that these are different rules affecting different stages and phases, I believe it reads better broken out into different, discrete statements rather than a single blob paragraph.\n\n> The approval position is absent in open groups and for instances that were never approved.\n\nI would say that approval = join for open groups. Approval would never be shown for an unapproved membership because they would still be in `pending` status? Is there a mechanism to revoke a `join` action prior to being accepted or rejected by the group?\n\n> An instance closed with reason `removed` that has no approval position is a rejected request, and tools SHOULD show it as rejected.\n\nWouldn't it make more sense to simply add a `rejected` close reason rather than this complicated calculation?\n\nNote that this does not touch on or mention that a DRep retirement MUST move membership status to `closed` with reason = `retired`",
+  "length": 1971,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828524541"
+}
+{
+  "created_at": "2026-12-07T16:44:34Z",
+  "login": "Crypto2099",
+  "body": "I don't really like this wishy-washy, yeah, we know it's required but it's not really required. This CIP can redefine the body field itself to omit or make optional the author block or recommend that it SHOULD be left empty. I also don't understand the rationale behind \"ignoring it if present\", why not just further accept additional provenance of the document via author fields if persent?\n\nI would actually argue that this weakens the security of the profile because any group can declare any profile (even that of another group) without any reciprocal proof of connection to the group that registered it?",
+  "length": 608,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828695143"
+}
+{
+  "created_at": "2026-12-07T16:46:02Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nA document that cannot be fetched or does not match its hash MUST be marked as such, and its fields MUST NOT be shown as the group's profile. Explorers SHOULD show that a profile was registered but could not be verified.\n```\n\nNot sure about this one or not",
+  "length": 270,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828714291"
+}
+{
+  "created_at": "2026-12-07T16:47:13Z",
+  "login": "Crypto2099",
+  "body": "> Tools MUST reject pointer addresses (types 4 and 5), reward addresses, Byron addresses and addresses of another network.\n\nGiven the account address enhancements coming up in the Dijkstra era I think it's valid that a reward address could be valid as a payment address?",
+  "length": 270,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828730260"
+}
+{
+  "created_at": "2026-12-07T16:48:26Z",
+  "login": "Crypto2099",
+  "body": "> `purpose` is free text such as `donations` or `operations`.\n\nDoes it make sense for the schema to put some max length here?",
+  "length": 125,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828748184"
+}
+{
+  "created_at": "2026-12-07T16:50:17Z",
+  "login": "Crypto2099",
+  "body": "Can we get a schema/example here of the expected shape and parsing rules for this proof document?",
+  "length": 97,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828778778"
+}
+{
+  "created_at": "2026-12-07T16:51:41Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n\nTools and Explorers displaying or building information derived from this CIP SHOULD:\n- Show the individual votes and rationales of members first, group pages second.\n```",
+  "length": 184,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828801651"
+}
+{
+  "created_at": "2026-12-07T16:52:22Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Show an admin key as the DRep whose key credential has the same hash, when there is one, and otherwise as the key hash. Show resigned admin keys as resigned.\n```",
+  "length": 177,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828810762"
+}
+{
+  "created_at": "2026-12-07T16:53:06Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Tools that build admissions SHOULD offer to update the control policy to the current member set, since an unchanged policy leaves control with the founders. This works up to 63 keys, the most a flat policy can list within the node limit. A larger group can let its members elect a smaller council and use that council as its policy.\n```",
+  "length": 352,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828820989"
+}
+{
+  "created_at": "2026-12-07T16:54:28Z",
+  "login": "Crypto2099",
+  "body": "Think we have a few different concerns here all wrapped up into the same bullet. \n\n> Show at a membership when\n\n1. Huh?",
+  "length": 119,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828839667"
+}
+{
+  "created_at": "2026-12-07T16:55:42Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Lists of groups MAY hide groups below a minimum number of active members or a minimum voting power of their active members. Above that floor, the default order should not rank groups by voting power, so the list does not steer delegators toward the largest groups. A random order or the founding date are alternatives. A group and a profile cost only a transaction fee, and a single DRep can join any number of its own groups. Distinct members and member voting power are the signals that are expensive to fake. A list can count each DRep toward one group only, for example its oldest active membership, so listed groups never outnumber distinct member DReps. Membership itself stays non-exclusive.\n```",
+  "length": 718,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828856143"
+}
+{
+  "created_at": "2026-12-07T16:56:29Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Payment addresses of groups without a verified website and without members besides the founders SHOULD NOT be promoted as donation targets.\n```",
+  "length": 159,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828866326"
+}
+{
+  "created_at": "2026-12-07T16:59:27Z",
+  "login": "Crypto2099",
+  "body": "May be worth mentioning here that, to maintain the definition of Version 1 (this CIP) future versions should b proposed as discrete CIPs that define a version that is n+1 of the latest version of this specification?",
+  "length": 215,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828908228"
+}
+{
+  "created_at": "2026-12-07T17:27:05Z",
+  "login": "Crypto2099",
+  "body": "Recommend replacing `CIPCAT` with `CIP211` to reduce potential future ambiguity throughout examples and this document.",
+  "length": 118,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829304410"
+}
+{
+  "created_at": "2026-12-07T17:30:40Z",
+  "login": "Crypto2099",
+  "body": "This should be bounded to the max length that Lovelace can be per the fixed network capacity?\n\nThink it would be:\n\n```\n^(0\\|[1-9][0-9]{1,17})$\n```",
+  "length": 146,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829351869"
+}
+{
+  "created_at": "2026-12-07T17:47:24Z",
+  "login": "Crypto2099",
+  "body": "Wonder if this is a leftover from the first draft where an action would only define a singular category, but perhaps it might be better to label it `definitionId` to reference the governance action that defined the category?",
+  "length": 224,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829571100"
+}
+{
+  "created_at": "2026-12-07T17:50:09Z",
+  "login": "Crypto2099",
+  "body": "I think this is a bit overly restrictive. What if we publish an info action claiming that we will perform some sort of migration (like PQ readiness) and define various categories for activities that must happen within a certain time frame per our executive authority. Then things like parameter changes, hard forks, etc could all reference that this action is being done because of the info action that gave us the authority to do so?\n\nI understand that this was initially conceived for budgetary allocation but the name (Categories for Governance Actions) is generic enough that I don't think we should pigeonhole it only to those affecting the Cardano Treasury.",
+  "length": 663,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829606818"
+}
+{
+  "created_at": "2026-12-07T18:07:01Z",
+  "login": "Crypto2099",
+  "body": "Might be helpful to expand the example above or provide another example of the \"full\" withdrawal action. This sentence read a bit disconnected from the previous paragraph having only a category definition visible.",
+  "length": 213,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829829034"
+}
+{
+  "created_at": "2026-12-07T18:07:39Z",
+  "login": "Crypto2099",
+  "body": "Bump",
+  "length": 4,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#discussion_r4829837903"
+}
+{
+  "created_at": "2026-12-07T18:14:45Z",
+  "login": "Crypto2099",
+  "body": "This file has a really weird, very short line wrapping applied, any chance we can extend it out to the standard 80-character line width?",
+  "length": 136,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4829930491"
+}
+{
+  "created_at": "2026-12-07T18:17:24Z",
+  "login": "Crypto2099",
+  "body": "Can you explain this one? Is it supposed to read that \"Dropped fields MAY still appear in the raw JSON\"? If the entries in the JSON body are part of the hashed structure that is signed by the authors, I would say that they are covered regardless of intent",
+  "length": 255,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4829964389"
+}
+{
+  "created_at": "2026-12-07T18:18:13Z",
+  "login": "Crypto2099",
+  "body": "May be worth showing an example of an inline merge here",
+  "length": 55,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4829974485"
+}
+{
+  "created_at": "2026-12-07T18:20:37Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **The anchor hash and the signatures cover different things.**\n  - The anchor hash is blake2b-256 of the raw bytes of the entire JSON-LD document, so reformatting the JSON breaks it.\n  - The `author` signatures covers the RDF-canonicalized `body`, so a field without a context term is not signed.\n```",
+  "length": 316,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830004043"
+}
+{
+  "created_at": "2026-12-07T18:21:45Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **Context terms are missing in several places.**\n  - No context uses `@vocab` (except inside CIP-0169 `onChain`), so any undefined field is silently left unsigned.\n  - CIP-0100's [Best Practices](./README.md#best-practices) forbid signing such documents.\n  - The CIP-0108, CIP-0119 and CIP-0136 contexts omit `comment` and `externalUpdates`.\n  - The base CIP-0100 context defines lowercase `governanceMetadata`/`other`, while the spec and every extension use `GovernanceMetadata`/`Other`.\n```",
+  "length": 508,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830017573"
+}
+{
+  "created_at": "2026-12-07T18:22:18Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **Reference types are per extension:**\n  - `Link` and `Identity` (CIP-0119) and `RelevantArticles` (CIP-0136).\n  - Only CIP-0108 adds `referenceHash`.\n  - Show unknown types as plain links.\n```",
+  "length": 209,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830024823"
+}
+{
+  "created_at": "2026-12-07T18:22:42Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- **On-chain hosting under label `1694` has a string limit.**\n  - Metadata strings are capped at 64 bytes, and CIP-0100 does not say how to split longer ones.\n```",
+  "length": 176,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830029519"
+}
+{
+  "created_at": "2026-12-07T18:23:39Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- The compulsory fields (`title`, `abstract`, `motivation`, `rationale`) are listed in the schema.\n- The schema also requires `authors[].name`.\n- `title` is limited to 80 characters and `abstract` to 2500.\n- Markdown is allowed in `abstract`, `motivation` and `rationale`, but not in `title`.\n- The `CIP-0008` witness algorithm (CIP-30 `signData`) is allowed.\n  - Verifiers that only support `ed25519` should report it as unverified, not invalid.\n```",
+  "length": 464,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830041406"
+}
+{
+  "created_at": "2026-12-07T18:24:11Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Authors are meant to be left empty, and tools need not warn that the document is unsigned.\n  - The context has no `authors` term, so authors are dropped if added.\n```",
+  "length": 182,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830048331"
+}
+{
+  "created_at": "2026-12-07T18:24:31Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- `doNotList` is a boolean in the README but the string `\"true\"`/`\"false\"` in the schema, so accept both.\n  - It is advisory only.\n```",
+  "length": 148,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830053177"
+}
+{
+  "created_at": "2026-12-07T18:25:14Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- These are dropped when canonicalized because the context does not define them:\n  - `doNotList`\n  - `image.contentUrl`\n  - `image.sha256`\n  - the `Link`/`Identity` types,\n  - and any other schema.org `Person` property.\n```",
+  "length": 237,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830062324"
+}
+{
+  "created_at": "2026-12-07T18:26:09Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- `summary` (300 characters, no markdown) and `rationaleStatement` are required.\n- `conclusion` has no markdown.\n- In `internalVote`: \n  - `againstVote` counts votes *not to vote*, which is different from `unconstitutional`.\n- The context uses `@language: \"en-us\"`.\n  - CIP-0169 uses `\"en\"`.\n  - Pick one language when merging.\n```",
+  "length": 345,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830073616"
+}
+{
+  "created_at": "2026-12-07T18:26:31Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Remove the self-referential `anchor` from the encoded procedure or certificate.\n- Keep `Constitution.anchor`.\n- Fields inside `onChain` are snake_case, per CIP-0116.\n- Verify the signatures first, then compare `onChain` with the chain.\n- On unsigned CIP-0119 documents, `onChain` only catches verbatim copies, because an attacker can rewrite it and re-hash.\n```",
+  "length": 377,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830078132"
+}
+{
+  "created_at": "2026-12-07T18:27:14Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- `body.cip179` is valid only in CIP-0108 documents, and its terms must be added to the context.\n  Without them, the link is not signed.\n- The survey `end_epoch` must equal the action's expiry epoch.\n- A missing `surveyIndex` breaks the link, so never default it to `0`.\n- Surveys themselves are CBOR under label `17`, not CIP-0100 documents.\n```",
+  "length": 360,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4830087456"
+}
+{
+  "created_at": "2026-12-07T18:59:16Z",
+  "login": "Crypto2099",
+  "body": "@hjeljeli32 ^",
+  "length": 13,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#discussion_r4830504616"
+}
+{
+  "created_at": "2026-12-07T21:13:45Z",
+  "login": "Crypto2099",
+  "body": "I think @fallen-icarus already touched on this but curious why choosing this intersection of slot and then-in-place UTxO calculation method versus simply recording the `deposit` amount (0...some amount of lovelace) so that the ledger never has to do the reverse math and the balance upon spend is always added to the unbalanced transaction?",
+  "length": 340,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4832120512"
+}
+{
+  "created_at": "2026-12-08T05:12:14Z",
+  "login": "Crypto2099",
+  "body": "I've been thinking the same thing over and over again while reading this proposal and keep coming back to this point. Perhaps it is coming from a builder rather than academic perspective, but for those of us who maintain wallets/transaction signing libraries... We get it that there will be an unbalanced transaction that we need to balance. This is the same as including a rewards withdrawal currently. Each UTxO provides `X` deposit and the transaction has to balance to `0` diff at the end one way or another.\n\nThis is why, again with the earlier comment, I think that this CIP currently over-complicates the process. Don't make the individuals dApps/transaction builders of the ecosystem also need to be capable of querying what UTxO calculation the ledger used on 12/7/2026... Just tell me how much UTxO A paid in deposits (or didn't) and I'll calculate the minUTxO based on current protocol rules and either put that in the value or send it to the \"utxoDepositPot\" (TM)",
+  "length": 975,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4836251252"
+}
+{
+  "created_at": "2026-12-08T05:15:22Z",
+  "login": "Crypto2099",
+  "body": "As the guy who is reading this in pure markdown without the benefit of images... I must say that the fact that most of the \"details\" of this CIP are obfuscated behind images and/or links to external resources (i.e. the ledger reference implementation) it's very hard to really get a grasp on the nuance of what is being proposed here. The alt descriptions, while helpful, don't fully share the shape and scope of the narrative.",
+  "length": 427,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4836273557"
+}
+{
+  "created_at": "2026-12-08T05:16:34Z",
+  "login": "Crypto2099",
+  "body": "Interesting point here, can a UTxO contain zero ADA, zero Native Assets, and only a datum hash/inline datum?",
+  "length": 108,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4836282465"
+}
+{
+  "created_at": "2026-12-08T05:35:22Z",
+  "login": "Crypto2099",
+  "body": "Given that the deposit must alter the balance of a \"pot\" this seems far over-complicated compared to simply storing the amount of the deposits as a positive/negative integer in the tx body and the utxo itself. Particularly given that \"The Ledger\" has no concept of history but only its current state and whether to progress or revert (cc: @lehins)",
+  "length": 347,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4836415733"
+}
+{
+  "created_at": "2026-12-08T06:34:46Z",
+  "login": "Crypto2099",
+  "body": "This is another point of contention and over-complexity in this CIP. Under this model the ledger must look at every UTxO in the live ledger set, look up the minUTxO calculation at the time of its creation, and then store that amount as part of the \"voting power\" of a UTxO (in addition to all the other checks like who they are delegated to). Storing the deposited amount as a `uint` in the UTxO itself seems far less burdensome.",
+  "length": 429,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#discussion_r4836865284"
+}
+{
+  "created_at": "2026-12-08T07:52:43Z",
+  "login": "rphair",
+  "body": "... or the other convention of one line per text block (relying on tooling to break each line) ... some advantages & disadvantages to both, but either usually better than lots of scrubby little lines 😅",
+  "length": 201,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4837564819"
+}
+{
+  "created_at": "2026-12-08T09:44:43Z",
+  "login": "rphair",
+  "body": "```suggestion\nTitle: Unique Personhood Verification for Governance\n```\n1. Grammatically there's no reason to hyphenate the term `Unique-Personhood` and it appears not to be a term in common usage either: https://trends.google.com/explore?q=Unique%2520Personhood%2CUnique-Personhood&date=today%205-y&geo=Worldwide\n2. Use of the word `Cardano` in a CIP or CPS is implicit & therefore redundant (it only slipped through a few times; we should probably go back & remove these).",
+  "length": 473,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838794970"
+}
+{
+  "created_at": "2026-12-08T09:45:38Z",
+  "login": "katomm",
+  "body": "\"MUST approve\" reads a bit like the script is obliged to approve everyone, so I've worded it as \"native script whose approval a permissioned group needs for every member, and that MAY remove members\" 🤓",
+  "length": 201,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4838807187"
+}
+{
+  "created_at": "2026-12-08T09:46:04Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n  - Original PR: https://github.com/cardano-foundation/CIPs/pull/1349\r\n```\r\nBy authors' license you're welcome to leave it this way, but the shorter term will be consistent with the great majority of CIPs and CPSs: by design, to work better with layouts & tooling which display these items horizontally.",
+  "length": 318,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838812188"
+}
+{
+  "created_at": "2026-12-08T09:50:32Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### The gap: there is no personhood primitive.\r\n\r\nA wallet is not a person. One human may hold many wallets, and nothing on-chain attests that a given voter is a unique, real human. There is no reliable, privacy-preserving way to make that assertion, to establish \"one verified person\" without revealing which person. Two consequences follow.\r\n```\r\nSince you currently only have major headings in your document, you'd not be complicating the subject outline by breaking out these inline headings into proper subheadings.  This has the great advantage of providing deep links into specific subjects... much more effective for discussion than numbering them (see below).  \r\n\r\nThat incoming link will stay the same as long as the heading isn't changed: if that's a concern (or doesn't look right) then it tends to work well with an abbreviated section title & then the full term afterward.\r\n\r\nThese suggestions are also at author's discretion but they have worked for years in the CIP process to produce more easily reviewable, readable & shareable documents.  They currently apply to every section of this document & I am sure will produce a work that conforms much better to people's expectations of modern hypertext documentation.",
+  "length": 1245,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838864763"
+}
+{
+  "created_at": "2026-12-08T09:55:04Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### Uniqueness (Sybil resistance)\r\n\r\nOne human can obtain at most one usable personhood assertion per governance context, and this holds under a plurality of independent credential issuers operating under an explicit trust model. *Acceptance criteria:* in a demonstration venue, a participant cannot manufacture multiple person-votes by splitting wallets or identities, including by obtaining credentials from more than one issuer; the design admits multiple independent issuers rather than depending on a single authority.\r\n```\r\nIt is nothing but a liability to number the points like this... especially if (I hope) following the suggestions to break the inline headings into proper document headings.  The numbers are not used in colloquial discussion or review, and so can only break the incoming heading links when they change or are reordered or removed.\r\n\r\np.s. as with the main title above, there is no hyphen in the term `Sybil resistance`.\r\n",
+  "length": 965,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838919523"
+}
+{
+  "created_at": "2026-12-08T09:56:00Z",
+  "login": "rphair",
+  "body": "BTW inline headings are generally fine for short paragraphs & condensed format like lists. 😎",
+  "length": 92,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838931619"
+}
+{
+  "created_at": "2026-12-08T10:00:52Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### Explored Alternatives\r\n```\r\nThis is not a valid CPS section (see [CIP-9999 > CPS > Structure](https://github.com/cardano-foundation/CIPs/blob/master/CIP-9999/README.md#structure)): mainly because its most expected & useful place is in the top-level section _Rationale_ for a solving CIP.\r\n\r\nHere in a CPS I think it works well when demoted to a subsection of _Goals_ (in the same order it is now) because progress would depend upon working around what has already been tried and failed.  It could also work as a subsection of _Use Cases_ if that is how these would be better defined.",
+  "length": 602,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4838993824"
+}
+{
+  "created_at": "2026-12-08T10:05:06Z",
+  "login": "katomm",
+  "body": "I would go with \"with its own DRep credentials\" but leave out \"independent\" though.  The spec later says tools must not present DReps as independent, and here the vote is separate while the members may well coordinate.",
+  "length": 218,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4839043049"
+}
+{
+  "created_at": "2026-12-08T10:05:56Z",
+  "login": "rphair",
+  "body": "It would be a courtesy to the reader to define all these CIP references as [Markdown \"shortcut\" reference links](https://github.github.com/gfm/#shortcut-reference-link) as used since some of the earliest CIPs... which would turn each of these terms into a hyperlink that can be easily followed without guessing whether they're in these _References_ or losing one's place in the document.",
+  "length": 387,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4839052733"
+}
+{
+  "created_at": "2026-12-08T10:10:51Z",
+  "login": "katomm",
+  "body": "I'm not sure every era's decoder rejects a duplicate label in the metadata map, and I'd rather not depend on it. Therefore I kept the sentence and gave it a fixed outcome: if label 8416 shows up more than once, indexers ignore all of them.",
+  "length": 239,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4839114185"
+}
+{
+  "created_at": "2026-12-08T11:26:24Z",
+  "login": "katomm",
+  "body": "If the **group can replace them** without their signature, the resignation only bumps seq, then the others sign the replacement again with the new seq, and it goes through, because the threshold never needed the resigner. \r\n\r\nIf the **group can't replace them** without their signature, they could already block it by not signing. And resign works once per role, so it's one extra signing round at most.",
+  "length": 403,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4840023380"
+}
+{
+  "created_at": "2026-12-08T11:35:47Z",
+  "login": "katomm",
+  "body": "Ok, the two cases are pointing in opposite directions: a signature-free policy lets anyone change or dissolve the group, which is a takeover. A policy nobody can satisfy anymore lets nobody change it. The group is frozen with its last profile and members. (every member can still leave)\r\n\r\nif all three admins of a 2 of 3 resign, the group is frozen. If two resign, the last one can't reach the threshold either, so it's frozen too. I'd rather allow that than trap an admin in a role they want to leave, no? \r\n\r\nI'll move this into its own subsection with an example, it's too much for one bullet.",
+  "length": 597,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4840120320"
+}
+{
+  "created_at": "2026-12-08T13:22:40Z",
+  "login": "katomm",
+  "body": "I'll add one.",
+  "length": 13,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841395158"
+}
+{
+  "created_at": "2026-12-08T13:24:42Z",
+  "login": "katomm",
+  "body": "Yes, every update needs the current control policy, a new admission policy included. The extra rule is only about who has to consent on top of that. I've reworded the bullet so it says the control part first.",
+  "length": 208,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841420467"
+}
+{
+  "created_at": "2026-12-08T13:27:48Z",
+  "login": "katomm",
+  "body": "Yes, exactly that order. The DRep signs a join while registered, the transaction sits unsubmitted (say in a multi-sig collection), the DRep retires and registers again, and then the join is included. The DRep did sign it, and the registration check uses the state at inclusion, so it's valid. Ive rewritten the sentence to spell out the sequence.",
+  "length": 346,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841461480"
+}
+{
+  "created_at": "2026-12-08T13:37:37Z",
+  "login": "katomm",
+  "body": "I've split this in two: \r\n\r\nShape: any event or script entry that doesn't match its grammar now voids the whole payload, so that indexers can stop at the first bad byte. What stays open is only what CBOR itself allows (definite or indefinite length, integer key encoding) and unknown keys of the payload map, so a later version can add fields. \r\n\r\nState: events still succeed or fail one by one. If one applicant sends a leave just before a batch of 20 approvals is included, I don't want the other 19 to fail with it. That's still deterministic, since every event is judged against the state left by the events before it, in a fixed order. This is a decoding change, so it's in library 0.7.0 and the updated test vectors.",
+  "length": 722,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841586170"
+}
+{
+  "created_at": "2026-12-08T13:40:10Z",
+  "login": "katomm",
+  "body": "Pls see my reply in the L60 thread: https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4826906846",
+  "length": 111,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841618075"
+}
+{
+  "created_at": "2026-12-08T13:42:49Z",
+  "login": "katomm",
+  "body": "I've added \"a payload without key 0\" to that sentence so nobody has to infer it. (key 0 must be present and equal to 1, otherwise the whole payload is ignored)",
+  "length": 159,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4841651914"
+}
+{
+  "created_at": "2026-12-08T14:30:41Z",
+  "login": "Crypto2099",
+  "body": "Is there a current or future theoretical way that the individual number of actions submitted in a single transaction could grow >99? Just thinking about future-proofing here, particularly if we need to increase block/tx size with the introduction of newer PQ signing schemes and the knock-on effects it might have on valid ledger transactions.",
+  "length": 343,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4842310766"
+}
+{
+  "created_at": "2026-12-08T14:39:01Z",
+  "login": "katomm",
+  "body": "Yes, taken. (zero-byte script was already rejected, since empty bytes don't parse as a native script)",
+  "length": 101,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842426220"
+}
+{
+  "created_at": "2026-12-08T14:40:54Z",
+  "login": "Crypto2099",
+  "body": "I think it may be worth adding here that that extrapolates to an additional ~38B per non-Info governance action. This may be important in the future for setting things like deposits/limits on the number of actions and the security assumptions we're making by retaining these outcomes indefinitely. This could, maybe, be added as an additional/increased fee upon submission of the governance action similar to the increased fees for reference scripts where:\n\n```\nfee = minFeeB + (minFeeA * txByteSize) + (38 * coins_per_utxo_byte)\n```\n\nor something like that?\n\nNote I realize this is an implementation detail, just think it's a helpful consideration for when we get to the implementation step",
+  "length": 691,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4842452619"
+}
+{
+  "created_at": "2026-12-08T14:41:19Z",
+  "login": "katomm",
+  "body": "Ive linked the ledger CDDL and said that the ledger's rule wins if the two ever drift. Suggestion to keep the copy inline though, it's six lines and makes the node and depth limits easy to read next to it.",
+  "length": 205,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842458682"
+}
+{
+  "created_at": "2026-12-08T14:43:57Z",
+  "login": "Crypto2099",
+  "body": "Note: Now I see that some of this is addressed further down 😆 ",
+  "length": 62,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4842496043"
+}
+{
+  "created_at": "2026-12-08T14:50:40Z",
+  "login": "katomm",
+  "body": "Nothing changes for it. The limits only apply to scripts published in key 2 of a payload. A script dreps own script comes from its registration and only has to satisfy the ledger.",
+  "length": 179,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842592072"
+}
+{
+  "created_at": "2026-12-08T14:52:11Z",
+  "login": "katomm",
+  "body": "Good catch on the length. I've capped the URL at 128 bytes after joining the chunks, the same limit the ledger puts on anchor URLs, so a profile URL that works in a certificate also works here. I'd keep the plain chunked text rather than the CIP-88 array. A tool can still check the scheme from the first chunk before it fetches anything.",
+  "length": 338,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842616149"
+}
+{
+  "created_at": "2026-12-08T14:54:31Z",
+  "login": "katomm",
+  "body": "Invalid. Every position has a fixed CBOR major type. I've added a sentence saying that a number given as text doesn't match it.",
+  "length": 127,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842654406"
+}
+{
+  "created_at": "2026-12-08T15:01:44Z",
+  "login": "katomm",
+  "body": "I took the MUST, but I'd keep it a MUST. Because if one indexer rejected unknown keys and another skipped them, they'd disagree on the same payload, and the open map allows later versions to add keys.",
+  "length": 200,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842761718"
+}
+{
+  "created_at": "2026-12-08T15:03:19Z",
+  "login": "katomm",
+  "body": "moved to the general rules",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842786869"
+}
+{
+  "created_at": "2026-12-08T15:09:34Z",
+  "login": "katomm",
+  "body": "I thought about it. A reference script needs an output with its own min ada for each policy, and the ledger would only check that the bytes are a script, not the node and depth limits. Key 2 costs a few bytes in the same transaction and gets the same \"published on chain before use\" guarantee, so I suggest to leave it optional. (Tools can still point at a reference script for member script dreps, that path exists)",
+  "length": 416,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4842885503"
+}
+{
+  "created_at": "2026-12-08T15:16:09Z",
+  "login": "Crypto2099",
+  "body": "I know it's late in the game to call an audible, but I wonder if there is value to including info actions, and just knowing that they will always resolve to a `false` state but this would still allow Tx B to follow the outcome of Action A...",
+  "length": 241,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4842979162"
+}
+{
+  "created_at": "2026-12-08T15:29:51Z",
+  "login": "katomm",
+  "body": "Good point. I've phrased it as \"only transactions that passed phase 2 validation\", with is_valid = true as the way to tell in eras that have the flag, so it doesn't depend on what happens to the field if that is fine.",
+  "length": 217,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4843181038"
+}
+{
+  "created_at": "2026-12-08T15:34:34Z",
+  "login": "Ryun1",
+  "body": "```suggestion\n\n0. **Problem:** (optional) CPS written to describe an existing problem within core CIP categories\n```",
+  "length": 116,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#discussion_r4843248452"
+}
+{
+  "created_at": "2026-12-08T15:35:47Z",
+  "login": "katomm",
+  "body": "Agree \"signed knowingly\" was too strong, it doesn't prove the wallet showed anything. The actual problem: if your DRep key also holds funds, it signs every tx that spends them, so a dapp could slip a label 8416 payload into one and make you an admin or member **without you noticing**.  With the key in required_signers the request is in the tx body, and wallets that show required signers (CIP-95 ones for example) will show it. I've rewritten the paragraph that way.",
+  "length": 468,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4843265970"
+}
+{
+  "created_at": "2026-12-08T15:41:21Z",
+  "login": "Ryun1",
+  "body": "```suggestion\nCreated: 2026-12-07\n```",
+  "length": 37,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4843344156"
+}
+{
+  "created_at": "2026-12-08T15:44:04Z",
+  "login": "katomm",
+  "body": "Ok on splitting it up, a rejected reason is simpler than deriving it. I've added that. On your questions: a pending request can be withdrawn with leave, which closes it as left. Retirement is in the ledger input table, an unreg_drep closes every pending or active instance with retired, and the section now says so. I would keep the approval position empty in open groups, since there's no approve event to point to, and a tool can show the join instead.",
+  "length": 454,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4843382865"
+}
+{
+  "created_at": "2026-12-08T15:50:04Z",
+  "login": "Ryun1",
+  "body": "the wrapping is me\r\ni normally wrap to one sentence per line\r\ni do this as it makes responding per sentence in a markdown diffs easier\r\n\r\nhappy to drop if its annoying\r\nit shouldnt be visible in the rendered markdown\r\nonly in the diff",
+  "length": 234,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4843471726"
+}
+{
+  "created_at": "2026-12-08T15:56:53Z",
+  "login": "rphair",
+  "body": "@Ryun1 I think this would come under \"author's license\" since any rendering can usually be achieved a number of ways in Markdown.  I could go either way & could even merge this today if @Crypto2099's substantive issues are all considered addressed.",
+  "length": 248,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4843573450"
+}
+{
+  "created_at": "2026-12-08T15:59:16Z",
+  "login": "Crypto2099",
+  "body": "I think this is worth doing personally",
+  "length": 38,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4843607411"
+}
+{
+  "created_at": "2026-12-08T15:59:46Z",
+  "login": "Crypto2099",
+  "body": "I think this is potentially worth doing depending on the cost + complexity",
+  "length": 74,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4843614997"
+}
+{
+  "created_at": "2026-12-08T16:00:30Z",
+  "login": "Ryun1",
+  "body": "the issue is, the author signature is over the hash of the canonizated `body`\r\nthis canonizalitaion is a quirk of JSONLD, that needs the full `@context` to work\r\nso if there are terms in the body which arent defined in  the `@context` then they are dropped during the canonizalitaion, leading to signatures over part of the hashed `body`",
+  "length": 337,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4843625065"
+}
+{
+  "created_at": "2026-12-08T17:51:25Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe anchor URL is split into text chunks of 1 to 64 bytes, as transaction metadata requires, and has at most 128 bytes after joining, the limit of a ledger anchor URL. Indexers decode each chunk as UTF-8 and concatenate the results unchanged, without removing a byte order mark or normalizing the text. The decoded URL MUST parse to a valid RFC 3986 URI.\n```",
+  "length": 372,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845172135"
+}
+{
+  "created_at": "2026-12-08T17:58:35Z",
+  "login": "Crypto2099",
+  "body": "This is an interesting change here... So an update to the current control policy would require:\n1. Parse the new policy and identify all keys\n2. Parse the current policy and identify all keys\n3. Parse the state for any `resigned` admins of current policy\n4. Check that the current policy is validated by present required signers\n5. Perform a diff of `diff = (current - resigned) Δ (new)` to identify new keys being added to the control policy\n6. Require a signature from only the `diff` value?",
+  "length": 493,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845266745"
+}
+{
+  "created_at": "2026-12-08T18:00:15Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Open groups have no `remove`, and the mode CANNOT change. A group that wants to exclude members MUST be permissioned from its `create`.\n```",
+  "length": 155,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845288525"
+}
+{
+  "created_at": "2026-12-08T18:02:00Z",
+  "login": "Crypto2099",
+  "body": "If a key is listed as both a part of the control script as well as the admission policy, does a single resign remove them from both? Should it be possible to only resign a singular role?",
+  "length": 186,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845312180"
+}
+{
+  "created_at": "2026-12-08T18:04:14Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nA closed membership instance has one close reason: `left`, `removed`, `rejected`, `retired` or `dissolved`. A `remove` closes a pending instance with `rejected` and an active one with `removed`. A `leave` closes a pending or active instance with `left`, so a DRep can withdraw a request before it is decided. An `unreg_drep` closes it with `retired` (see the ledger inputs above).\n```",
+  "length": 398,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845341339"
+}
+{
+  "created_at": "2026-12-08T18:04:51Z",
+  "login": "Ryun1",
+  "body": "good shout, ill add\r\n",
+  "length": 21,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4845349294"
+}
+{
+  "created_at": "2026-12-08T18:05:24Z",
+  "login": "Ryun1",
+  "body": "more readable, thank you!",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4845356465"
+}
+{
+  "created_at": "2026-12-08T18:05:54Z",
+  "login": "Crypto2099",
+  "body": "What about groups that have become `frozen` or otherwise `defunct`? Does membership stay until the DRep explicitly \"leaves\"?",
+  "length": 124,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845363088"
+}
+{
+  "created_at": "2026-12-08T18:09:08Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n- Payment addresses of groups without a verified website and without members besides the founders SHOULD NOT be promoted as donation targets.\n```",
+  "length": 159,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845406578"
+}
+{
+  "created_at": "2026-12-08T18:10:49Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe payload carries a version in key 0. This document defines version 1. A change to the event grammar or to the processing rules MUST define a new version. Indexers of version 1 MUST ignore payloads of any other version. A later version MUST keep processing version 1 payloads by the rules of this document, so groups created under version 1 stay valid, and it defines how its own events interact with them. A later version is defined by its own CIP, which names the version number it uses. Profile fields MAY be added without a new version, since tools ignore fields they do not know.\n```",
+  "length": 604,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845428686"
+}
+{
+  "created_at": "2026-12-08T18:15:13Z",
+  "login": "Crypto2099",
+  "body": "Yeah, so I think I would say:\r\n\r\n```suggestion\r\nDropped fields MAY still appear in the raw JSON,\r\nbut the author signatures **do not cover them**\r\n```\r\n\r\nWritten as-is it reads that the raw JSON **always** contain extra fields? idk...",
+  "length": 234,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4845486804"
+}
+{
+  "created_at": "2026-12-08T18:37:54Z",
+  "login": "katomm",
+  "body": " I've made it a clean rule: a group profile MAY leave authors out, and if it's there, tools MAY verify the witnesses and show them as extra provenance, but they never decide which profile is the group's. On copying: a document can't name the group it belongs to at creation, because the group id is the hash of the very transaction that anchors the document, so a self reference isn't possible. Copying another group's profile gets you its name and picture, which is why the spec says names confer nothing, shows the group id next to the name and has the website proof as the binding to something outside the chain. Open to any other suggestions ofc.",
+  "length": 650,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4845778580"
+}
+{
+  "created_at": "2026-12-08T19:32:42Z",
+  "login": "katomm",
+  "body": "We had already discussed this point, once the ledger accepts payments to reward addresses, this can allow them. Until then a donation to one would fail, so I'd keep rejecting them for now.",
+  "length": 188,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846520421"
+}
+{
+  "created_at": "2026-12-08T19:33:36Z",
+  "login": "katomm",
+  "body": "Yes, 100%. 64 characters.",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846532678"
+}
+{
+  "created_at": "2026-12-08T19:34:23Z",
+  "login": "katomm",
+  "body": "Added an example file right below the rules.",
+  "length": 44,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846543341"
+}
+{
+  "created_at": "2026-12-08T19:37:17Z",
+  "login": "katomm",
+  "body": "I'd keep this section non-normative on purpose. It's display advice that no conformance test can check, and a list order or a donation badge is a product decision. That's also why the lowercase should and may are there. I did take the wording on the payment address bullet.",
+  "length": 273,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846580731"
+}
+{
+  "created_at": "2026-12-08T19:39:52Z",
+  "login": "katomm",
+  "body": "Please see my reply in the L240 thread: https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828801651",
+  "length": 115,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846615754"
+}
+{
+  "created_at": "2026-12-08T19:41:07Z",
+  "login": "katomm",
+  "body": "Also here please see my reply in the L240 thread: https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828801651",
+  "length": 125,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846632589"
+}
+{
+  "created_at": "2026-12-08T19:42:05Z",
+  "login": "katomm",
+  "body": "Please see my reply in the L240 thread: https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4828801651",
+  "length": 115,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4846645506"
+}
+{
+  "created_at": "2026-12-08T20:24:34Z",
+  "login": "Crypto2099",
+  "body": "I read over the changes and believe it is explicit and understandable now.",
+  "length": 74,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4847199988"
+}
+{
+  "created_at": "2026-12-08T20:25:19Z",
+  "login": "Crypto2099",
+  "body": "Again this might be one point that's worthy of a diagram showing the various parties in different states at different points in time",
+  "length": 132,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4847210676"
+}
+{
+  "created_at": "2026-12-08T21:46:59Z",
+  "login": "katomm",
+  "body": "Split it in two: show when the profile or a policy last changed, and on each membership show whether something changed after the member joined.",
+  "length": 143,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848207138"
+}
+{
+  "created_at": "2026-12-08T21:48:46Z",
+  "login": "katomm",
+  "body": "Agreed, added: a later version gets its own CIP.",
+  "length": 48,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848227812"
+}
+{
+  "created_at": "2026-12-08T21:50:57Z",
+  "login": "katomm",
+  "body": "Went through the normative part and capitalized the ones that are rules. In the guidance and rationale sections the lowercase ones can stay those are not requirements.",
+  "length": 167,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848252825"
+}
+{
+  "created_at": "2026-12-08T21:51:37Z",
+  "login": "katomm",
+  "body": "Done",
+  "length": 4,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848260411"
+}
+{
+  "created_at": "2026-12-08T22:18:27Z",
+  "login": "katomm",
+  "body": "> This is an interesting change here... So an update to the current control policy would require:\r\n\r\nPretty much, with one fix in step 5. It's not a symmetric difference, only the keys that come in need to sign: new - (current - resigned). Keys that get dropped never need to agree, removing someone needs no consent from them 😁 It runs per role, a new admission policy is compared with the current admission policy, not with control. Step 4 stays as you wrote it, the current control policy has to be satisfied for any update. \r\n\r\n\r\n",
+  "length": 534,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848575857"
+}
+{
+  "created_at": "2026-12-08T22:21:49Z",
+  "login": "katomm",
+  "body": "> Again this might be one point that's worthy of a diagram showing the various parties in different states at different points in time\r\n\r\nI think a small worked example reads better than a diagram here, I've added one right under the rule: a 2 of 3 group, one admin resigns, then two updates, with who has to sign at each step.",
+  "length": 327,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848611430"
+}
+{
+  "created_at": "2026-12-08T22:23:48Z",
+  "login": "katomm",
+  "body": "Yes. A frozen group isn't dissolved, so memberships stay until the DRep leaves or retires. Leave always works because it only needs the member's own signature. I've added a sentence under Derived state to say that.",
+  "length": 214,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848632641"
+}
+{
+  "created_at": "2026-12-08T22:30:34Z",
+  "login": "katomm",
+  "body": "CANNOT isn't one of the RFC 2119 keywords, and the rule itself is already normative where it belongs (\"The mode is fixed at create and cannot change\" in the event section). This bullet only spells out what follows from it, a MUST here would read like a second rule.",
+  "length": 265,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848707532"
+}
+{
+  "created_at": "2026-12-08T22:38:07Z",
+  "login": "katomm",
+  "body": "Agree on checking it, but I'd put it on **fetching** rather than on validity. If a bad URL made the event invalid, two indexers with slightly different URI parsers could disagree on the group's state. Therefore: tools MUST NOT fetch a URL that isn't a valid RFC 3986 URI, and treat the profile as one that can't be fetched.",
+  "length": 323,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4848791048"
+}
+{
+  "created_at": "2026-12-09T00:27:59Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThat gap has two consequences. First, any mechanism that counts people rather than tokens (one-person-one-vote, quadratic, or hybrid schemes) is immediately Sybil-vulnerable: one actor can split holdings or identities across many wallets to manufacture influence. Second, a class of identity-dependent governance functions cannot be built on a verifiable basis: persistent reputation for treasury-funding recipients, distinguishing humans from automated agents, and guarding against committee candidates who are secretly controlled by a single entity. There is, today, no reliable, privacy-preserving way to assert that a voter is a unique, real person.\n```",
+  "length": 671,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4849830605"
+}
+{
+  "created_at": "2026-12-09T00:45:49Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n**Stake-weighting alone.** Retaining stake-weighting as the only mechanism is a legitimate position and this CPS does not argue against it. But it leaves every identity-dependent function in the Problem section without a verifiable basis, and it means the ecosystem cannot run a person-based signal in a low-stakes venue to learn whether it wants one. The cost of the status quo is the absence of the option.\n```",
+  "length": 426,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4849974012"
+}
+{
+  "created_at": "2026-12-09T00:50:17Z",
+  "login": "Crypto2099",
+  "body": "Think this is the best place to maybe include a mention, but are GDPR and other global legal privacy frameworks something that we must consider here?",
+  "length": 149,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4850010586"
+}
+{
+  "created_at": "2026-12-09T03:57:54Z",
+  "login": "Crypto2099",
+  "body": "Oops, good catch :)",
+  "length": 19,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#discussion_r4851405235"
+}
+{
+  "created_at": "2026-12-09T05:53:18Z",
+  "login": "rphair",
+  "body": "thanks guys... assuming resolved based on https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6248807844.",
+  "length": 124,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#discussion_r4852207844"
+}
+{
+  "created_at": "2026-12-09T07:09:27Z",
+  "login": "rphair",
+  "body": "@fergiemiller-iohk I'm unresolving this since only this single change has been committed... while the inline headings — which should similarly be turned into subheadings (H3 / `###`) continue all the way through this document.  [Currently only the Goals section](https://github.com/fergiemiller-iohk/CIPs/blob/a55bd9a0cf18aecab951519a0c12b1c3298c7f9b/CPS-XXXX/README.md#goals) has been updated like this.\r\n\r\nI haven't marked every single change because it would cause too many review threads & commits, and I wanted to keep the review as a whole clear of the formatting stuff.  If you are in doubt please reply here and I'll edit the document as such directly in the branch & then push out a single commit with proper outline structure instead of the inline headings.\r\n\r\nOtherwise if you feel there is a need to retain the inline headings then please also post here... though I think all these headings deserve just as much attention & independent links as the items in the Goals sectinos.",
+  "length": 989,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4852840290"
+}
+{
+  "created_at": "2026-12-09T07:16:05Z",
+  "login": "rphair",
+  "body": "@fergiemiller-iohk I'm unresolving this since the explicit, hard-coded numbering [still exists in the _Open Questions_ section](https://github.com/fergiemiller-iohk/CIPs/blob/a55bd9a0cf18aecab951519a0c12b1c3298c7f9b/CPS-XXXX/README.md#open-questions)... as well as with inline headings instead of properly outlined & linkable headings.  As also offered with https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4852840290 if you need me to \"fix this up\" in a single neat commit then please post and another editor or I can do it.",
+  "length": 541,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4852898674"
+}
+{
+  "created_at": "2026-12-09T07:19:56Z",
+  "login": "rphair",
+  "body": "Resolving: thanks @fergiemiller-iohk for fixing this with https://github.com/cardano-foundation/CIPs/pull/1349/changes/7ba5cf790106c8c79340283e2f4abb94a39344ae.",
+  "length": 160,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4852931243"
+}
+{
+  "created_at": "2026-12-09T09:06:57Z",
+  "login": "rphair",
+  "body": "```suggestion\nCPS: 41\n```",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#discussion_r4854063225"
+}
+{
+  "created_at": "2026-12-09T09:24:19Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 213\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#discussion_r4854265539"
+}
+{
+  "created_at": "2026-12-09T09:34:59Z",
+  "login": "rphair",
+  "body": "```suggestion\nCIP: 214\n```",
+  "length": 26,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4854396426"
+}
+{
+  "created_at": "2026-12-09T09:35:10Z",
+  "login": "rphair",
+  "body": "```suggestion\nCategory: Tools\n```",
+  "length": 33,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4854398517"
+}
+{
+  "created_at": "2026-12-09T09:43:18Z",
+  "login": "fergiemiller-iohk",
+  "body": "@rphair subheadings should now be resolved, thanks",
+  "length": 50,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4854493541"
+}
+{
+  "created_at": "2026-12-09T09:43:36Z",
+  "login": "fergiemiller-iohk",
+  "body": "@rphair goal numbering should now be resolved, thanks",
+  "length": 53,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4854496914"
+}
+{
+  "created_at": "2026-12-09T10:46:30Z",
+  "login": "rphair",
+  "body": "thanks @fergiemiller-iohk - this makes a huge difference in the outline, which reads like an abstract of the key points now. ⭐",
+  "length": 126,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4855258132"
+}
+{
+  "created_at": "2026-12-09T10:46:37Z",
+  "login": "rphair",
+  "body": "thanks @fergiemiller-iohk - it looks great & outlines without interference now.",
+  "length": 79,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4855259477"
+}
+{
+  "created_at": "2026-12-09T10:54:30Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### A capital-to-influence feedback loop\r\n```\r\n... one side effect of this is that some headings end in `.` and other ones don't:\r\n* It's arguably acceptable for the complete-sentence headings to end in a full-stop / period, although sentence fragments like this ending in `.` are technically grammar errors & will look bad in some audiences.\r\n* It's more acceptable to omit the `.`. from the end of a complete sentence in an outline heading, so doing this everywhere would make the whole document & its outline look uniform & consistent... for generality & simplicity I would recommend just removing all the full-stops at the end of all headings.",
+  "length": 662,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#discussion_r4855352604"
+}
+{
+  "created_at": "2026-12-09T13:51:05Z",
+  "login": "keyan-m",
+  "body": "UTxO indexes also use this datatype, and the cap is quite large (65,535 or 2 bytes, with 1 extra prefix byte in CBOR). So if at some point this needs to be extended, I think it should be evaluated more fundamentally!",
+  "length": 216,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4857504235"
+}
+{
+  "created_at": "2026-12-09T13:51:15Z",
+  "login": "keyan-m",
+  "body": "One other concern I had was how much overhead would lookups cost the nodes. And it seems even at max required outcomes (441 with current tx size limit), at 666 total entries, the lookup does not really require an additional fee parameter.",
+  "length": 238,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4857507544"
+}
+{
+  "created_at": "2026-12-09T13:51:29Z",
+  "login": "keyan-m",
+  "body": "My concern is that this will very likely be utilized by quite a small portion of transactions. Contracts can preserve the governance actions in their own states if they need to. And even if they can't, the proposal transactions can be reconstructed on-chain, allowing contracts to examine the proposals.\r\n\r\nIf the nodes could resolve the IDs on the spot without storing the full actions, that would make it more appealing. But the requirement to store the actions themselves in the ledger makes me prefer the baseline.",
+  "length": 518,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4857511461"
+}
+{
+  "created_at": "2026-12-09T14:50:09Z",
+  "login": "Crypto2099",
+  "body": "Yeah, good point, the data analysis point of me always wants m0r3 d4t4! but you're right, the number of transactions requiring the outcome of a particular governance action is already likely to be small, and then the number that need to respond to a particular threshold number is another cross-section of that so even smaller so... I'm okay with just sticking to a boolean value for a first implementation and expanding later if a compelling argument can be made.",
+  "length": 464,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#discussion_r4858377401"
+}
+{
+  "created_at": "2026-12-09T15:06:26Z",
+  "login": "Drop-Table-Users",
+  "body": "The table is the list of allowed fields, and each payload declares CardanoDomain itself in types, as an array with only the fields it uses (optional ones omitted), in table order:\r\n\r\n```\r\n\"types\": {\r\n  \"CardanoDomain\": [\r\n    { \"name\": \"name\", \"type\": \"string\" },\r\n    { \"name\": \"version\", \"type\": \"string\" },\r\n    { \"name\": \"networkId\", \"type\": \"uint\" },\r\n    { \"name\": \"networkMagic\", \"type\": \"uint\" }\r\n  ],\r\n  ...\r\n},\r\n\"domain\": { \"version\": \"1\", \"name\": \"Ada Mail\", \"networkMagic\": 764824073, \"networkId\": 1 }\r\n```\r\n\r\nWhen the wallet receives this, it checks that types.CardanoDomain contains the required fields and lists them in the correct order, and rejects the request otherwise.\r\n\r\nThe domain object is just key/value pairs, so its key order doesn't matter: in the example above, version comes before name and the hash is the same. When building the signable payload, the wallet walks the types.CardanoDomain array and reads domain[\"name\"], domain[\"version\"], domain[\"networkId\"], … by name, instead of relying on the order of the object's keys.",
+  "length": 1055,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4858628092"
+}
+{
+  "created_at": "2026-12-09T15:17:23Z",
+  "login": "Drop-Table-Users",
+  "body": "Resolved in:\r\nhttps://github.com/cardano-foundation/CIPs/pull/1343/commits/577f78f36cadf6d63bc780f3ccd7403a3ad4a7e4",
+  "length": 115,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4858796351"
+}
+{
+  "created_at": "2026-12-10T09:33:41Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nThe following goals are ranked by importance (most important first).\r\n\r\n### Authenticate historical voting weight without restricting token transfers\r\n\r\nEnable scripts to verify holdings for the intended asset, participant and historical chain point, and derive voting weight under the DAO's rules, even after tokens have moved. Weight may come from a single chain point or be aggregated across several, for example over a reward period. The capability should support individual and aggregated holdings, with explicit completeness guarantees, and integrate with governance rules that prevent duplicated weight through transfers or delegation.\r\n```\r\n1 - The problem we keep seeing in CIPs and CPSs is that the inline headings beloved by LLM text renderers don't create outline structure... like your readers will see on GitHub and `cips.cardano.org` automatically.  Without breaking into subheadings, all they will see is the single term `Goals` which cheats them out of seeing these key concepts at first glance.\r\n\r\n2 - \"ranked by importance\" does not tell you whether point # 1 or point # 3 is the most important.  In any case, including the number in the heading would create an incoming link that will inevitably break when a future expansion of this document changes the priorities or installs another goal ahead of these ones.",
+  "length": 1346,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#discussion_r4870187656"
+}
+{
+  "created_at": "2026-12-10T09:36:13Z",
+  "login": "rphair",
+  "body": "```suggestion\n## Open Questions\n\n### Adoption and acceptable tradeoffs\n\nWhich DAOs and framework maintainers want this capability, which concrete restrictions or costs would it remove, and what security assumptions, fees and availability delays would they accept?\n```\n(continued from previous review point) There is no advantage at all to numbering the items here: all considered to be of unranked and parallel interest.\n\nAnd likewise putting these questions into readers' and potential CIP authors' minds will be easier when they see them every time in the outline structure instead of just the empty term `Open Questions`.\n",
+  "length": 625,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#discussion_r4870216937"
+}
+{
+  "created_at": "2026-12-10T09:39:31Z",
+  "login": "rphair",
+  "body": "```suggestion\nTitle: Verifiable historical voting weight\n```\nnote @ajgara that these title changes are considered flexible in early stages of review & of course editors would welcome your own input & confirmation.",
+  "length": 213,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#discussion_r4870255502"
+}
+{
+  "created_at": "2026-12-10T09:47:20Z",
+  "login": "rphair",
+  "body": "```suggestion\n13. [Liqwid Governance documentation](https://liqwid-labs.gitbook.io/liqwid-docs/governance/). LQ deposits, voting power and execution through Agora's Governor contract.\n```\n(uncertain if this link is canonical; determined by Google Search)",
+  "length": 254,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#discussion_r4870348403"
+}
+{
+  "created_at": "2026-12-11T06:17:49Z",
+  "login": "rphair",
+  "body": "```suggestion\nTitle: Verifiable historical token balance\n```\n... since it's just occurred to me how useful this would be for _airdrops_ which is something nearly every token project has a potential interest in.",
+  "length": 210,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#discussion_r4883970735"
+}
+{
+  "created_at": "2026-12-13T14:51:25Z",
+  "login": "colll78",
+  "body": "In onchain code, P=NP. Anything that can be verified cheaply is cheap, because you can just calculate the witness offchain and have the onchain code verify it. In this case, due to how `dropList` works, and the size limitations of the script context fields, indeed it is `O(1)`. ",
+  "length": 279,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/735#discussion_r4904650921"
+}
+{
+  "created_at": "2026-12-14T01:49:19Z",
+  "login": "hjeljeli32",
+  "body": "Thanks, done in 3b15b1d: the paragraph now cites Malkin, Micciancio and Miner (2001) for the sum composition.",
+  "length": 109,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#discussion_r4907489955"
+}
+{
+  "created_at": "2026-12-14T01:49:21Z",
+  "login": "hjeljeli32",
+  "body": "Done in 3b15b1d: the bullet now says locked memory is required for forward security, and links to the KES agent.",
+  "length": 112,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#discussion_r4907490047"
+}
+{
+  "created_at": "2026-12-14T15:43:39Z",
+  "login": "rphair",
+  "body": "```suggestion\nTitle: Contracts cannot keep secrets\n```\nFor your consideration if not confirmation... BTW the use of the term `Cardano` in CIPs & CPSs is always considered redundant & editors have always dropped this term (unless we didn't notice it, which happened a bit early on).",
+  "length": 281,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#discussion_r4915674313"
+}

@@ -32437,6 +32437,13 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/735#pullrequestreview-4956417512"
 }
 {
+  "created_at": "2026-12-13T14:51:25Z",
+  "login": "colll78",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/735#pullrequestreview-6320469521"
+}
+{
   "created_at": "2024-01-08T16:38:59Z",
   "login": "rphair",
   "body": "So assuming https://github.com/cardano-foundation/CIPs/pull/736#issuecomment-1881436503 is satisfactory, everything looks good to me.",
@@ -58575,6 +58582,20 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#pullrequestreview-6148817749"
 }
 {
+  "created_at": "2026-12-07T13:57:51Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#pullrequestreview-6222543698"
+}
+{
+  "created_at": "2026-12-09T07:45:34Z",
+  "login": "rphair",
+  "body": "@thenic95 we discussed at yesterday's CIP meeting whether this could be merged... likely it is so, but co-editors @Ryun1 @Crypto2099 still need some more time for a detailed reading & complete technical review.\n\nConsidering the long wait until the next CIP meeting (https://hackmd.io/@cip-editors/150) we could merge this in the space between meetings if their confirmation makes the approval unanimous.",
+  "length": 403,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#pullrequestreview-6256065558"
+}
+{
   "created_at": "2026-04-23T10:23:51Z",
   "login": "rphair",
   "body": "@Ryun1 these updates look like sensible evolution & we should be able to confirm this easily in `Triage` at the next meeting (https://hackmd.io/@cip-editors/133): including a review of general concerns that accompany enforcing fixed length strings (vs. pathological or future scenarios).\n\nInviting review from CIP-0108 reviewers so far: @gitmachtl @Quantumplation @kderme @disassembler @Crypto2099 ",
@@ -61991,6 +62012,13 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1242#pullrequestreview-5177934192"
 }
 {
+  "created_at": "2026-12-04T13:44:46Z",
+  "login": "rphair",
+  "body": "@paweljakubas thanks for bringing this back into progressive review.  As per your last comment & apparently (as far as I can tell from the last forced push: I guess after rebasing this old branch) it seems ready to reconfirm & include the feedback from specialist reviewers tagged above... including @perturbing who I think would want to re-review the document as modified in https://github.com/cardano-foundation/CIPs/pull/1242#issuecomment-7388269537.\n\nWe should start looking to see when review confirms we have a version that could be merged: please also @rrtoledo @dkaidalov @kitounliu make a review comment here when you think it might be ready for this. ",
+  "length": 661,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1242#pullrequestreview-6190049489"
+}
+{
   "created_at": "2026-08-12T03:24:38Z",
   "login": "rphair",
   "body": "Thanks @aniketd for the upkeep on this CIP; I've set this for `Triage` at our CIP meeting next week (https://hackmd.io/@cip-editors/141): we may move it up to `Last Check` if we can authenticate this in the meantime, especially if you or other reviewers can link it to work in progress on `cardano-ledger`.\n\nOther CIP-0159 contributors please feel free to review: @fallen-icarus @GeorgeFlerovsky @lehins @polinavino @colll78 @Quantumplation @michele-nuzzi @mpizenberg @AlexDochioiu ",
@@ -63216,6 +63244,69 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-5357739930"
 }
 {
+  "created_at": "2026-12-04T11:51:30Z",
+  "login": "will-break-it",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6188423985"
+}
+{
+  "created_at": "2026-12-04T11:51:44Z",
+  "login": "will-break-it",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6188426757"
+}
+{
+  "created_at": "2026-12-04T14:43:00Z",
+  "login": "rphair",
+  "body": "Mostly due to reasons I've already written in https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6190493633 on the companion CIP, I think this is ready for merge - after resolution of pending questions in this thread & some related discussions in the CIP thread as well.\n* Note also I wouldn't merge it without @Crypto2099's confirmation on a technical level + a \"last call\" for technical reviewers (mainly @fallen-icarus) to express any critical objections.\n* Other than confirming thread response & resolution, my confirmation is mainly on a general engineering view that it properly introduces the CIP solution already posted by the authors & perhaps more solving CIPs to come in the future.\n\nUnless retracted from further objection, like #1271 this will be `Last Check` for the next CIP meeting: https://hackmd.io/@cip-editors/149",
+  "length": 854,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6190918575"
+}
+{
+  "created_at": "2026-12-04T14:49:24Z",
+  "login": "rphair",
+  "body": "p.s. (spotted by chance):",
+  "length": 25,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6191017036"
+}
+{
+  "created_at": "2026-12-04T14:52:46Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6191069615"
+}
+{
+  "created_at": "2026-12-07T13:15:04Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6221885720"
+}
+{
+  "created_at": "2026-12-08T16:24:30Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6244723921"
+}
+{
+  "created_at": "2026-12-08T16:48:50Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6245181356"
+}
+{
+  "created_at": "2026-12-08T16:48:52Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#pullrequestreview-6245181962"
+}
+{
   "created_at": "2026-09-16T21:06:44Z",
   "login": "rphair",
   "body": "Thanks @will-break-it & @EzequielPostan @dfirsov @jesusdiazvico @dalibran @mjaskelioff — I believe the CIP review community will be very interested in both the problem definition & its currently offered solution.\n\nI expect most reviewers of either the CIP or the CPS will jump over to the other one, so I'll just tag reviewers for related `Network` projects in the CIP thread... I don't want to bias the CPS review toward the DMQ-based CIP in particular.\n\nIn any case we'll bring them up together for confirmation in `Triage` at the next CIP meeting: https://hackmd.io/@cip-editors/144 where you, co-authors & advocates would we welcome to introduce them.\n\n- cc (reviewers of / contributors to CIP-137): @jpraynaud @coot @perturbing @Quantumplation\n- cc (contributors to similar network implementation in #1257): @polinavino @fallen-icarus\n\nFYI @will-break-it for both these PRs I've had to re-anchor the \"rendered\" link in the OP to the latest reviewable version in the PR branch itself... this is vital for reviewers to observe current changes as you improve the documents & as they begin to incorporate review.\n* As changes might migrate back & forth between here & the upstream versions, please remember not to \"force push\" here unless it includes the whole commit history that's come from review in this branch. 🙏",
@@ -63284,6 +63375,55 @@
   "body": "",
   "length": 0,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-5358030938"
+}
+{
+  "created_at": "2026-12-04T11:51:13Z",
+  "login": "will-break-it",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6188420876"
+}
+{
+  "created_at": "2026-12-04T14:19:50Z",
+  "login": "rphair",
+  "body": "@will-break-it I think the document resulting from the last round of updates has satisfied all the review points except perhaps for @fallen-icarus's https://github.com/cardano-foundation/CIPs/pull/1271#issuecomment-7413450902 which I've made a point to ensure is in the next meeting discussion if not confirmed resolved before then.\r\n* In my opinion the questions about how the system functions as a whole ([the earlier review comment](https://github.com/cardano-foundation/CIPs/pull/1271#discussion_r4057243423) & @maureenblack's immediately before it) have been resolved by the more cooperative explanation given in the latest version of [_The adversary this proposal defends against_](https://github.com/cardano-scaling/CIPs/blob/87058bab7329dbb6cc898c29b6f7815412d71370/CIP-0201/README.md#the-adversary-this-proposal-defends-against).\r\n* In general we can never expect that any standard stands completely on its own... and also I believe a single standard for a more monolithic design would by nature be less modular and therefore more vulnerable to assumptions about network usage, threats, or security.\r\n* So although this will likely always be a concern I don't think it should block the merging of this CIP.\r\n\r\nMy approval is mainly based on observing the resolution of the dialogue threads here: plus a favourable general view as an engineer.  I'm not qualified to assess all the details and will look forward especially to:\r\n* @Crypto2099 not identifying any reasons this shouldn't be merged (even if not yet approving before the meeting)\r\n* expert review from those already tagged [above](https://github.com/cardano-foundation/CIPs/pull/1271#issuecomment-7410672383)\r\n\r\nIn the meantime I would like to see a sincere `Last Check` both before & at Tuesday's CIP meeting (https://hackmd.io/@cip-editors/149 = the last meeting for 2026): of course without any pressure to merge & only to proceed if no committed reservations are expressed here or at the meeting.",
+  "length": 1969,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6190493633"
+}
+{
+  "created_at": "2026-12-07T13:12:08Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6221841623"
+}
+{
+  "created_at": "2026-12-07T13:19:01Z",
+  "login": "will-break-it",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6221946023"
+}
+{
+  "created_at": "2026-12-08T16:22:54Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6244697949"
+}
+{
+  "created_at": "2026-12-08T16:48:43Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6245178860"
+}
+{
+  "created_at": "2026-12-08T16:49:09Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#pullrequestreview-6245187353"
 }
 {
   "created_at": "2026-09-18T11:49:22Z",
@@ -63783,6 +63923,34 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#pullrequestreview-6004189209"
 }
 {
+  "created_at": "2026-12-04T14:30:39Z",
+  "login": "rphair",
+  "body": "@basetunnel it sounds like adding the proposed clarification in https://github.com/cardano-foundation/CIPs/pull/1278#issuecomment-7380917959 would fully satisfy @wadler's review and this could then be moved on to `Last Check`... if that's true, please post to confirm so editors can prepare it as such & possibly merge this in our last CIP meeting of the year on Tuesday (08 Dec).",
+  "length": 380,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#pullrequestreview-6190729777"
+}
+{
+  "created_at": "2026-12-08T06:45:01Z",
+  "login": "Crypto2099",
+  "body": "Great discussion, feedback, and refactoring based on feedback to this one. I see no reason why it should not be merged as proposed and move forward towards the effort to become implemented/active.",
+  "length": 196,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#pullrequestreview-6235550803"
+}
+{
+  "created_at": "2026-12-08T16:16:38Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#pullrequestreview-6244587442"
+}
+{
+  "created_at": "2026-12-08T16:51:03Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1278#pullrequestreview-6245226005"
+}
+{
   "created_at": "2026-10-01T16:00:13Z",
   "login": "Crypto2099",
   "body": "",
@@ -64026,6 +64194,20 @@
   "body": "@ch1bo as usual with these larger updates being coordinated across working groups, the editors wouldn't consider merging this until you & team members can give a sign that the update is complete (as a new checkpoint at least).  The tag `Confirmed` just indicates acceptance as a valid update at the CIP meeting today.",
   "length": 317,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1296#pullrequestreview-5512073784"
+}
+{
+  "created_at": "2026-12-05T07:28:58Z",
+  "login": "rphair",
+  "body": "Thanks @ch1bo & I understand from your last comment that it would now be appropriate to merge this after a final call to contributors so far; so anyone please comment if you know of more updates / changes on the way: @nfrisby @lehins @williamdemeo @bladyjoker @dnadales @will-break-it\n\nTherefore marking `Last Check` for the last scheduled CIP meeting of the year in 3 days' time (https://hackmd.io/@cip-editors/149) and I believe it would suit node project teams (cc @KtorZ @rkuhn @wolf31o2 @angerman) and the community as a whole if these latest Leios CIP updates could be properly published before the end of the year.",
+  "length": 621,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1296#pullrequestreview-6201367720"
+}
+{
+  "created_at": "2026-12-07T20:21:14Z",
+  "login": "Crypto2099",
+  "body": "These changes bring the Linear Leios specification into alignment with the Haskell node implementation. As such, I welcome this change for formal inclusion (as other implementers may be attempting to implement from the already publicly-published CIP-0164 on cips.cardano.org).\n\nHappy to see this one merged once @ch1bo indicates we're at \"final final\", most likely coinciding with cardano-node v12+ release readiness.",
+  "length": 417,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1296#pullrequestreview-6228958780"
 }
 {
   "created_at": "2026-10-14T08:58:59Z",
@@ -64882,6 +65064,27 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#pullrequestreview-6145960111"
 }
 {
+  "created_at": "2026-12-07T19:17:40Z",
+  "login": "Crypto2099",
+  "body": "Seems to be about as changed as we're going to get. Suggest promoting to \"Last Check\" during next CIP editors meeting and then merging pending no objections.",
+  "length": 157,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#pullrequestreview-6228036979"
+}
+{
+  "created_at": "2026-12-08T08:34:12Z",
+  "login": "rphair",
+  "body": "I also have no independent reservations about this & only have been looking for further review in anticipation of a result that might be more attractive to other implementors (a summary of my https://github.com/cardano-foundation/CIPs/pull/1311#pullrequestreview-6145960111).\n\nSo since this is up for _Review_ at today's meeting anyway we can either just apply `Last Check` at that time or maybe move on to merging it... if there's consensus that it's unlikely for further changes to be made which accommodate the review so far.",
+  "length": 528,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#pullrequestreview-6236816546"
+}
+{
+  "created_at": "2026-12-09T08:41:48Z",
+  "login": "rphair",
+  "body": "@GS1973 we agreed at the CIP meeting yesterday to continue with our plan to promote this to `Last Check` to give it some further time for confirmation / dispute by third parties who might be interested in implementing this — tagging again @katomm who's already responded + @gitmachtl  @thenic95 @Hornan7 @Ryun1 as tooling / governance advocates whom we would still like to hear from, with @LallyMack responding from the community.\r\n\r\nIf the thread here resounds either with confirmation or silence, and particularly if someone other than the author posts a request to merge this immediately, I believe we could do so in the interim between meetings.  Otherwise this will be at `Last Check` for the next CIP meeting (in the new year): https://hackmd.io/@cip-editors/150",
+  "length": 768,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1311#pullrequestreview-6256772893"
+}
+{
   "created_at": "2026-11-03T13:06:44Z",
   "login": "rphair",
   "body": "@polinavino @Crypto2099 I would agree this would be suited for a differently numbered CIP because:\r\n* both the base \"Service Layer\" & this CIP are very long & detailed about mostly non-overlapping subjects;\r\n* not many cross-references between the documents (that I saw): only a small bit of vocabulary in common (referring back to the base CIP) that would already be known to anyone working in this field;\r\n* similar regimes (starting with extensions to the Wallet interface) have always produced separate CIPs even with far less than this complexity of \"extension\" being added... also providing opportunities for these CIPs to be used as tags for feature support e.g. in wallets (and could also be in the Service Layer(s) someday);\r\n* there could be other extensions to the \"Service Layer\" CIP that would integrate differently, including developers from entirely different working groups... hypothetically e.g. an implementor of the [DeFi Kernel protocols](https://github.com/fallen-icarus) seeking to use that layer a little differently (cc @fallen-icarus).\r\n\r\nThe latter point suggests retitling this hierarchically for consistency with other nested CIPs & to pave the pave the way for other systems (as per the last point above) that might come in at the same level of the hierarchy.\r\n\r\nSo rather than attempt a categorical decision about how to sequence these for review, I'm marking this for `Triage` so we can talk about it in group (https://hackmd.io/@cip-editors/147) and see first which of these points about taxonomy + relevance to other projects that you (if you can please come) and other editors / reviewers would agree upon.\r\n* Personally I think the goal of CIPs is so that any one of these systems being conceived should be usable for purposes not anticipated by that CIP's author or project team.\r\n* Therefore, having the \"Light Client\" extension CIP distinct from the \"Service Layer\" CIP would continue creating a protocol hierarchy & help developers understand which protocol level to use in their own applications.",
@@ -65519,6 +65722,335 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6053867977"
 }
 {
+  "created_at": "2026-12-07T17:00:31Z",
+  "login": "Crypto2099",
+  "body": "Sorry for the ton of comments but I think this one should be marked as \"Last Check\" as of tomorrow's CIP Editors Meeting (cc: @rphair) so I tried to go through it with a fine-toothed comb and find all the grammar and clarification issues I can before we merge. ",
+  "length": 261,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6222931701"
+}
+{
+  "created_at": "2026-12-08T09:45:38Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6237889315"
+}
+{
+  "created_at": "2026-12-08T10:05:07Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6238182313"
+}
+{
+  "created_at": "2026-12-08T10:10:51Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6238267603"
+}
+{
+  "created_at": "2026-12-08T11:26:25Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6239485754"
+}
+{
+  "created_at": "2026-12-08T11:35:47Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6239621131"
+}
+{
+  "created_at": "2026-12-08T13:22:40Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241416416"
+}
+{
+  "created_at": "2026-12-08T13:24:42Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241450118"
+}
+{
+  "created_at": "2026-12-08T13:27:48Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241504448"
+}
+{
+  "created_at": "2026-12-08T13:37:37Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241664995"
+}
+{
+  "created_at": "2026-12-08T13:40:10Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241707052"
+}
+{
+  "created_at": "2026-12-08T13:42:49Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6241751682"
+}
+{
+  "created_at": "2026-12-08T14:39:01Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6242749120"
+}
+{
+  "created_at": "2026-12-08T14:41:19Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6242796509"
+}
+{
+  "created_at": "2026-12-08T14:50:40Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6242990230"
+}
+{
+  "created_at": "2026-12-08T14:52:11Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243024010"
+}
+{
+  "created_at": "2026-12-08T14:54:31Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243078459"
+}
+{
+  "created_at": "2026-12-08T15:01:44Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243229867"
+}
+{
+  "created_at": "2026-12-08T15:03:19Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243264331"
+}
+{
+  "created_at": "2026-12-08T15:09:34Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243391287"
+}
+{
+  "created_at": "2026-12-08T15:29:51Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243756002"
+}
+{
+  "created_at": "2026-12-08T15:35:47Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6243860952"
+}
+{
+  "created_at": "2026-12-08T15:44:05Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6244005981"
+}
+{
+  "created_at": "2026-12-08T17:51:24Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6246283748"
+}
+{
+  "created_at": "2026-12-08T18:11:15Z",
+  "login": "Crypto2099",
+  "body": "Few more minor nits",
+  "length": 19,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6246400113"
+}
+{
+  "created_at": "2026-12-08T18:37:54Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6247029734"
+}
+{
+  "created_at": "2026-12-08T19:32:42Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6247991350"
+}
+{
+  "created_at": "2026-12-08T19:33:37Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248008077"
+}
+{
+  "created_at": "2026-12-08T19:34:23Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248021787"
+}
+{
+  "created_at": "2026-12-08T19:37:17Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248067231"
+}
+{
+  "created_at": "2026-12-08T19:39:52Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248111672"
+}
+{
+  "created_at": "2026-12-08T19:41:07Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248134594"
+}
+{
+  "created_at": "2026-12-08T19:42:05Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248151745"
+}
+{
+  "created_at": "2026-12-08T20:24:34Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248861653"
+}
+{
+  "created_at": "2026-12-08T20:25:20Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248875341"
+}
+{
+  "created_at": "2026-12-08T20:27:44Z",
+  "login": "Crypto2099",
+  "body": "The rest of my suggestions are merely cosmetic and do not functionally change the intent or execution of this CIP. So I'm going to mark it as approved and thank @katomm for being such a good sport through all of my comments, questions, and feedback to help get this one into shape.",
+  "length": 281,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6248921169"
+}
+{
+  "created_at": "2026-12-08T21:46:59Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250101079"
+}
+{
+  "created_at": "2026-12-08T21:48:46Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250125718"
+}
+{
+  "created_at": "2026-12-08T21:50:57Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250154496"
+}
+{
+  "created_at": "2026-12-08T21:51:38Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250163386"
+}
+{
+  "created_at": "2026-12-08T22:18:28Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250536620"
+}
+{
+  "created_at": "2026-12-08T22:21:49Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250577388"
+}
+{
+  "created_at": "2026-12-08T22:23:49Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250601586"
+}
+{
+  "created_at": "2026-12-08T22:30:34Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250690524"
+}
+{
+  "created_at": "2026-12-08T22:38:07Z",
+  "login": "katomm",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6250798593"
+}
+{
+  "created_at": "2026-12-09T03:57:54Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6253884895"
+}
+{
+  "created_at": "2026-12-09T06:36:44Z",
+  "login": "rphair",
+  "body": "I also believe this is ready to merge based on the remarkable engagement between @katomm and the detailed review charge by @Crypto2099.\n* I would be ready to merge this by either author or co-editor insistence — e.g. if the community or potential implementors would benefit from a statement about the merged CIP, without waiting for our next CIP meeting in <4 weeks (05 January).\n* In the meantime & by default I'll ping the previous reviewers in case there is anything else that could be added — which will also give @katomm a chance to confirm that the latest round of commits is finished.\n\nIf opting for a longer period of confirmation this will remain at `Last Check` for the next CIP meeting: https://hackmd.io/@cip-editors/150",
+  "length": 732,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1318#pullrequestreview-6255272411"
+}
+{
   "created_at": "2026-11-10T13:53:14Z",
   "login": "Crypto2099",
   "body": "neat CIP, interested to see how it progress, unfortunately I'm not sure of the tags for the various other wallet teams such as Lace, Gero, etc who might be interested in review and comment here.",
@@ -65650,6 +66182,34 @@
   "body": "Hi, nice addition of making the theory practical 👍 \n\nIt shows that just swapping schemes is not something that will solve our problem.\n\nTwo small requests then I am good to approve.",
   "length": 181,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#pullrequestreview-6090235385"
+}
+{
+  "created_at": "2026-12-07T18:59:17Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#pullrequestreview-6227743020"
+}
+{
+  "created_at": "2026-12-14T01:49:19Z",
+  "login": "hjeljeli32",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#pullrequestreview-6323693921"
+}
+{
+  "created_at": "2026-12-14T01:49:21Z",
+  "login": "hjeljeli32",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#pullrequestreview-6323694031"
+}
+{
+  "created_at": "2026-12-14T09:26:19Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1320#pullrequestreview-6327708879"
 }
 {
   "created_at": "2026-11-11T13:52:13Z",
@@ -65932,6 +66492,20 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#pullrequestreview-6053810952"
 }
 {
+  "created_at": "2026-12-07T18:08:27Z",
+  "login": "Crypto2099",
+  "body": "Few minor points, otherwise I think this one is also good to move towards \"Last Check\" status during the next meeting. cc: @rphair ",
+  "length": 131,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#pullrequestreview-6226255855"
+}
+{
+  "created_at": "2026-12-09T08:31:03Z",
+  "login": "rphair",
+  "body": "@katomm we confirmed at the CIP meeting yesterday the plan to mark this `Last Check` — which at your usual pace of response should provide more than enough time to respond to @Crypto2099's latest https://github.com/cardano-foundation/CIPs/pull/1322#pullrequestreview-6226255855 and to approve with a quorum of editors before the next meeting (in the new year): https://hackmd.io/@cip-editors/150\n* If review should conclude in the meantime, considering the long wait & immediate interest to the governance community & funding circles we could/should merge it before then if it progresses to where you & all interested editors are completely happy with it.",
+  "length": 655,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1322#pullrequestreview-6256637303"
+}
+{
   "created_at": "2026-11-17T11:36:50Z",
   "login": "rphair",
   "body": "Thanks @Robariano for building this on Cardano and for including information about your project's usage of the label.  I'm already familiar with your project from the [Forum article](https://forum.cardano.org/t/nightlane-tamper-proof-trucking-carrier-checks-on-cardano-live-on-preprod/158269) yesterday. 🤠",
@@ -66121,6 +66695,41 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6061836934"
 }
 {
+  "created_at": "2026-12-08T15:59:59Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6242583315"
+}
+{
+  "created_at": "2026-12-09T13:51:06Z",
+  "login": "keyan-m",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6261466766"
+}
+{
+  "created_at": "2026-12-09T13:51:15Z",
+  "login": "keyan-m",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6261470491"
+}
+{
+  "created_at": "2026-12-09T13:51:29Z",
+  "login": "keyan-m",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6261475279"
+}
+{
+  "created_at": "2026-12-09T14:50:10Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#pullrequestreview-6262593028"
+}
+{
   "created_at": "2026-11-23T16:27:06Z",
   "login": "rphair",
   "body": "@nhenin @willjgould @polinavino this sounds like a great idea to me & a solution of the fee uncertainty / recursion problem in our ecosystem from top to bottom.\n* Please correct me if my current assumption is wrong that this is not \"the whole\" solution to the UTxO problem in the referenced CPS: that this is just 1 of those factors of improvement.\n\nI have only one suggestion below, about the numbers in headers: one I've made before.  I'm not going to let review get hung up on that, although numbers in headers of updatable documents <ins>always</ins> eventually break links and I wish CIP authors would acknowledge prior review issues & be more aware of that.\n\nRegardless of whether the authors accept that suggestion, I would be in favour of candidate status for this... pending confirmation by @Crypto2099 and/or @ch1bo who have been close to discussion about this problem & its solutions and who I hope will look this over before `Triage` at our next CIP meeting: https://hackmd.io/@cip-editors/148",
@@ -66240,6 +66849,111 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6041323059"
 }
 {
+  "created_at": "2026-12-07T18:28:48Z",
+  "login": "Crypto2099",
+  "body": "Just a little bit of cleanup here, otherwise I think this one is good to move to `Last Check` during the next meeting given there's been ample time for feedback and commentary and we have seen no raised objections. cc: @rphair ",
+  "length": 227,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6227031522"
+}
+{
+  "created_at": "2026-12-08T07:52:43Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6236311966"
+}
+{
+  "created_at": "2026-12-08T15:50:05Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6244118591"
+}
+{
+  "created_at": "2026-12-08T15:56:53Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6244242493"
+}
+{
+  "created_at": "2026-12-08T16:00:31Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6244306099"
+}
+{
+  "created_at": "2026-12-08T18:04:51Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6246499786"
+}
+{
+  "created_at": "2026-12-08T18:05:24Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6246508553"
+}
+{
+  "created_at": "2026-12-08T18:15:14Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6246665817"
+}
+{
+  "created_at": "2026-12-08T20:21:27Z",
+  "login": "Crypto2099",
+  "body": "Marking this one approved with my go-ahead to merge once @Ryun1 feels that it is ready, seems all/most of my concerns were cleaned up and addressed.",
+  "length": 148,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6248807844"
+}
+{
+  "created_at": "2026-12-09T05:53:18Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6254839694"
+}
+{
+  "created_at": "2026-12-09T05:54:45Z",
+  "login": "rphair",
+  "body": "Looks good from a great flow of production, detailed review & thorough response. ⭐",
+  "length": 82,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6254852837"
+}
+{
+  "created_at": "2026-12-08T08:08:15Z",
+  "login": "rphair",
+  "body": "I'm approving these changes based their apparent sensibility (not qualified to judge the schemas), though @Ryun1 it may have the same formatting issue (bunches of short lines when either fixed format or flowing text might be better) as @Crypto2099 pointed out here for the concurrent proposal:\n* https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6227031522\n\n... but since there's only a bit of modified text I wouldn't block it for that reason.  Therefore I'm applying `Last Check` in concord with the latter proposal... we can merge them all out-of-band if any are not \"tidied up\" before today's meeting.\n\nMost important thing I think is *not to merge this* until getting technical confirmation from @Crypto2099.",
+  "length": 734,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1331#pullrequestreview-6236495145"
+}
+{
+  "created_at": "2026-12-08T13:47:07Z",
+  "login": "Crypto2099",
+  "body": "Missed this one during my giant review session yesterday, all the changes LGTM.",
+  "length": 79,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1331#pullrequestreview-6241818356"
+}
+{
+  "created_at": "2026-12-07T18:51:35Z",
+  "login": "Crypto2099",
+  "body": "Looks pretty straight forward and good to me.",
+  "length": 45,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1332#pullrequestreview-6227621267"
+}
+{
+  "created_at": "2026-12-08T07:58:51Z",
+  "login": "rphair",
+  "body": "@Ryun1 @Crypto2099 I would be happy to merge this even if it takes its concurrent update https://github.com/cardano-foundation/CIPs/pull/1330 a little longer to get to `Last Check` due to formatting issues documented in https://github.com/cardano-foundation/CIPs/pull/1330#pullrequestreview-6227031522.",
+  "length": 302,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1332#pullrequestreview-6236380439"
+}
+{
   "created_at": "2026-11-25T07:42:25Z",
   "login": "rphair",
   "body": "thanks @Emmanuel-Tyty - to me this looks worth a try, though I've not tested it since I'm not good enough with Python to choose a testing context or provide a patch if it didn't work. 😜 Will be happy to merge after @Ryun1 and/or @Crypto2099 approve & then will watch the next result(s) from the scripts.",
@@ -66287,6 +67001,27 @@
   "body": "",
   "length": 0,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#pullrequestreview-6061899603"
+}
+{
+  "created_at": "2026-12-04T14:34:14Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#pullrequestreview-6190784154"
+}
+{
+  "created_at": "2026-12-08T15:34:33Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#pullrequestreview-6243839402"
+}
+{
+  "created_at": "2026-12-09T09:07:23Z",
+  "login": "rphair",
+  "body": "@Crypto2099 as you'd be aware from the CIP meeting yesterday this was considered well authenticated from the hard fork WG pedigree, as well the subject matter being essential to the currently vital Cardano goal of achieving tighter integration between node projects & core working groups.  (cc @ptrdsh)\r\n\r\nWe also touched on the idea that Governance advocates should also start reviewing this (cc @katomm @thenic95) because of the governance decisions about including CIPs in hard forks and attaining some agreement about how node projects might be expected to go along with some processes that might develop from this CPS (project reps already tagged above).\r\n\r\n(**edit, p.s.**) Please also don't forget to rename the containing directory to `CPS-0041` and update the readable link in your OP 🎉",
+  "length": 795,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1335#pullrequestreview-6257169466"
 }
 {
   "created_at": "2026-11-25T10:42:53Z",
@@ -66443,9 +67178,492 @@
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#pullrequestreview-6114074568"
 }
 {
+  "created_at": "2026-12-09T09:24:32Z",
+  "login": "rphair",
+  "body": "@quantova-inc after a split discussion at the CIP meeting yesterday — over whether or not to confirm this, given the network burden created by a much heavier KES scheme perhaps without allowing sufficient space for PQ versions of the other 2 critical components of the consensus protocol — we declared this as a candidate because of:\r\n* your own posted statistics supporting potential suitability... **although** any such statements would have to be made in the CIP itself and _strongly reinforced_ to address any potential disgreement over them;\r\n* a majority belief (moved by @Crypto2099) that any potential approach to the general PQ security problem is worth considering, even if the constraints as they appear from this moment of time make it appear infeasible;\r\n* that the progression of PQ proposals on Cardano should continue to include \"before & after\" metrics like what you've tabulated here in the [Measured results](https://github.com/quantova-inc/CIPs/tree/cip-kes-mldsa-block-production/CIP-kes-mldsa#measured-results) section (cc @colll78).\r\n\r\nIt was seen generally by the meeting attendees, especially @perturbing whose consent will be critical for merging such proposals, that quite a lot more work needs to be done to confirm this as a viable component of a workable overall consensus scheme for Cardano before merging this.\r\n* On the other hand, it was also acknowledged that the technological constraints which would determine this feasibility are still evolving and therefore it still might make sense to merge this before the _years_ it would likely take to truly see the feasibility of this approach.\r\n\r\nPersonally I look forward to progressing this based on continued expert review from PQ advocates (@paweljakubas @hjeljeli32) under the guidance of Network (cc @abailly @jpraynaud) specialists regarding both practical & constitutional constraints.",
+  "length": 1873,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#pullrequestreview-6257430625"
+}
+{
   "created_at": "2026-12-02T13:44:37Z",
   "login": "rphair",
-  "body": "@Drop-Table-Users this certainly looks like it serves a vital purpose for Cardano and I expect it would be accepted as a valid proposal (with number assignment) after an introductory discussion in `Triage` at next week's CIP meeting: https://hackmd.io/@cip-editors/149\n\nBefore we start tagging people for review (which will generate specific suggestions to change text), please regenerate & re-commit the proposal text **without the section heading numbers in your _Specification_** which would suit a paper or PDF document but not a hypertext document with incoming links generated from the headings.\n* We repeatedly say this in CIP review for the reasons that 1) incoming links to a detailed spec like this are inevitable and 2) these links will break whenever the enumerations are resequenced after adding, deleting, or reordering sections.\n* My apologies that CIP-0001 doesn't say this already: we are still trying to keep up with some consequences of increased LLM usage in preparing CIPs which began over the course of the year.\n\n(I have in mind a few users/organisations to tag after this update to the text is done)",
-  "length": 1123,
+  "body": "@Drop-Table-Users this certainly looks like it serves a vital purpose for Cardano and I expect it would be accepted as a valid proposal (with number assignment) after an introductory discussion in `Triage` at next week's CIP meeting: https://hackmd.io/@cip-editors/149\r\n\r\nBefore we start tagging people for review (which will generate specific suggestions to change text), please regenerate & re-commit the proposal text **without the section heading numbers in your _Specification_** which would suit a paper or PDF document but not a hypertext document with incoming links generated from the headings.\r\n* We repeatedly say this in CIP review for the reasons that 1) incoming links to a detailed spec like this are inevitable and 2) these links will break whenever the enumerations are resequenced after adding, deleting, or reordering sections.\r\n* My apologies that CIP-0001 doesn't say this already: we are still trying to keep up with some consequences of increased LLM usage in preparing CIPs which began over the course of the year.\r\n\r\n(I have in mind a few users/organisations to tag after this update to the text is done - **p.s.** after also confirming scope as queried in later https://github.com/cardano-foundation/CIPs/pull/1343#issuecomment-7347508626)",
+  "length": 1265,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6151911552"
+}
+{
+  "created_at": "2026-12-02T14:04:49Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6152345933"
+}
+{
+  "created_at": "2026-12-02T14:11:26Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6152458884"
+}
+{
+  "created_at": "2026-12-02T14:16:53Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6152553916"
+}
+{
+  "created_at": "2026-12-03T05:34:59Z",
+  "login": "Crypto2099",
+  "body": "Solid looking CIP. Ever since we started using CIP-8 for authentication to applications and pages I've thought there should be some form of \"JSON Payload\" standard so we could identify and clearly show users that they were logging in to XYZ Domain under User Account B. This seems to fit that bill nicely and also have the added benefit of being useful to smart contract validation as well.\n\nCouple of minor questions but otherwise no major grammatical errors or blockers spotted from my side.",
+  "length": 493,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6163904204"
+}
+{
+  "created_at": "2026-12-03T06:48:18Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6164930793"
+}
+{
+  "created_at": "2026-12-03T15:52:32Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6173284932"
+}
+{
+  "created_at": "2026-12-03T16:04:43Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6173496456"
+}
+{
+  "created_at": "2026-12-03T16:12:05Z",
+  "login": "rphair",
+  "body": "(continuing from https://github.com/cardano-foundation/CIPs/pull/1343#discussion_r4787362182) ~~after https://github.com/cardano-foundation/CIPs/pull/1343/changes/81473410969f07308879b1cf26ea83ae9e28016a there's still one more `§` reference~~...",
+  "length": 245,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6173625269"
+}
+{
+  "created_at": "2026-12-03T16:18:38Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6173755073"
+}
+{
+  "created_at": "2026-12-03T16:59:49Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6174468359"
+}
+{
+  "created_at": "2026-12-03T17:19:22Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6174808691"
+}
+{
+  "created_at": "2026-12-03T17:23:09Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6174879779"
+}
+{
+  "created_at": "2026-12-04T11:27:27Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6188134804"
+}
+{
+  "created_at": "2026-12-04T11:44:18Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6188334865"
+}
+{
+  "created_at": "2026-12-04T12:13:01Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6188697294"
+}
+{
+  "created_at": "2026-12-04T13:26:55Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6189804472"
+}
+{
+  "created_at": "2026-12-04T13:30:31Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6189854161"
+}
+{
+  "created_at": "2026-12-04T13:37:21Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6189951900"
+}
+{
+  "created_at": "2026-12-04T13:38:55Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6189972586"
+}
+{
+  "created_at": "2026-12-04T13:40:11Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6189988922"
+}
+{
+  "created_at": "2026-12-04T13:41:58Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6190012641"
+}
+{
+  "created_at": "2026-12-04T13:47:39Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6190091270"
+}
+{
+  "created_at": "2026-12-04T13:58:46Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6190254095"
+}
+{
+  "created_at": "2026-12-09T09:35:15Z",
+  "login": "rphair",
+  "body": "@Drop-Table-Users thanks for coming to the CIP meeting yesterday & helping launch this proposal: confirmed based on an acknowledged general interest to universal tooling that has needed to improve upon CIP-0008 capabilities for some time.\r\n* This discussion also helped confirm a `Tools` category (also matching CIP-0008) and observed that the implication for `Wallets` is intermediate in the CIP after outlining the method itself.\r\n* Therefore although implementation in a CIP-0030 wallet extension obviously would be a top priority, it was agreed this PR continue well enough without a `Wallets` category & that extension ~~under a separate CIP~~.\r\n\r\nLooking forward to tagging reviewers across the broad field of applications in the Cardano ecosystem.  In the meantime please rename the containing directory to `CIP-0214` and update the \"rendered proposal\" link in your OP 🎉",
+  "length": 877,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6257597333"
+}
+{
+  "created_at": "2026-12-09T15:06:27Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6262949207"
+}
+{
+  "created_at": "2026-12-09T15:17:23Z",
+  "login": "Drop-Table-Users",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#pullrequestreview-6263193049"
+}
+{
+  "created_at": "2026-12-05T09:06:01Z",
+  "login": "rphair",
+  "body": "Thanks @nhenin @willjgould @polinavino — this idea has been anticipated in CIP discussion already, positively I think:\r\n* https://github.com/cardano-foundation/CIPs/pull/1328#issuecomment-7140855961\r\n* https://github.com/cardano-foundation/CIPs/pull/1328#pullrequestreview-6055567697\r\n\r\nThe first comment claims that **separating the storage makes the formula unnecessary** (@fallen-icarus, with others agreeing at a recent CIP meeting) and so I think this should be **issue # 1** in confirmation review, as tagged for `Triage` at the next meeting (last scheduled of the year: https://hackmd.io/@cip-editors/149).\r\n\r\nTherefore, initial review should include the possibility that one of these CIPs may be accepted more readily / without the other:\r\n* https://github.com/cardano-foundation/CIPs/pull/1328\r\n* https://github.com/cardano-foundation/CIPs/pull/1344\r\n\r\n(**issue # 2**, covering whole document: only an idea for consideration & not a \"problem\") The graphics are very readable and follow a tutorial style: something not done in many CIPs though I think working well in this case since a lot of wallet & dApp developers who've never engaged with the CIP process before would need to understand this CIP quickly if & when working on implementation: and this would allow them to do so from the primary source.\r\n* However I think for portability's sake it would be much better if images could be rendered from **Mermaid** as modifiable text... in case the illustrations are being automatically produced... would it be possible to export in Mermaid instead?\r\n* This would have the compelling advantage of being able to modify the constants in the future (especially the ADA figures under potentially very different economic conditions) and the timelines which are also almost certain to change or extend.\r\n* As beautiful & consistent as these graphics are, the whole illustration & training value would be lost if some of the graphics had to be removed because they became invalid due to changing real-world conditions... with future CIP updaters not having access to the same image generation system / software.\r\n* The number of supporting files to manage without the original tooling would also be such a burden on any third party modifying / updating this CIP that, without the maintainability assured by Mermaid, likely this CIP would have to be deprecated and replaced over any of its (currently 37) images.\r\n\r\n---\r\n\r\nSince co-editors @Crypto2099 @ch1bo were principals in the historical discussion — with thanks for the acknowledgements early in the paper, which I believe is OK in the _Abstract_ since it establishes the origin / authenticity of the entire document — as usual I would stand aside for their own technical review.\r\n* As that continues we should gradually support community outreach over the potential change & keep tagging experts who can advise on ecosystem, enterprise and market impact — maybe just @colll78 @fallen-icarus for now until we have a chance to assign a CIP number next week.",
+  "length": 3014,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#pullrequestreview-6201900238"
+}
+{
+  "created_at": "2026-12-07T15:11:39Z",
+  "login": "fallen-icarus",
+  "body": "This is a pretty dense CIP, so I'm going to describe it in my own words to see if I've got it.\r\n\r\nYou are keeping the minUTxO functionality of today and adding a separate deposit mechanism that tx builders can choose to use instead. It is a rebate pot mechanism.\r\n\r\nA UTxO can *either* store the ADA deposit in the Value as today or store it in the deposit pot managed by the ledger. You do not allow a mix of both for one UTxO. The ledger's UTxO becomes:\r\n\r\n``` haskell\r\ndata TxOut = TxOut {\r\n    address :: Address,\r\n    value :: Value,\r\n    datum :: Data,\r\n    referenceScript :: Script,\r\n    createdAt :: Slot\r\n}\r\n```\r\n\r\nBut while the ledger stores the `createdAt`, plutus scripts will see the actual deposit amount for each UTxO.",
+  "length": 734,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#pullrequestreview-6223713512"
+}
+{
+  "created_at": "2026-12-08T06:37:33Z",
+  "login": "Crypto2099",
+  "body": "The CIP seems overly complicated for the problem it seeks to solve. I do appreciate that the fundamental \"change\" described here helps, particularly for accounting purposes, to separate \"funds received as part of a transaction\" versus \"funds paid to the network for storage\". This makes it far easier to calculate the \"bank/network fees\" and separate them cleanly from \"revenue\" for example. However, I believe the reliance on pointing to a specific point in time rather than simply an integer amount of Lovelace deposited upon creation of the UTxO makes it more complicated than it needs to be.",
+  "length": 595,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#pullrequestreview-6229727034"
+}
+{
+  "created_at": "2026-12-09T11:33:26Z",
+  "login": "rphair",
+  "body": "@willjgould @polinavino our CIP meeting yesterday had a detailed conversation about this proposal in `Triage`.  Though in appreciation of the writing quality & applicability to the long standing industry problem — especially its proper separation of accounts (cc @fallen-icarus) — we couldn't confirm it due to the accumulation of reasons already in review above.\r\n\r\n@colll78 suggested an interesting way of getting around the potential deadlock(s) of the type that threatened to stall a CIP candidate of similar goals & complexity (as documented in https://github.com/cardano-foundation/CIPs/pull/1265#issuecomment-6857446378); please Phil correct me if I'm not explaining this properly:\r\n* Given: the Ledger team has often taken CIPs deemed to be essential and implemented their details differently than they were prescribed.  This is likely to keep happening due to their own judgement of the practical constraints of Ledger design. (cc @lehins)\r\n* Consequence: much of the detail mentioned in this CIP — currently presenting a source of disagreement over the particulars (notably introducing a time dependence into interpretation of Ledger status) — might end up irrelevant to the implementation anyway.\r\n  * Possibilities would include the Ledger team simply saying \"There is no way we can do this\" regarding the detailed spec... while the _goal_ itself might still be achievable some other way they'd be agreeable to.\r\n* Solution (potentially): instead of submitting such an exhaustive specification about _how this would work_, you could submit **what you are trying to accomplish**... at a high level, leaving its precise implementation to Ledger architects.\r\n\r\nPerhaps that compromise would violate some of this team's stated goals to offer a complete solution: but may be better for the review process, for the overall development load in solving the UTxO problem, and to avoid duplication of effort on the way there.\r\n\r\nYou are also welcome to persist in the traditional way with the originally conceived proposal and we would be prepared for additional rounds of detailed review if so.\r\n* On that note: it also came up at the meeting that the extremely detailed images (and their inflexibility as image _files_) would also be \"solved\" by submitting this as a higher-level specification with such details yet to be determined & perhaps outside the scope of a revised CIP.",
+  "length": 2382,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#pullrequestreview-6259346347"
+}
+{
+  "created_at": "2026-12-07T09:44:53Z",
+  "login": "rphair",
+  "body": "@adamrusch @Cerkoryn @disassembler @Crypto2099 thanks for this progressive stack of proposals.  I would also welcome early review comments on this & the descendant proposals (re-listing here for some convenience):\r\n* https://github.com/cardano-foundation/CIPs/pull/1346\r\n* https://github.com/cardano-foundation/CIPs/pull/1347\r\n* https://github.com/cardano-foundation/CIPs/pull/1348\r\n\r\nIf ever needing to discuss these at a CIP meeting while still `Draft` please post here (and please come yourselves if on the agenda).  I would also welcome @Crypto2099 to refer to these drafts _ad hoc_ at the next meeting(s) if & whenever any related subjects come up.\r\n* Obviously a lot of planning has gone into this so I'll leave the review tagging entirely to your team for now... though I think @katomm @gitmachtl would be welcome for an advance look at where this is all going.\r\n\r\nI only have one early review question, to confirm what I've understood: that the implementation of the second proposal would require the first; and the third, the first two... from these two sections:\r\n* [Legacy Signature Retirement > Relationship to the credential CIP](https://github.com/adamrusch/CIPs/blob/legacy-signature-retirement/CIP-legacy-signature-retirement/README.md#relationship-to-the-credential-cip)\r\n* [Unclaimed Property for Unrecovered Legacy Value > Relationship to the retirement CIP](https://github.com/adamrusch/CIPs/blob/unclaimed-property/CIP-unclaimed-property/README.md#relationship-to-the-retirement-cip)\r\n\r\n... therefore there will be only 3 options — first for peer review & merge, then for implementation — to accept the first, the first two, or all three.  I think that is a sensible approach but also that both community and editorial review should be aware of this from the beginning.",
+  "length": 1790,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#pullrequestreview-6218865805"
+}
+{
+  "created_at": "2026-12-08T10:09:08Z",
+  "login": "rphair",
+  "body": "@fergiemiller-iohk welcome to the CIP repository & thanks also to the co-authors & collaborating institution(s) for preparing this: submitted in time for our last CIP meeting of the year (in a few hours: https://hackmd.io/@cip-editors/149) where we first discuss candidacy of new submissions (`Triage`): for a CPS, based on workable scope & feasibility of generating CIP solutions.\r\n\r\nThe subject matter & treatment of the problem seem like a great starting point for work in this area I believe initial review consensus at today's meeting will follow that view. ⭐\r\n\r\nNormally we would tag reviewers after confirmation (because of the better social response after assigning a CIP number) though since @thenic95 has helped review in earlier stages I would be happy to see his input & confirmation straightaway.  At the meeting we should find some subsets of reviewers to tag next.\r\n\r\nI'm also suggesting some title changes below & have changed the PR title to preface these.  We can confirm & make further adjustments to the CPS title at the meeting or any time afterward.\r\n\r\n>[!IMPORTANT]\r\n> Please ASAP rename the document from `Readme.md` to `README.md` so that further review isn't fragmented across 2 separate filenames.",
+  "length": 1224,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6237873597"
+}
+{
+  "created_at": "2026-12-08T15:41:21Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6243959117"
+}
+{
+  "created_at": "2026-12-09T00:53:06Z",
+  "login": "Crypto2099",
+  "body": "This looks pretty well written and defined. Only a couple of minor grammatical tweaks and questions on first pass. \n\nI would ask if the authors view this as a problem space that can or should entertain multiple solutions that maybe answer the open questions to greater/lesser degrees or if the \"goal\", if you will, is a single solution that somehow manages to perfectly fulfill the target?",
+  "length": 389,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6252012741"
+}
+{
+  "created_at": "2026-12-09T07:09:27Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6255613640"
+}
+{
+  "created_at": "2026-12-09T07:16:05Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6255685749"
+}
+{
+  "created_at": "2026-12-09T07:19:57Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6255726193"
+}
+{
+  "created_at": "2026-12-09T09:43:18Z",
+  "login": "fergiemiller-iohk",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6257719335"
+}
+{
+  "created_at": "2026-12-09T09:43:36Z",
+  "login": "fergiemiller-iohk",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6257723559"
+}
+{
+  "created_at": "2026-12-09T10:46:31Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6258676101"
+}
+{
+  "created_at": "2026-12-09T10:46:38Z",
+  "login": "rphair",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6258677769"
+}
+{
+  "created_at": "2026-12-09T10:54:36Z",
+  "login": "rphair",
+  "body": "Thanks again @fergiemiller-iohk for adapting this document to produce a proper outline structure...",
+  "length": 99,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#pullrequestreview-6258792093"
+}
+{
+  "created_at": "2026-12-09T00:54:36Z",
+  "login": "realdecimalist",
+  "body": "looks good, thanks @bosconfts. ran the vectors, 61/61, and the aegis site lands in web with no -13\n\na host that publishes assetlinks for its android app will -13 its own website, since the caller there is the browser. a browser request should be web whatever the host publishes\n\nconnect template still says \"universal link\" and tests/README says 14 spec paths, there are 15 categories\n",
+  "length": 385,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1350#pullrequestreview-6252279972"
+}
+{
+  "created_at": "2026-12-09T03:34:09Z",
+  "login": "realdecimalist",
+  "body": "thanks @bosconfts, 62/62 here too, approving",
+  "length": 44,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1350#pullrequestreview-6253698943"
+}
+{
+  "created_at": "2026-12-09T04:06:32Z",
+  "login": "Crypto2099",
+  "body": "Approving based on the review and approval of @realdecimalist who is the original author of the CIP and given that these changes merely correct and harden the specification to provide clarity for implementers.",
+  "length": 209,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1350#pullrequestreview-6253951996"
+}
+{
+  "created_at": "2026-12-09T06:09:28Z",
+  "login": "rphair",
+  "body": "yes, I agree with the previous review & want to merge this promptly since the current time period could see some more implementations of this proposal.  Thanks @realdecimalist for stepping in with the confirmation in https://github.com/cardano-foundation/CIPs/issues/1345#issuecomment-7525395846\n\n@bosconfts if your work on documenting & standardising this continues, let's keep in mind whether the CIP should be modified to give you a co-author credit or some statement in an Acknowledgements section. 🤔",
+  "length": 504,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1350#pullrequestreview-6254998367"
+}
+{
+  "created_at": "2026-12-09T04:07:52Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1351#pullrequestreview-6253964729"
+}
+{
+  "created_at": "2026-12-09T06:19:57Z",
+  "login": "rphair",
+  "body": "Good to see the implementation of this one progressing.",
+  "length": 55,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1351#pullrequestreview-6255104053"
+}
+{
+  "created_at": "2026-12-09T13:00:14Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1352#pullrequestreview-6260634470"
+}
+{
+  "created_at": "2026-12-09T15:18:31Z",
+  "login": "Ryun1",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1352#pullrequestreview-6263218080"
+}
+{
+  "created_at": "2026-12-10T09:00:49Z",
+  "login": "rphair",
+  "body": "@coot as said in the previous comment we can merge this as soon as it's confirmed & complete for this round of updates.  If fully authenticated we don't have to wait for the CIP meeting cycle; I've just tagged it `Triage` to ensure it stays visible in case it doesn't get merged soon.\n\n@jpraynaud's review (or equivalent, if applicable) would be helpful in certifying this & also to say if waiting is sensible — to avoid another PR later — or if this can be merged now.",
+  "length": 469,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1353#pullrequestreview-6276685711"
+}
+{
+  "created_at": "2026-12-10T09:36:35Z",
+  "login": "rphair",
+  "body": "@ajgara thanks for an interesting CPS which breaks new ground & of which I feel sure solutions would be broadly useful.  Hence I've removed the phrase `for Cardano DAOs` because\r\n1. solutions would have uses beyond the DAO domain (though of course it is a main Use Case as thoroughly documented here), which I think is also indicated in @Crypto2099's https://github.com/cardano-foundation/CIPs/pull/1354#issuecomment-7570161068;\r\n2. it's redundant to specify `Cardano` in a CIP or a CPS.\r\n\r\nThere is an unusual \"footnotes\" convention here: looking as if the numbered links & the list of _References_ at the end were compiled to match.  Though most would use Markdown footnotes to match literary & academic style, I don't want to discriminate against your choice, although:\r\n* if removing a reference (once no longer appropriate, and I can already see at least one of these links has expired), the missing number would look a bit silly;\r\n* renumbering the references would be a lot of work for a maintainer — and we should _always_ assume someone else will have to maintain our document — to go back & resequence every numbered link in the document (also highly error-prone and lots of work for editors / reviewers);\r\n* GitHub footnotes can use other text terms than numbers (e.g., `PL-API`, `cip31`) to avoid any numbering problems completely: https://www.mskinstitute.in/tutorials/markdown/footnotes-citation-references#3-named-footnote-identifiers\r\n\r\nThe rest of these comments are about imposing an outline format that works well for hyperlinked documents like CIPs & which is different than the automatic text organisation by LLM tools which render narrative text for a linear human reading.  Looking forward to answering the below according to your own preferences & moving on to purely technical / social review: 🤓\r\n\r\n(note I only mention LLM as an example; also applying to human writing with meticulously imposed (but inflexible) numbering & linking)",
+  "length": 1958,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6277163444"
+}
+{
+  "created_at": "2026-12-10T09:39:42Z",
+  "login": "rphair",
+  "body": "**p.s.** to https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6277163444 (regarding the proposed title change currently in the PR title)...",
+  "length": 160,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6277248284"
+}
+{
+  "created_at": "2026-12-10T09:47:26Z",
+  "login": "rphair",
+  "body": "**p.p.s.** this is the broken link I mentioned in https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6277163444:",
+  "length": 132,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6277367079"
+}
+{
+  "created_at": "2026-12-11T06:19:01Z",
+  "login": "rphair",
+  "body": "**p.s..** to last comment: we may not require a community poll to recommend that title change now...",
+  "length": 100,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#pullrequestreview-6293983731"
+}
+{
+  "created_at": "2026-12-10T10:19:27Z",
+  "login": "rphair",
+  "body": "Thanks @quantova-inc for stepping in with this so quickly.  It's obvious there are no changes to the maths themselves, only the block delimiters.  Would be nice for @will-break-it to confirm both this PR and the result — both on GitHub and on `cips.cardano.org` — but not necessary & I'll try to expedite this merge with another CIP editor... which should spin up another Netlify build over there & fix it downstream.",
+  "length": 417,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1355#pullrequestreview-6277865899"
+}
+{
+  "created_at": "2026-12-10T10:25:49Z",
+  "login": "will-break-it",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1355#pullrequestreview-6277964684"
+}
+{
+  "created_at": "2026-12-10T12:29:44Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1355#pullrequestreview-6279786727"
+}
+{
+  "created_at": "2026-12-10T13:15:08Z",
+  "login": "rphair",
+  "body": "@Ryun1 if you could also quickly sign off on this (non needed for system this refers to, since it was submitted by a non-editor) we can ensure our upstream code is working properly while we wait for the downstream issue to be addressed as well:\n* https://github.com/cardano-foundation/cf-cip-frontend/issues/79#issuecomment-7587013294",
+  "length": 334,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1356#pullrequestreview-6280498916"
+}
+{
+  "created_at": "2026-12-10T13:32:55Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1356#pullrequestreview-6280793100"
+}
+{
+  "created_at": "2026-12-10T13:21:07Z",
+  "login": "rphair",
+  "body": "Good explanation of the problem, also consistent with symptoms & circumstances posted already at\r\n* https://github.com/cardano-foundation/cf-cip-frontend/issues/79\r\n\r\nand code changes look sensible (have not personally tested them but also seems sensible based on PM's with @Crypto2099 in last hour)",
+  "length": 299,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1357#pullrequestreview-6280606116"
+}
+{
+  "created_at": "2026-12-10T13:32:15Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1357#pullrequestreview-6280782680"
+}
+{
+  "created_at": "2026-12-10T17:00:00Z",
+  "login": "rphair",
+  "body": "@Crypto2099 I would be up for merging this sooner rather than later but thought I would follow suit from what @Ryun1 thinks upon first review.\r\n\r\nMaybe we should merge the fixes to the 3 non-compliant CIPs & then we'll have a test of this code before merging it?\r\n* (**edited next day** after my GitHub outage) I'll watch the issue threads above & hopefully we'll get responses from authors soon about their proper choice of license.\r\n* ... if there's no response to any of these within a certain time period, we might select a choice based on context & precedent.",
+  "length": 564,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1358#pullrequestreview-6284511093"
+}
+{
+  "created_at": "2026-12-11T16:50:08Z",
+  "login": "rphair",
+  "body": "**p.s.** found link below for \"re-run jobs\" but it fails with the same error messages even after fixing the `master` branch content... maybe it's running on the code in _this_ branch?\r\n\r\nAnyway will wait for your usage suggestions before proceeding & more than likely we will need to merge this PR for it to be completely useful... so I'm ready to give it a go 🤠",
+  "length": 362,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1358#pullrequestreview-6302711585"
+}
+{
+  "created_at": "2026-12-14T10:10:10Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1358#pullrequestreview-6328451947"
+}
+{
+  "created_at": "2026-12-11T08:05:29Z",
+  "login": "perturbing",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1362#pullrequestreview-6295136095"
+}
+{
+  "created_at": "2026-12-11T13:34:52Z",
+  "login": "Crypto2099",
+  "body": "",
+  "length": 0,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1362#pullrequestreview-6299543223"
+}
+{
+  "created_at": "2026-12-14T15:45:26Z",
+  "login": "rphair",
+  "body": "thanks @lukas-aumayr @andrewevag @solegga @fergiemiller-iohk — this seems an excellent introduction to the problem & solution space and I think it stands ready to confirm as a CPS candidate, pending the usual specialist review & questions about the scope being matched to a range of potential solutions:\r\n* We won't have a CIP meeting for a little more than 3 weeks now (https://hackmd.io/@cip-editors/150): in which we would first discuss assigning a CPS number for this.\r\n* So please in the meantime tag some third party specialist reviewers who you know would be familiar with this problem & have perhaps thought about solutions: e.g. @Crypto2099 @colll78 @fallen-icarus @yHSJ @Quantumplation\r\n* I'm also tagging @lehins (for Ledger) and @ch1bo @perturbing (for Consensus) early, due to the current solution constraint _No changes to consensus or ledger rules_ (e.g. in case the \"best\" solutions might not be accomplished without these).\r\n\r\nSince the title is currently long & narrative (more so than other CIP/CPS titles) I've tentatively retitled the PR by the succinct [first heading of the _Problem_ section](https://github.com/lukas-aumayr/CIPs/blob/c80176c0fb4407c780189cde204832198b299a5d/CPS-XXXX/README.md#contracts-cannot-keep-secrets) which I believe wraps the whole problem more concisely (the following headings in that sections describe consequences, not additional problems).\r\n* I'll open up a review point below for any further discussion & we'll confirm / revisit this question at the CIP meeting; generally the author has license for the title of their choice without a strong consensus otherwise.\r\n\r\nThe only other editorial / formatting recommendation I would make would be to change your [current References section](https://github.com/lukas-aumayr/CIPs/blob/c80176c0fb4407c780189cde204832198b299a5d/CPS-XXXX/README.md#references) into GitHub footnotes.\r\n* You're almost there already with using text `[terms]` as footnote references: which GitHub Markdown natively supports... you'd just have to change the square bracketed content in both places to a slightly different syntax: https://docsalot.dev/blog/markdown-footnotes\r\n* As you've seen in other hypertext papers & CIPs, this would have the great advantage to providing forward & backward links to this long list of references without readers losing their place in the document.\r\n\r\nA note of approval: submitting this with headings in proper outline form (subheadings clearly broken out, rather than inline headings) provides an easily digestible & navigable content outline for the document. ⭐",
+  "length": 2574,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#pullrequestreview-6333961122"
 }

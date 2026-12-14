@@ -9613,16 +9613,16 @@
 {
   "created_at": "2026-09-16T09:44:54Z",
   "login": "will-break-it",
-  "body": "This CPS describes a gap in how Cardano participants exchange time-sensitive messages off chain: stake pool incident alerts, pool announcements, governance updates and dApp notifications. Existing channels carry them, but no common standard combines publisher authentication against Cardano identities, integrity, and quantified resistance to targeted suppression.\r\n\r\nIt sets out four use cases and six goals, including resistance to targeted peer selection and practical per-node cost. Its open questions cover adversarial participation, delivery targets, topic populations, small topics, participation costs, and behaviour during a chain halt or fork. A proposed solution follows as a separate CIP pull request.\r\n\r\nThe statement comes out of a research workstream on trustworthy message dissemination for Cardano, including an analysis of SecureCyclon under a silent adversary and a use-case survey with population estimates to validate with operators. Both are linked from the References section.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cps-offchain-message-dissemination/CPS-%3F%3F%3F%3F) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cps/README.md))\r\n",
-  "length": 1223,
+  "body": "This CPS describes a gap in how Cardano participants exchange time-sensitive messages off chain: stake pool incident alerts, pool announcements, governance updates and dApp notifications. Existing channels carry them, but no common standard combines publisher authentication against Cardano identities, integrity, and quantified resistance to targeted suppression.\r\n\r\nIt sets out four use cases and six goals, including resistance to targeted peer selection and practical per-node cost. Its open questions cover adversarial participation, delivery targets, topic populations, small topics, participation costs, and behaviour during a chain halt or fork. A proposed solution follows as a separate CIP pull request.\r\n\r\nThe statement comes out of a research workstream on trustworthy message dissemination for Cardano, including an analysis of SecureCyclon under a silent adversary and a use-case survey with population estimates to validate with operators. Both are linked from the References section.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cps-offchain-message-dissemination/CPS-0038) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cps/README.md))\r\n",
+  "length": 1215,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1270#issue-5472853140",
   "pr_number": 1270
 }
 {
   "created_at": "2026-09-16T09:48:32Z",
   "login": "will-break-it",
-  "body": "This CIP proposes a topic-based publish/subscribe protocol that runs alongside Cardano, as a solution to the problem statement in #1270.\r\n\r\nPubSub nodes register on chain and lock a refundable deposit. For each dissemination epoch, a protocol period distinct from a Cardano ledger epoch, public randomness determines which pairs of registered nodes may connect, and each node privately selects peers from that eligible set. The resulting links carry signed messages in both directions; sequence numbers and temporary caches support gap detection and recovery. Message content stays off chain.\r\n\r\nThe selected design combines a verifiable eligibility rule with a per-node admission limit. The Rationale separates measured evidence from model predictions, and the companion `design-comparison.md` sets out the five dissemination designs analysed before that choice, with the measurements the numbers rest on. The beacon, deployment parameters and several interoperability rules remain open; Path to Active lists what activation requires.\r\n\r\nFeedback especially welcome on:\r\n\r\n- the relationship to CIP-0137, which Path to Active records as unresolved and wants input from its authors on;\r\n- the deployment parameter profile (bucket count, pick count and serving cap) and the small-topic case, where populations of tens fall outside the current analysis.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cip-pubsub-dissemination/CIP-pubsub-dissemination) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/README.md)) · [Design comparison](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/design-comparison.md)\r\n",
-  "length": 1678,
+  "body": "This CIP proposes a topic-based publish/subscribe protocol that runs alongside Cardano, as a solution to the problem statement in #1270.\r\n\r\nPubSub nodes register on chain and lock a refundable deposit. For each dissemination epoch, a protocol period distinct from a Cardano ledger epoch, public randomness determines which pairs of registered nodes may connect, and each node privately selects peers from that eligible set. The resulting links carry signed messages in both directions; sequence numbers and temporary caches support gap detection and recovery. Message content stays off chain.\r\n\r\nThe selected design combines a verifiable eligibility rule with a per-node admission limit. The Rationale separates measured evidence from model predictions, and the companion `design-comparison.md` sets out the five dissemination designs analysed before that choice, with the measurements the numbers rest on. The beacon, deployment parameters and several interoperability rules remain open; Path to Active lists what activation requires.\r\n\r\nFeedback especially welcome on:\r\n\r\n- the relationship to CIP-0137, which Path to Active records as unresolved and wants input from its authors on;\r\n- the deployment parameter profile (bucket count, pick count and serving cap) and the small-topic case, where populations of tens fall outside the current analysis.\r\n\r\n[Rendered from this branch](https://github.com/cardano-scaling/CIPs/tree/cip-pubsub-dissemination/CIP-0201) ([upstream version](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/README.md)) · [Design comparison](https://github.com/input-output-hk/pubsub/blob/main/docs/cip/design-comparison.md)\r\n",
+  "length": 1662,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1271#issue-5472891403",
   "pr_number": 1271
 }
@@ -10044,8 +10044,8 @@
 {
   "created_at": "2026-11-19T16:33:04Z",
   "login": "keyan-m",
-  "body": "A Plutus contract may want to release funds only after a specific CIP-1694 governance action takes effect. [The current workaround](https://github.com/anastasia-labs/aiken-design-patterns/pull/31) infers enactment from a Plutus cost-model change and trusts a multisig to set proposal lifetimes.\r\n\r\nThis CIP proposes an optional `required_enactments` transaction-body field, modeled on required signers. For a transaction marked valid, the ledger checks each listed action ID in phase 1. Scripts can read those IDs in `TxInfo` and act on them in the same transaction. The ledger would retain enacted IDs from activation onward, so contracts could still use them after later actions enact.\r\n\r\nWe'd welcome feedback from Ledger and Plutus reviewers on whether `TxInfo` should also expose the original proposal for each ID and, if so, how best to authenticate its contents.\r\n\r\n---\r\n\r\n[Rendered proposal](https://github.com/keyan-m/CIPs/blob/script-governance/CIP-0212/README.md)",
-  "length": 974,
+  "body": "A Plutus contract may want to release funds when a CIP-1694 action enacts or refund contributors if it expires or is pruned. Both paths should wait while the action is pending. The [current workaround](https://github.com/anastasia-labs/aiken-design-patterns/pull/31) infers enactment from a cost-model change.\r\n\r\nThis CIP proposes `required_governance_outcomes` on top-level and sub-transaction bodies. Starting at activation, the ledger permanently records each concluded non-information action as `true` if enacted or `false` otherwise. Phase 1 checks each declaration for both values of `is_valid`. Scripts using the new Plutus ledger language can read their own body’s declarations in `TxInfo`.\r\n\r\nWe’d welcome feedback on whether to seed the map with existing proposal roots, allow requirements in sub-transactions, and expose authenticated proposal contents to scripts.\r\n\r\n[Rendered proposal](https://github.com/keyan-m/CIPs/blob/script-governance/CIP-0212/README.md) · [Ten-year node overhead estimate](https://github.com/keyan-m/CIPs/blob/script-governance/CIP-0212/node-overhead.md)",
+  "length": 1091,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1326#issue-6494289572",
   "pr_number": 1326
 }
@@ -10155,8 +10155,8 @@
 {
   "created_at": "2026-11-28T05:39:08Z",
   "login": "quantova-inc",
-  "body": "This CIP answers CPS-0030 on the consensus side. It specifies a post quantum leaf for the key evolving signature that secures Cardano block production. The MMM sum composition the chain already runs is agnostic to its leaf signature, so the Ed25519 leaf is replaced with ML-DSA-44 under FIPS 204 with no change to the tree.\r\n\r\nI give a working reference that is a faithful mirror of the cardano-base sum composition. With an Ed25519 leaf it reproduces the exact Sum6 figure of 448 bytes and verifies, which anchors it to the real construction. With an ML-DSA-44 leaf the Sum6 signature measures 5364 bytes, verifies across all 64 periods, and refuses a wrong period and a tampered header. Verification is about 50 microseconds, the same order as today.\r\n\r\nThe one consequence is header size. An ML-DSA-44 header is about 6 kilobytes. Guardrail MBHS-01 caps the header at 5000 bytes and MBHS-03 requires room for the largest valid header, so this leaf needs maxBlockHeaderSize raised to about 7000 and MBHS-01 lifted to match. That is a bounded parameter and guardrail change in the normal governance process. It does not touch the block body limit, the transaction limit, the slot schedule, or the tree.\r\n\r\nThe in node change is consensus critical and its adoption needs a hardfork through the standard process, which belongs to the ledger and consensus maintainers. This CIP fixes the leaf scheme, the encoding and the verification semantics against FIPS 204 so the work has a precise target with vectors. The reference and the conformance vectors are in a Quantova repository and linked here rather than merged as code. I offer to maintain the vectors and support conformance.\r\n\r\n([rendered proposal + test vectors](https://github.com/quantova-inc/CIPs/tree/cip-kes-mldsa-block-production/CIP-kes-mldsa))\r\n",
-  "length": 1808,
+  "body": "This CIP answers CPS-0030 on the consensus side. It specifies a post quantum leaf for the key evolving signature that secures Cardano block production. The MMM sum composition the chain already runs is agnostic to its leaf signature, so the Ed25519 leaf is replaced with ML-DSA-44 under FIPS 204 with no change to the tree.\n\nI give a working reference that is a faithful mirror of the cardano-base sum composition. With an Ed25519 leaf it reproduces the exact Sum6 figure of 448 bytes and verifies, which anchors it to the real construction. With an ML-DSA-44 leaf the Sum6 signature measures 5364 bytes, verifies across all 64 periods, and refuses a wrong period and a tampered header. Verification is about 50 microseconds, the same order as today.\n\nThe one consequence is header size. An ML-DSA-44 header is about 6 kilobytes. Guardrail MBHS-01 caps the header at 5000 bytes and MBHS-03 requires room for the largest valid header, so this leaf needs maxBlockHeaderSize raised to about 7000 and MBHS-01 lifted to match. That is a bounded parameter and guardrail change in the normal governance process. It does not touch the block body limit, the transaction limit, the slot schedule, or the tree.\n\nThe in node change is consensus critical and its adoption needs a hardfork through the standard process, which belongs to the ledger and consensus maintainers. This CIP fixes the leaf scheme, the encoding and the verification semantics against FIPS 204 so the work has a precise target with vectors. The reference and the conformance vectors are in a Quantova repository and linked here rather than merged as code. I offer to maintain the vectors and support conformance.\n\n([rendered proposal + test vectors](https://github.com/quantova-inc/CIPs/tree/cip-kes-mldsa-block-production/CIP-0213))",
+  "length": 1793,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issue-6659859047",
   "pr_number": 1341
 }
@@ -10170,8 +10170,164 @@
 {
   "created_at": "2026-12-02T12:49:39Z",
   "login": "Drop-Table-Users",
-  "body": "This CIP defines how to hash and sign typed, structured data on Cardano, adapting Ethereum's EIP-712 to Cardano. \n\nToday, CIP-8/CIP-30 signData signs opaque bytes, so users often approve payloads they can't read. Validators can't easily check those signatures either. With this standard, a dApp sends a typed message (named structs with Cardano-specific types such as addresses, policy IDs, UTxO references and lovelace amounts). The wallet can display it field by field and signs it with a plain Ed25519 signature over a fixed 81-byte message. \n\nEvery signature is bound to a domain that names the network (mainnet, preprod, preview) and can name the verifying script, an address, a minting policy, or a specific protocol instance through a UTxO anchor. A signature for one dApp, network or instance therefore can't be replayed against another. \n\nAll hashing uses Plutus serialiseData and Blake2b-256, so a Plutus validator can rebuild the message with builtins and verify the signature with a single verifyEd25519Signature call. \n\nThe CIP specifies the type system, encoding rules, JSON format and schema, a CIP-30 wallet extension, and security considerations, and ships test vectors with a dependency-free reference generator.",
-  "length": 1230,
+  "body": "This CIP defines how to hash and sign typed, structured data on Cardano, adapting Ethereum's EIP-712 to Cardano. \r\n\r\nToday, CIP-8/CIP-30 signData signs opaque bytes, so users often approve payloads they can't read. Validators can't easily check those signatures either. With this standard, a dApp sends a typed message (named structs with Cardano-specific types such as addresses, policy IDs, UTxO references and lovelace amounts). The wallet can display it field by field and signs it with a plain Ed25519 signature over a fixed 81-byte message. \r\n\r\nEvery signature is bound to a domain that names the network (mainnet, preprod, preview) and can name the verifying script, an address, a minting policy, or a specific protocol instance through a UTxO anchor. A signature for one dApp, network or instance therefore can't be replayed against another. \r\n\r\nAll hashing uses Plutus serialiseData and Blake2b-256, so a Plutus validator can rebuild the message with builtins and verify the signature with a single verifyEd25519Signature call. \r\n\r\nThe CIP specifies the type system, encoding rules, JSON format and schema, a CIP-30 wallet extension, and security considerations, and ships test vectors with a dependency-free reference generator.\r\n\r\n([directory with rendered proposal & test vectors](https://github.com/Drop-Table-Users/CIPs/tree/master/CIP-0214))",
+  "length": 1356,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1343#issue-6745129879",
   "pr_number": 1343
+}
+{
+  "created_at": "2026-12-04T12:33:20Z",
+  "login": "willjgould",
+  "body": "Here, we introduce a solution designed, prototyped and explored in depth by @nhenin, originally proposed by community members (credited in the CIP body) to improve the minUTxO situation.\n\nThis solution moves minUTxO out of the output and into a separate deposit, as an option alongside today's minimum-ADA outputs.\n\nIts primary benefits are streamlined token-only use cases and separation of concerns, from the perspective of application ADA (output value) and backing ADA (minUTxO).\n\nIt's intended to be combined with the formula change CIP https://github.com/cardano-foundation/CIPs/pull/1328.\n\nWorking branch: [CIP-????/README.md](https://github.com/willjgould/CIPs/blob/utxo-deposit/CIP-%3F%3F%3F%3F/README.md)",
+  "length": 714,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#issue-6792140909",
+  "pr_number": 1344
+}
+{
+  "created_at": "2026-12-04T21:33:52Z",
+  "login": "bosconfts",
+  "body": "I'm building an open-source Expo / React Native starter kit for Cardano mobile dApps, funded by the Ambassador Impact Pot: https://github.com/bosconfts/cardano-expo-starter\n\nIt uses WalletConnect first. The transport layer is pluggable so that a CIP-0186 adapter can follow, and I found one conflict while reading the spec for it:\n\n- *Callback contract* and *Callback host binding* allow `redirect` to be a custom scheme based on the dApp's bundle ID.\n- *Source-app identity binding* requires the wallet to fetch `assetlinks.json` or `apple-app-site-association` from `https://<redirect-host>/`, and to return `-13 SourceAppUnverified` if that fails.\n\nA custom-scheme redirect has no web host to fetch from, so it seems it would always be rejected. This matters for starter kits, where developers usually have no domain yet.\n\nWhich is intended?\n\n1. Custom-scheme redirects are not allowed, and the first two sections should say so.\n2. They are allowed in some cases, such as testnets, with a different identity check.\n\nI can open a PR with the wording once that's clear.\n",
+  "length": 1071,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1345#issue-6801805209"
+}
+{
+  "created_at": "2026-12-07T04:33:46Z",
+  "login": "adamrusch",
+  "body": "Draft CIP, proposed as a solution to CPS-0027 (Approaches to post-quantum signatures).\n\nIt specifies how Cardano introduces quantum-resistant credentials and moves governance and staking onto them, in three stages: Availability, the Governance Cutover and the Stake Cutover. Migration of payment credentials is voluntary under this CIP. It does not choose the post-quantum algorithms, does not specify quantum-resistant block production, and does not itself authorize any hard fork.\n\nIt is the first of three related drafts. The other two, Legacy Signature Retirement and Unclaimed Property for Unrecovered Legacy Value, are separate pull requests so that each can be judged on its own. This one can be accepted and implemented without them.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/post-quantum-credential-migration/CIP-post-quantum-migration/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1347 (Legacy Signature Retirement), #1348 (Unclaimed Property for Unrecovered Legacy Value)",
+  "length": 1154,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issue-6838189676",
+  "pr_number": 1346
+}
+{
+  "created_at": "2026-12-07T04:33:48Z",
+  "login": "adamrusch",
+  "body": "Draft CIP, a companion to the Post-Quantum Credential Migration draft and proposed as a solution to CPS-0027.\n\nIt specifies how the ledger retires Ed25519 once governance decides it is too risky to keep. It adds a Retirement Countdown of at least one year and an Emergency Rekey, both set by security-relevant protocol parameters. In the rekeyed state, unmigrated value stays in place and can be moved only by an owner who proves knowledge of the wallet's seed phrase with a quantum-resistant zero-knowledge proof. It does not choose the recovery proof system, does not set a date for retirement, and does not itself authorize any hard fork.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/legacy-signature-retirement/CIP-legacy-signature-retirement/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1346 (Post-Quantum Credential Migration), #1348 (Unclaimed Property for Unrecovered Legacy Value)",
+  "length": 1059,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1347#issue-6838190061",
+  "pr_number": 1347
+}
+{
+  "created_at": "2026-12-07T04:33:50Z",
+  "login": "adamrusch",
+  "body": "Draft CIP, a companion to the Legacy Signature Retirement draft.\n\nIt specifies a rule that a future hard fork may adopt for legacy value that is never recovered. During a period fixed and announced in advance, storage rent reduces the remaining legacy value linearly, and owners can still recover what is left. At the close, what has not been recovered returns to the reserves over five years. The period cannot begin sooner than five years after legacy signatures are retired. This CIP does not activate the rule and does not authorize any hard fork.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/unclaimed-property/CIP-unclaimed-property/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1346 (Post-Quantum Credential Migration), #1347 (Legacy Signature Retirement)",
+  "length": 931,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1348#issue-6838190485",
+  "pr_number": 1348
+}
+{
+  "created_at": "2026-12-07T17:02:25Z",
+  "login": "fergiemiller-iohk",
+  "body": "This CPS sets out a gap in Cardano governance: there is no reliable, privacy-preserving way to establish that a participant is a unique human. As a result, person-based voting mechanisms are open to Sybil attacks, and identity-dependent functions (proposer reputation, distinguishing humans from agents) lack a verifiable basis. It does not prescribe a solution, and takes no position on whether Cardano should move away from stake-weighted voting.\r\n\r\nRelated: CPS-0020 (governance incentives) and CPS-0033 (DRep voting power concentration), which this CPS is coordinated with but distinct from; and CIP-0179 (surveys and polls), which a solution would likely extend.\r\n\r\nAn earlier draft was reviewed by the Cardano Foundation, whose feedback is reflected here.\r\n\r\nAuthors: IO Research and UC Berkeley.\r\n\r\n([rendered proposal](https://github.com/fergiemiller-iohk/CIPs/blob/cps-proof-of-personhood/CPS-XXXX/README.md))",
+  "length": 918,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1349#issue-6851610356",
+  "pr_number": 1349
+}
+{
+  "created_at": "2026-12-08T18:34:28Z",
+  "login": "bosconfts",
+  "body": "Closes #1345.\n\nAs discussed in #1345, this PR makes the `redirect` rules consistent with *Source-app identity binding*, and fixes the examples.\n\n### Spec changes (CIP-0186/README.md)\n\n- **Callback contract / Callback host binding:** `redirect` is either\n  - an `https://` URL on the `dapp-info-json.url` host (a native app with a Universal Link / App Link, or a web dApp with no claim file), or\n  - a custom scheme `<reverse-DNS bundle ID>://`, on `cardano:preprod` / `cardano:preview` only. On `cardano:mainnet` it is rejected with `-13`. For a custom scheme, the scheme takes the place of the host in the binding rules.\n- **Source-app identity binding:** the wallet puts each request in one of three classes before rendering the signing screen:\n  1. *Verified app*: the claim file names the app. Same behaviour as before.\n  2. *Web dApp*: the host has no AASA / `assetlinks.json`. No `-13`. The wallet shows the host name and never shows a bundle ID or `dapp-info-json.name` as verified. This matches what wallets already do for Aegis from the browser (Gero, Eternl), as @realdecimalist described.\n  3. *Unverified testnet app*: a custom scheme on a testnet. The wallet shows an \"unverified app\" warning.\n\n  `-13` stays for (a) Android, when `assetlinks.json` exists but does not list the calling package or certificate, and (b) a custom scheme on mainnet.\n- **Rationale:** one paragraph on why claim-less hosts and testnet custom schemes are allowed.\n- **Appendix A:** updated the meaning of `-13`.\n\n### Examples and test vectors\n\n- The flow diagram used `redirect=aegis://cb`, which is not a reverse-DNS bundle ID. It now uses `https://aegis.example/cb`.\n- The bundle ID appeared as both `com.fluxpointstudios.aegis` and `studios.fluxpoint.aegis`. It is now `com.fluxpointstudios.aegis` everywhere.\n- `error_010`: an iOS host with no AASA is now a valid web dApp, so this vector now tests the Android case where the calling package is not listed.\n- New vectors: `error_013_custom_scheme_mainnet`, `identity_001_web_dapp_no_claim_file`, `identity_002_custom_scheme_testnet`. `verify.ts` treats the new `source_identity` category as shape-only, like `error_response`.\n- `error_002`: the vector sent the `-4` envelope to `evil.example`. The spec says it MUST go to the `connect`-time redirect, so the vector now uses `aegis.example`.\n- `tests/README.md`: the vector counts are now 61 vectors, 35 of them negative. The old count of 57 was already one short.\n\n`npx tsx verify.ts` → 61/61 passed.\n\ncc @rphair @Ryun1 @realdecimalist\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "length": 2594,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1350#issue-6878254238",
+  "pr_number": 1350
+}
+{
+  "created_at": "2026-12-08T21:25:21Z",
+  "login": "GS1973",
+  "body": "GeroWallet v2.8.0 (released 2026-11-26) prepares and submits a CIP-0204 answer transaction itself: it builds the label 1695 record in the wallet (credential [0, stake key hash], choices per the Conway encoding) and signs with the stake key, per PR Gero-Labs/gerowallet#1627. This marks the third Acceptance Criterion as met. The \"three independent tally implementations\" criterion remains open, so the CIP stays Proposed.",
+  "length": 421,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1351#issue-6881441883",
+  "pr_number": 1351
+}
+{
+  "created_at": "2026-12-09T11:10:01Z",
+  "login": "rphair",
+  "body": "New documents merged:\n* https://github.com/cardano-foundation/CIPs/pull/1270\n* https://github.com/cardano-foundation/CIPs/pull/1271\n* https://github.com/cardano-foundation/CIPs/pull/1278\n* https://github.com/cardano-foundation/CIPs/pull/1300",
+  "length": 241,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1352#issue-6893850530",
+  "pr_number": 1352
+}
+{
+  "created_at": "2026-12-09T17:43:21Z",
+  "login": "coot",
+  "body": "- **CIP-0137 | Correct the NodeToNodeV_2 message exchange**\n- **CIP-0137 | Document NodeToNodeV_3**\n",
+  "length": 100,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1353#issue-6902003629",
+  "pr_number": 1353
+}
+{
+  "created_at": "2026-12-09T18:56:14Z",
+  "login": "ajgara",
+  "body": "This CPS describes a gap for application DAOs on Cardano: they cannot base enforceable voting on governance-token holdings at a historical snapshot, so on-chain enforcement today relies on deposits or locks. It sets out use cases, goals and open questions without prescribing a solution.\r\n\r\nAuthors: Agustín Garassino and Tomás Grosso (Eryx), Paolo Penna (IOG).\r\n\r\n([rendered document](https://github.com/ajgara/CIPs/blob/cps-dao-historical-voting-weight/CPS-%3F%3F%3F%3F/README.md))",
+  "length": 483,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#issue-6903395851",
+  "pr_number": 1354
+}
+{
+  "created_at": "2026-12-10T09:08:29Z",
+  "login": "quantova-inc",
+  "body": "This clears the build outage reported in cardano-foundation/cf-cip-frontend#79.\n\nThe maths in CIP 0201 is correct and KaTeX renders it on its own. The problem is markdown. Two display blocks opened with content on the same line as the `$$` and then ran over more than one line. remark math never closes that shape, the stray `$$` falls into KaTeX, KaTeX throws Can't use function '$' in math mode, and the build takes that as fatal so the stream stops after the first one and CIP 0205 and CIP 0206 never get built.\n\nThe fix moves the `$$` fences onto their own lines for both blocks. No maths changed and GitHub still renders both the same way.\n\nThe two blocks are the serving cap sizing recipe and the capped effort pair in the rationale.\n\nI ran both through remark math with rehype katex before and after. Before, both error and render nothing. After, both render as one display block and parsing carries on to the end of the file.\n",
+  "length": 934,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1355#issue-6916385013",
+  "pr_number": 1355
+}
+{
+  "created_at": "2026-12-10T13:08:50Z",
+  "login": "Crypto2099",
+  "body": "This change makes the display math check follow the fence rules cips.cardano.org parses with, so it catches the fence shapes that break a page on the site, not only the one that broke CIP-0201.\n\nThe site renders CIP and CPS Markdown with remark-math, whose display blocks follow micromark-extension-math: a block closes only on a line holding nothing but `$$`, and an unclosed block runs to the end of the page.\n\nThe check now flags:\n\n- text after an opening `$$`, which the site drops from the formula\n- a closing `$$` that shares its line with content\n- a closing fence with fewer `$` than the one that opened the block\n- a block that never closes\n\nIt skips fenced code blocks and covers every Markdown file under a CIP or CPS folder, annexes included. The workflow checks the files a pull request adds or changes, so a broken file elsewhere on master does not fail an unrelated pull request.\n\nAgainst remark-math 6.0.0 and rehype-katex 7.0.1, the check matches the site's result for each shape above. Across master it flags only CIP-0058 lines 102 and 116, which the site renders as an empty formula and a KaTeX error.\n",
+  "length": 1122,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1356#issue-6920930098",
+  "pr_number": 1356
+}
+{
+  "created_at": "2026-12-10T13:10:07Z",
+  "login": "Crypto2099",
+  "body": "This change fixes two pieces of markup that GitHub renders but cips.cardano.org does not.\n\nCIP-0058 opens two display math blocks with the formula on the same line as `$$`. The site's math parser, remark-math, discards text after an opening `$$`, so the first formula renders empty and the second loses its first line, leaving an unbalanced `\\right` that KaTeX reports as an error. Each `$$` now sits on its own line, with the math unchanged.\n\nCIP-0205 opens an HTML comment with `<!--` alone on its line. remark-comment 1.0.0, which the site uses to strip comments, throws `TypeError: chunks[startIndex].slice is not a function` on that shape, so the page fails to compile. The comment's first line now starts on the `<!--` line, and the comment stays hidden on both GitHub and the site. Neither CIP-0205 nor CIP-0206 has appeared on the site since CIP-0205 merged on 2026-12-08 (see cardano-foundation/cf-cip-frontend#79).\n\nBoth files compile cleanly with the package versions pinned in the site's lockfile, and both pass the display math check as updated in #1356.\n",
+  "length": 1068,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1357#issue-6920955317",
+  "pr_number": 1357
+}
+{
+  "created_at": "2026-12-10T16:30:52Z",
+  "login": "Crypto2099",
+  "body": "This change adds tests for every script in `.github/scripts/`, a workflow to run them, and validator fixes they exposed.\n\nThe 318 tests cover each documented rule with a passing case and failing cases that each break one rule. Deleting any of 112 rules fails at least one test.\n\nThe workflow runs when the scripts, schemas, templates, validation docs, CIP-0001 or CIP-9999 change. It runs the suite, validates every merged CIP and CPS, and checks display math in every file, failing on errors. Process or template changes without a validator change get a warning.\n\nValidator changes:\n\n- HTML comments, hidden on GitHub and cips.cardano.org, are ignored when reading headings\n- the Copyright section must name CC-BY-4.0 or Apache-2.0 as a whole token in its visible text (CC-BY-4.0-NC does not name CC-BY-4.0), and the header `License` must be one it names, for CPSs too\n- a CPS optional section after Copyright fails\n- the CIP-0203 registry's LF check detects CRLF and lone CR\n\nCIP-0121, CPS-0017 and CPS-0030 fail the license match because each header names a different license from its Copyright section's visible text, so the audit job fails on all three. CIP-0121 passed before only through an unused link reference definition.\n",
+  "length": 1232,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1358#issue-6925237597",
+  "pr_number": 1358
+}
+{
+  "created_at": "2026-12-10T16:32:39Z",
+  "login": "Crypto2099",
+  "body": "CIP-0121's header declares `License: CC-BY-4.0`, but its Copyright section reads \"This CIP is licensed under the [Apache-2.0][Apache-2.0] license.\" Both lines date from the original merge in #624, so the document names two different licenses and a reader cannot tell which one applies.\n\nThe file also defines an unused `[CC-BY-4.0]` link reference after the Copyright sentence. It renders nothing, but the CIP validator matched the header license against the raw section text, so it accepted the document.\n\n#1358 makes the validators check the header `License` against the visible text of the Copyright section. CIP-0121 fails that check, so the full-repository audit in #1358 fails until this is resolved.\n\nOnce the authors confirm which license applies, the fix is a one-line change to either the header or the Copyright sentence.\n\n@kozross, could you confirm which license CIP-0121 is under? Ilia Rodionov and Jeff Cheah are also listed as authors.\n",
+  "length": 952,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1359#issue-6925274896"
+}
+{
+  "created_at": "2026-12-10T16:32:42Z",
+  "login": "Crypto2099",
+  "body": "CPS-0017's header declares `License: Apache-2.0`, but its Copyright section reads \"This CPS is licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode).\" Both lines date from the original merge in #922, so the document names two different licenses and a reader cannot tell which one applies.\n\n#1358 adds a license check to the CPS validator: the header `License` must be among the licenses the Copyright section names, as CIPs already require. CPS-0017 fails that check, so the full-repository audit in #1358 fails until this is resolved.\n\nOnce the authors confirm which license applies, the fix is a one-line change to either the header or the Copyright sentence.\n\nThe header's `Discussions` entry is also wrong. \"Original PR\" points to #1065, which is CIP-0161's pull request; CPS-0017's own pull request is #922. The entry was added in #1128 and can be corrected in the same change.\n\n@bwbush, could you confirm which license CPS-0017 is under? Arnaud Bailly and Hans Lahe are also listed as authors.\n",
+  "length": 1028,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1360#issue-6925275767"
+}
+{
+  "created_at": "2026-12-10T16:32:45Z",
+  "login": "Crypto2099",
+  "body": "CPS-0030's header declares `License: CC-BY-4.0`, but its Copyright section reads \"This CPS is licensed under [Apache-2.0](http://www.apache.org/licenses/LICENSE-2.0).\" Both lines date from the original merge in #1175, so the document names two different licenses and a reader cannot tell which one applies.\n\n#1358 adds a license check to the CPS validator: the header `License` must be among the licenses the Copyright section names, as CIPs already require. CPS-0030 fails that check, so the full-repository audit in #1358 fails until this is resolved.\n\nOnce the authors confirm which license applies, the fix is a one-line change to either the header or the Copyright sentence.\n\n@hjeljeli32 @perturbing, could you confirm which license CPS-0030 is under? Gamze Kilic and Damien Robissout are also listed as authors.\n",
+  "length": 818,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1361#issue-6925276717"
+}
+{
+  "created_at": "2026-12-11T07:57:23Z",
+  "login": "rphair",
+  "body": "Containing PR for corrections from these 3 issues:\n* https://github.com/cardano-foundation/CIPs/issues/1359\n* https://github.com/cardano-foundation/CIPs/issues/1360\n* https://github.com/cardano-foundation/CIPs/issues/1361\n\nThis can be merged as soon as:\n* confirming license choice from each CIP author, via the issues that are still open;\n* adding each update here, in the interest of passing the validation introduced with https://github.com/cardano-foundation/CIPs/pull/1358.",
+  "length": 478,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1362#issue-6939883492",
+  "pr_number": 1362
+}
+{
+  "created_at": "2026-12-14T14:59:25Z",
+  "login": "lukas-aumayr",
+  "body": "This CPS describes a gap: Cardano contracts can verify signatures but cannot produce them, so control of native BTC, treasury assets held on other chains or Web2 credentials today relies on an off-chain custodian, federation or fixed committee. It sets out use cases, goals and open questions without prescribing a solution.\n\nAuthors: Lukas Aumayr, Andreas Evangelatos, Aggelos Kiayias and Fergie Miller.\n\n([rendered document](https://github.com/lukas-aumayr/CIPs/blob/cps-contract-held-keys/CPS-XXXX/README.md))\n\nRelated CIPs: [CIP-0049](https://cips.cardano.org/cip/CIP-0049), [CIP-1694](https://cips.cardano.org/cip/CIP-1694)",
+  "length": 628,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issue-7003731587",
+  "pr_number": 1363
 }
