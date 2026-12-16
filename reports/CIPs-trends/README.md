@@ -12,7 +12,7 @@ curl -s \
   sort | termgraph --no-readable --format '{:.0f}'
 ```
 What this does, line by line:
-* The `curl` command fetches the up-to-date review summary last posted in the `CIPs` repository.
+* The `curl` command fetches the up-to-date review summary last collected from the `CIPs` repository.
 * The first `awk` line passes through the latest 36 full months — three years representing Cardano's latest market & development cycle — printing only the UTC date/time and review size.
 * The `sed` strips out the day, hours, minutes & seconds from the UTC time string: so only the ISO year & month remain.
 * The second `awk` aggregates all individual review contributions for that month.
@@ -60,4 +60,4 @@ As of mid-December 2026:
 2026-11: ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ 362427
 ```
 
-**Note, for verification**: These totals can be cross-checked with [each monthly report](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-monthly) but please keep in mind a `termgraph` limitation: it stores integers as floating point numbers; so for large data sets like these, the totals will suffer some accumulated roundoff error.
+**Note, for verification**: These totals can be cross-checked with [each monthly report](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-monthly) but please keep in mind that editing of PR/issue postings & review comments since these reports were generated will cause slight fluctuations in the review size.
