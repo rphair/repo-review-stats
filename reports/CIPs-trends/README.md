@@ -20,7 +20,7 @@ What this does, line by line:
 
 ### Current result
 
-As of mid-December 2026:
+Relative CIP repository review volume as of mid-December 2026:
 ```text
 2023-12: ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ 144525
 2024-01: ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ 144534
