@@ -71583,7 +71583,7 @@
 {
   "created_at": "2026-11-20T05:47:31Z",
   "login": "Crypto2099",
-  "body": "I thought it was specified earlier that the UTxO/value should be \"locked\" when responding to an intent? If the intent is fillable but the LC does not intend to engage with it then it is a DDoS per the above paragraphs. But there's nothing to stop me from \"trying\" to send 1_000_000 ADA to Alive even though I don't have any ADA in my account and forcing the SP to do those lookups.",
+  "body": "I thought it was specified earlier that the UTxO/value should be \"locked\" when responding to an intent? If the intent is fillable but the LC does not intend to engage with it then it is a DDoS per the above paragraphs. But there's nothing to stop me from \"trying\" to send 1_000_000 ADA to Alice even though I don't have any ADA in my account and forcing the SP to do those lookups.",
   "length": 381,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4638959533"
 }
@@ -71646,8 +71646,8 @@
 {
   "created_at": "2026-11-20T07:52:33Z",
   "login": "rphair",
-  "body": "@Crypto2099 unless indeed it's a typo, this means \"if and only if\" = https://www.mathwords.com/i/iff.htm\r\n\r\nMaybe @polinavino needs spelling out if others are likely to read this as a mistake?  Or perhaps writing it as a logical expression?",
-  "length": 240,
+  "body": "@Crypto2099 unless indeed it's a typo, this means \"if and only if\" = https://www.mathwords.com/i/iff.htm\r\n\r\nMaybe @polinavino it needs spelling out if others are likely to read this as a mistake?  Or perhaps writing it as a logical expression?",
+  "length": 243,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4639857042"
 }
 {
@@ -74176,4 +74176,851 @@
   "body": "```suggestion\nTitle: Contracts cannot keep secrets\n```\nFor your consideration if not confirmation... BTW the use of the term `Cardano` in CIPs & CPSs is always considered redundant & editors have always dropped this term (unless we didn't notice it, which happened a bit early on).",
   "length": 281,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#discussion_r4915674313"
+}
+{
+  "created_at": "2026-12-15T13:18:56Z",
+  "login": "fallen-icarus",
+  "body": "> ... and often requires of many protocol users.\n\nDo you mean \"and often requires *migration* of many protocol users.\"?\n\nEverything else looks good to me.",
+  "length": 154,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#discussion_r4930018346"
+}
+{
+  "created_at": "2026-12-15T13:20:50Z",
+  "login": "ch1bo",
+  "body": "Yeah thanks. Lost the \"interaction\" there :)",
+  "length": 44,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#discussion_r4930044329"
+}
+{
+  "created_at": "2026-12-16T05:05:47Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nEvery key-based signature that controls value or governance on Cardano today relies on Ed25519, which a sufficiently capable quantum computer, or a classical cryptanalytic advance against the discrete logarithm problem, would break. This CIP specifies how Cardano introduces quantum-resistant credentials and moves governance and staking onto them.\n```",
+  "length": 366,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4941067072"
+}
+{
+  "created_at": "2026-12-16T05:24:51Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThe algorithms must be named in a companion CIP and should be activated or retired by CIP-1694 governance. The procedure has three stages, each triggered by a governance action. \n1. At `Availability`, a hard fork makes quantum-resistant credentials available for Constitutional Committee members, DReps and stake pool governance votes, and for payment and stake credentials. A holder can also attach a quantum-resistant key to an existing address or credential, so that neither value nor identity has to move. \n2. At the `Governance Cutover`, a second hard fork makes those credentials mandatory for governance, and legacy addresses stop receiving funds. \n3. At the `Stake Cutover`, stake credentials that have not migrated leave the stake distribution. They can no longer delegate to a stake pool or a DRep and they earn no further rewards, although their reward accounts can still be withdrawn from.\n```",
+  "length": 919,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4941211995"
+}
+{
+  "created_at": "2026-12-16T10:12:52Z",
+  "login": "ch1bo",
+  "body": "Should: amend this sentence and merge with the newly added one",
+  "length": 62,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1370#discussion_r4944098826"
+}
+{
+  "created_at": "2026-12-16T13:31:38Z",
+  "login": "Crypto2099",
+  "body": "I would note here that this is likely to change after the Dijkstra-era Hard Fork when rewards account enhancements will allow for micropayment deposits to/from the stake credentials so we are likely to see a large increase in the usage of these credentials and so they should be analyzed at the same level as payment credentials are today.",
+  "length": 339,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946652236"
+}
+{
+  "created_at": "2026-12-16T13:34:47Z",
+  "login": "Crypto2099",
+  "body": "> would increase these two fields to 3,732 bytes\n\nEach or combined?",
+  "length": 67,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946693256"
+}
+{
+  "created_at": "2026-12-16T13:38:28Z",
+  "login": "Crypto2099",
+  "body": "I don't think any non-Q-day solution can be considered complete unless there is a method for operators and delegators to migrate or signal readiness for PQ w/o destroying existing delegations.",
+  "length": 192,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946742048"
+}
+{
+  "created_at": "2026-12-16T13:40:45Z",
+  "login": "Crypto2099",
+  "body": "This is pretty novel and interesting. I suppose the largest impact would be to any nodes that prune history, they would need to keep at least the past 90 days to ensure that they've seen every in-use `opcert` at least once in the recent ledger.",
+  "length": 244,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946771723"
+}
+{
+  "created_at": "2026-12-16T13:48:47Z",
+  "login": "Crypto2099",
+  "body": "Ideally*\n\nRelying on optimistic caching introduces its own risks... Should opcerts only be cached by reviewing the past 90 days of headers at every boot so that the cache is always in memory? What happens if a pool still sends the full `auth` package in every header they create?\n\nJust Devil's advocate thoughts here, more rhetorical than anything unless the author's already have good ideas :)",
+  "length": 394,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946880056"
+}
+{
+  "created_at": "2026-12-16T13:54:03Z",
+  "login": "Crypto2099",
+  "body": "Why maintain a permanent map rather than a one-time change of delegation that is enacted at the next epoch boundary/snapshot? i.e. pool1abc123 **becomes** pool1xyz987 with no change for delegators and the only functional difference for the operator is now signing with the PQ sig instead of the ecc key?",
+  "length": 303,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946953906"
+}
+{
+  "created_at": "2026-12-16T13:55:12Z",
+  "login": "Crypto2099",
+  "body": "Probably worth noting that, whether intentional or not, this does open the door to \"selling\" stake pools and transferring them securely between parties, potentially without delegator awareness.",
+  "length": 193,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4946969818"
+}
+{
+  "created_at": "2026-12-16T13:58:42Z",
+  "login": "Crypto2099",
+  "body": "This seems critical given that we don't really know how secure these current \"PQ\" schemes are and building towards greater future agility should be a major goal of these complex migration efforts.",
+  "length": 196,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4947023940"
+}
+{
+  "created_at": "2026-12-16T14:34:43Z",
+  "login": "Crypto2099",
+  "body": "> This could suit KES because each period key has a short lifetime and is expected to sign relatively few blocks.\n\nThink this needs a bit more expansion given that a large, pledge-saturated pool does create quite a few blocks and we must consider the health of the network under adversarial or diminished staking participation scenarios. At what number of signatures **might** these keys become fragile?",
+  "length": 403,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4947556402"
+}
+{
+  "created_at": "2026-12-16T14:39:42Z",
+  "login": "Crypto2099",
+  "body": "Love this",
+  "length": 9,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4947631171"
+}
+{
+  "created_at": "2026-12-16T14:41:58Z",
+  "login": "Crypto2099",
+  "body": "Is Ouroboros Tachys (cc: @kevinhammond) a potential to consider here which would further save block header space at the cost of public leadership schedules?",
+  "length": 156,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4947666756"
+}
+{
+  "created_at": "2026-12-16T14:58:51Z",
+  "login": "Crypto2099",
+  "body": "Same suggestion here, provide the migration step but change the active delegations at the next epoch boundary to the new DRep identifier based on the new key. This prevents DReps/SPOs from needing to fully re-register and pay a new deposit and amass their delegation again and prevents the ledger from needing to maintain a permanently growing cross-reference table.\n\nAny new delegation would be pointed to the new DRep identity and a redelegation by an existing wallet would presumably lookup the new value of the DRep.\n\nAgain, any migration path introduced here potentially allows the transfer of voting power by the DRep to a different, third party entity which is a security consideration worth exploring and being aware of.",
+  "length": 728,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4947944547"
+}
+{
+  "created_at": "2026-12-16T15:54:35Z",
+  "login": "Crypto2099",
+  "body": "Would it be better to keep the upgrade path within the context of the existing update/registration certificate specifically for existing Plutus v3 scripts that act as DReps today could also have a migration path?",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4948845338"
+}
+{
+  "created_at": "2026-12-16T16:23:01Z",
+  "login": "Crypto2099",
+  "body": "> Legacy Signature Retirement\n\nAdd link here",
+  "length": 44,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949281495"
+}
+{
+  "created_at": "2026-12-16T16:24:17Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nTwo companion CIPs carry details this CIP depends on. [Post-quantum migration: technical foundations and transition mechanisms][CIP-PR-1371] (hereafter #1371) sets out measured capacity costs, candidate constructions for operational certificates, KES and VRF, and checkpoints of chain history. [CIP-0175][CIP-0175] carries pool changes: the hot credential for SPO votes and rotation of a pool's cold credential. This CIP specifies the ledger credential rules and refers to them for the rest. It does not choose the post-quantum algorithms, does not specify quantum-resistant block production, and does not itself authorize any hard fork.\n```",
+  "length": 655,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949300182"
+}
+{
+  "created_at": "2026-12-16T16:26:35Z",
+  "login": "Crypto2099",
+  "body": "> three things\n\nSurely this sentence doesn't fully encapsulate all of the areas that Ed25519 keys are currently used to secure facets of Cardano and we can come up with a better term than `things`",
+  "length": 196,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949333749"
+}
+{
+  "created_at": "2026-12-16T16:28:12Z",
+  "login": "Crypto2099",
+  "body": "> Legacy Signature Retirement proposal\n\nAdd link please",
+  "length": 55,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949358459"
+}
+{
+  "created_at": "2026-12-16T16:28:28Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n### Companion CIPs\n```",
+  "length": 36,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949362230"
+}
+{
+  "created_at": "2026-12-16T16:31:38Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThis CIP proposes the post-quantum governance credential work and timelines, and refers to two companion CIPs for detail it does not repeat:\n```",
+  "length": 158,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949411243"
+}
+{
+  "created_at": "2026-12-16T16:35:49Z",
+  "login": "Crypto2099",
+  "body": "Suggest avoiding citing specific, numbered sections of #1371 or any other draft CIPs that may shift independently of this CIP and make the two documents disagree",
+  "length": 161,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949474592"
+}
+{
+  "created_at": "2026-12-16T16:48:44Z",
+  "login": "Crypto2099",
+  "body": "All **registered** stake keys are already on chain but this does not necessarily mean that the ada is delegated, other situations where a stake key may have been included as a required signer to a transaction could also expose keys that otherwise have not \"transacted\" themselves.",
+  "length": 280,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4949674013"
+}
+{
+  "created_at": "2026-12-16T17:11:47Z",
+  "login": "fallen-icarus",
+  "body": "For both PoolIDs and DRepIDs, you are trying to preserve their delegations because a \"widespread redelegation is ... both a practical and a security concern\" yet the solution for staking credentials is to migrate and redelegate. Isn't that contradictory? This CIP is forcing a mass redelegation event anyway because of how payment and staking credential migrations are handled.\n\nTo be clear, I like the credential update mechanisms for pools and dreps. Why not extend it to payment and staking credentials too? If we are being serious about crypto agility, shouldn't *all* credentials be migratable in place? Having a mass migration event every time we need to update the cryptography would be a terrible UX.",
+  "length": 708,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4950005440"
+}
+{
+  "created_at": "2026-12-16T17:59:53Z",
+  "login": "Crypto2099",
+  "body": "What is the `domain-separation tag` in this context and what function is it serving? Is the proposed format acceptable and useful for easier short-term hardening such as switching from Ed25519 to Ed448 or similar \"classic schemes\" in the near term?",
+  "length": 248,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4950687553"
+}
+{
+  "created_at": "2026-12-16T18:02:45Z",
+  "login": "Crypto2099",
+  "body": "Is there a security consideration to requiring larger deposits for users who \"register\" a larger or more complex credential for things like staking/dreps? As far as I understood it, these deposits were a hedge/protection against a resource exhaustion attack against the network, is there a threat as we move towards larger witnesses and more complex validation that the deposits may also need to increase?",
+  "length": 405,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4950724130"
+}
+{
+  "created_at": "2026-12-16T18:44:48Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\n**After PQ Enabled.** This CIP has no further stage. Legacy payment keys can spend, and legacy stake keys can delegate and withdraw, for as long as Ed25519 remains non-retired for those roles. The retirement CIP specifies what follows.\n```",
+  "length": 253,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951302109"
+}
+{
+  "created_at": "2026-12-16T18:50:36Z",
+  "login": "Crypto2099",
+  "body": "I'm going to comment here similar to my comments in #1371 that I believe that any migration should be performed with the existing registration/update certificates so that existing script-based DReps that would not necessarily have the logic to handle a new certificate. Also, I believe a delegated or migrated credential should be changed in the ledger during a snapshot. This could follow an n+x period similar to a stake pool changing its parameters so that there is time for delegators to be aware that their DRep has made a change and be \"warned\" by wallets and other software that they may need to review their delegation. Following a migration at epoch _x_ the new identifier should be used going forward.",
+  "length": 711,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951385442"
+}
+{
+  "created_at": "2026-12-16T19:05:55Z",
+  "login": "Crypto2099",
+  "body": "As above, is it easier to migrate the credential itself after a PQ credential is registered for an existing DRep or constantly keep this tail attaching back to an ID that is eventually tied to a retired key type?",
+  "length": 212,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951586693"
+}
+{
+  "created_at": "2026-12-16T19:07:21Z",
+  "login": "Crypto2099",
+  "body": "I believe the current constitutional committee shape only uses the blake2b-224 key hash, how can the DReps + SPOs validate that the hashes in an `update_committee` action are actually PQ at a time when those become required?",
+  "length": 224,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951605321"
+}
+{
+  "created_at": "2026-12-16T19:14:11Z",
+  "login": "Crypto2099",
+  "body": "This section seems to have drifted away from where it was intended...",
+  "length": 69,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951696654"
+}
+{
+  "created_at": "2026-12-16T19:15:37Z",
+  "login": "Crypto2099",
+  "body": "Why do we demand that a user stake key must create + re-register + move balance to the new credential but SPOs and DReps are given \"smooth\" upgrade paths?",
+  "length": 154,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951719082"
+}
+{
+  "created_at": "2026-12-16T19:17:15Z",
+  "login": "Crypto2099",
+  "body": "Add some examples here?",
+  "length": 23,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951742335"
+}
+{
+  "created_at": "2026-12-16T19:33:58Z",
+  "login": "Crypto2099",
+  "body": "What is the point of a retirement status if you can still use these keys even after-the-fact? I would lean towards full-stop after the retirement point. This is what `deprecated` exists for. Non-migrated credentials should be considered and treated by the ledger the same as `retirement` for their relevant certificates.",
+  "length": 320,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951975557"
+}
+{
+  "created_at": "2026-12-16T19:34:50Z",
+  "login": "Crypto2099",
+  "body": "Same as above. If a key type or algorithm becomes retired, anyone who did not migrate in time should be treated as `retired`.",
+  "length": 125,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4951987891"
+}
+{
+  "created_at": "2026-12-16T19:36:12Z",
+  "login": "Crypto2099",
+  "body": "See previous two comments. Otherwise this CIP should define an `expired` status for algorithms even if behavior under that status is declared to be defined by a separate CIP.",
+  "length": 174,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952005995"
+}
+{
+  "created_at": "2026-12-16T19:37:58Z",
+  "login": "Crypto2099",
+  "body": "On-chain evidence SHOULD indicate that a governance role meets or exceeds the highest threshold applicable to that credential prior to being `retired`.",
+  "length": 151,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952029993"
+}
+{
+  "created_at": "2026-12-16T19:42:35Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nHard forks are also sequential. Tying enforcement to a protocol-version bump would entangle it with every unrelated feature in the same release, and force a choice between delaying both or shipping both. A security-group parameter avoids that: the hard fork ships the code and the parameter turns it on, role by role, when the evidence calls for it. The same parameter later retires a classic or quantum-resistant algorithm that turns out to be weak, once a hard fork has added its replacement. #1371 proposes the same pattern for KES (section 2.2.5).\n```",
+  "length": 569,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952092447"
+}
+{
+  "created_at": "2026-12-16T19:46:24Z",
+  "login": "Crypto2099",
+  "body": "In what world does it make sense that a governance actor, using a key compromised by AI-assistance, weakened cryptography, or quantum computing threats should be \"paused\" rather than retired? ",
+  "length": 192,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952148888"
+}
+{
+  "created_at": "2026-12-16T19:52:16Z",
+  "login": "Crypto2099",
+  "body": "This line seems to suggest that an entity could move backwards from a delegated PQ algorithm to classic Ed25519, not sure that was the intent here.",
+  "length": 147,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952232222"
+}
+{
+  "created_at": "2026-12-16T19:55:34Z",
+  "login": "Crypto2099",
+  "body": "There seem to be two divergent things at play here.\n\n1. The Constitution and its guardrails should be amended to handle the social guardrails related to marking a supported algorithm as `expired`\n2. The behavior of the ledger in terms of enforcement when a particular algorithm or role is ratified as `expired.",
+  "length": 310,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952276805"
+}
+{
+  "created_at": "2026-12-16T19:56:50Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\nThis CIP takes from both. The credential stays a 28-byte key hash, so nothing that handles credentials changes: certificates, native scripts, required signers, Plutus signatories and governance voters all accept PQ (and hybrid as defined via #1371) key hashes as they are. The address carries the scheme as a tag, so later rules can act on existing value by scheme, readiness can be measured before value moves or algorithms are expired, and retirement behavior such as stopping payments to legacy addresses can be embedded at the ledger level. The ledger checks the tag against the witness at spend time, so a tag cannot misrepresent the scheme without locking its own output. The cost is a new address type, which ecosystem tooling must parse and support.\n```",
+  "length": 775,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952293422"
+}
+{
+  "created_at": "2026-12-16T20:01:57Z",
+  "login": "Crypto2099",
+  "body": "I find this to be a gap that this CIP should address prior to mandating that we must introduce a `retired` status in the ledger for any given algorithm.",
+  "length": 152,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952363701"
+}
+{
+  "created_at": "2026-12-16T20:05:56Z",
+  "login": "Crypto2099",
+  "body": "Think there was supposed to be a link or some other indicator here that \"Why existing identities move through existing certificates\" has a mid-sentence capital letter.",
+  "length": 167,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952417462"
+}
+{
+  "created_at": "2026-12-16T20:10:12Z",
+  "login": "Crypto2099",
+  "body": "As mentioned in other comments, I believe it is wrong to \"keep the same ID\" for pools and DReps that rotate keys. The reason here is that, whether intentional or not, these various migration avenues open a door to \"selling your pool\" or \"selling your powerful DRep\" to a different actor while continuing to appear as the same. I believe that rotation should trigger a wait period (n+1, n+3) to become active, at which point existing delegators may be migrated but this should not be seen or treated differently than a stake pool operator changing their margin from 0% to 100%. I believe that when new credentials become responsible for the behavior of an actor, it should be those credentials that are identified on ledger and new or updated delegations to that entity should use the new identifier.",
+  "length": 799,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952472246"
+}
+{
+  "created_at": "2026-12-16T20:19:25Z",
+  "login": "Crypto2099",
+  "body": "As mentioned above, I would suggest this more as a Constitutional guardrail rather than a CIP-defined condition but something like \"A given role should have demonstrated adoption by greater than or equal to the amount of the highest applicable threshold for which its votes are tabulated prior to being marked as `expired`\".",
+  "length": 324,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952604159"
+}
+{
+  "created_at": "2026-12-16T20:26:18Z",
+  "login": "Crypto2099",
+  "body": "I think there is a race condition here where both an unrelated governance action (Treasury Withdrawal maybe) happens at the same time as a `retirement` pparam action. Maybe to simplify it I would say that the voting calculation goes into effect at the next epoch boundary after an algorithm is marked `retired`. Ergo, after the algorithm becomes `retired` no previously cast votes are included for the purpose of future governance action calculations.",
+  "length": 451,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952698874"
+}
+{
+  "created_at": "2026-12-16T20:27:08Z",
+  "login": "Crypto2099",
+  "body": "This seems more likely a social construct rather than something a CIP should define. Completely changing the CC over to post quantum might take a week or two and a governance action, while SPO and DReps will likely take substantially longer",
+  "length": 240,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4952711090"
+}
+{
+  "created_at": "2026-12-17T02:53:03Z",
+  "login": "polinavino",
+  "body": "sorry for the delay in response (I was on PTO for a while) and thank you for the feedback!\r\n\r\nSPs here is not meant to be SPOs. While it would make more sense for a block-producing node to be an SP, anyone can register as an SP for nested txs batching. ",
+  "length": 253,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4956551437"
+}
+{
+  "created_at": "2026-12-17T03:12:38Z",
+  "login": "polinavino",
+  "body": "> because they are running no indexer or consulting no third-party service to read their account balance and can't be bothered to figure out either their account or utxo balance from that service?\r\n\r\nexactly - the reasoning is :\r\n- this *is* the third-party service. the idea is that if a client wants to use a 3rd party service to find out how much money they have, the reason is likely that they want to use it to build a tx (if that's not it, there are probably other 3rd party services around that just answer queries, ideally also monetizable)\r\n- the reason the client might not know about their own wallet may be say, if they're running a node on their computer and make a transaction , maybe they want to use their phone to transact that doesnt follow the node. Or maybe they received payment or a smart contract state deposit update, so they need a 3rd party to look this up. \r\n\r\nReally, any usecase where a user would query a chain follower and then build a tx is one we are targeting here in one shot.",
+  "length": 1011,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4956695627"
+}
+{
+  "created_at": "2026-12-17T03:47:17Z",
+  "login": "polinavino",
+  "body": "\"Finding a service\" talks about how to act when you don't have an up-to-date registry. Your least-chain-knowledge option is to use an old copy of the registry. The idea is that you would be able to obtain one active SPs address somehow - maybe they are available off-chain somewhere (even if outdated), or included in the LC software you are using at the time of downloading",
+  "length": 374,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4956955172"
+}
+{
+  "created_at": "2026-12-17T04:02:37Z",
+  "login": "polinavino",
+  "body": "This is a question about all LCs. There is no way to verify chain time unless you are following the chain. The target LC user should not be doing anything time-sensitive without a somewhat reliable access to chain time. One option is to set a max interval length, and get responses from multiple SPs, making it more likely that most of them will approx. agree on your txs validity interval start time (and therefore also end time).",
+  "length": 431,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4957076664"
+}
+{
+  "created_at": "2026-12-17T04:03:21Z",
+  "login": "polinavino",
+  "body": "Yes it should be (ill check the CIP to align with this)",
+  "length": 55,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4957081778"
+}
+{
+  "created_at": "2026-12-17T04:07:21Z",
+  "login": "polinavino",
+  "body": "It makes sense to add the requirement that whatever signatures are on the intent must be sufficient to satisfy the multi-sig script",
+  "length": 131,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4957109791"
+}
+{
+  "created_at": "2026-12-17T08:21:31Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Post-quantum technical migration roadmap\r\n```\r\nThe title as suggested is a bit too long, though that's fine if it carries necessary detail to scope the CIP.  I'm proposing shortening it for these reasons:\r\n* `initial technical roadmap` is the first descriptive phrase in the Abstract: unconsciously already offered as a complete & concise title... though the term `initial` will no longer be true as this document evolves and we would expect that this document will remain read & relevant for years.\r\n* The terms `migration` and `transition mechanisms` are mutually redundant.\r\n* In general `migration` and `roadmap` would also be redundant for a specification document — but the additional term \"roadmap\" will inspire confidence & contribution and we will certainly need that on this issue... and the title seems succinct enough even with both these terms.\r\n\r\nI'm retitling the PR in accordance with this suggestion to help confirm or further modify it through review interaction & hopefully reconfirm at the next CIP meeting.\r\n\r\nAlso note that this is considered a string without the double-quotes and likely will be more appropriately parsed this way.",
+  "length": 1176,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959215128"
+}
+{
+  "created_at": "2026-12-17T08:27:02Z",
+  "login": "berewt",
+  "body": "It is, but as documented in the Tachys proposal itself (and discussed in its original PR), the security model considered in Tachys is highly different. Tachys would need its own security assessment in the L1 context (with the current topology) and strong security recommendations for the SPOs.",
+  "length": 293,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959269889"
+}
+{
+  "created_at": "2026-12-17T08:28:16Z",
+  "login": "rphair",
+  "body": "We don't need a TOC on any CIP or CPS anymore and in fact it's become a liability: one of our greatest maintenance difficulties & sources of broken links.  We aren't stripping them from existing CIPs but have been removing them in updates (with author consent) and are trying to prohibit them in new documents:\r\n1. Markdown display on GitHub automatically generates a heading outline & all main downstream sources (particularly `cips.cardano.org`) also generate an outline in the sidebar.\r\n2. The manually generated TOC links & even the text heading consistency has proven unmaintainable when constructed / updated by hand & remain a liability even when LLMs maintain them in the short term... since nothing can guarantee the same generation environment, and AI tools cannot update the headings in a way that keeps the naturally generated link anchors the same.",
+  "length": 861,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959282497"
+}
+{
+  "created_at": "2026-12-17T08:29:16Z",
+  "login": "rphair",
+  "body": "Thank you for using Mermaid: especially to keep these images mutable & therefore able to keep up with content changes in this review cycle _and_ for the updates that will certainly be needed for this subject matter. 🧜‍♀️🙏",
+  "length": 221,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959292357"
+}
+{
+  "created_at": "2026-12-17T08:31:57Z",
+  "login": "rphair",
+  "body": "```suggestion\n##### Scheme and parameters\n\n| Scheme and parameters | Family / signing state | NIST category | Public key (bytes) | Signature (bytes) | **Total bytes** | Sign / verify (ms) | Standardization |\n```\nThis table would be well served by an externally usable link because its figures would be commonly cited in discussion of PQ feasibility.\n",
+  "length": 350,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959319496"
+}
+{
+  "created_at": "2026-12-17T08:33:12Z",
+  "login": "rphair",
+  "body": "... however, this table & the one after it are close enough to their heading links that those links can be used to refer to the table itself.  (Like the previous point, this is a judgement call & the author's license is always accepted here.)",
+  "length": 242,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959332022"
+}
+{
+  "created_at": "2026-12-17T08:42:33Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n- [ ] The migration approaches and their assumptions have been reviewed by\r\n  relevant cryptography, consensus and ledger researchers and engineers,\r\n  with input from ecosystem participants.\r\n- [*] Major concerns raised during initial CIP review have been addressed.\r\n  Those that remain open are documented, with an explanation of how they\r\n  affect the migration plan and what further work or decisions are needed\r\n  to resolve them.\r\n- [*] There is broad agreement among reviewers that the CIP provides a sound\r\n  technical basis for further research, component specifications and\r\n  migration planning.\r\n```\r\nMaking these items into tick-boxes seems important because they will likely be accomplished at different times & not necessarily in this order.  Having an easily observable state will provide clarity to observers, developers, and governance efforts without their having to refer elsewhere in the document (or external links to a completion \"timeline\" or \"roadmap\").\r\n* I would further propose that we wouldn't merge this until the last item is ticked: especially since this is a general requirement we impose on all CIPs (and all CPSs, in creating a basis for such CIPs).\r\n* I do also think we would accomplish the second item prior to merge: since it will involve — as with any CIP — documentation in the CIP itself of known issues that come up during review.  (It will help to clarify this as \"initial review\" since this material should be constantly reviewed even after it is merged.)\r\n* However I would leave the first item unticked because a good portion of expert review will come after this CIP is officially merged _and_ we would expect all of these approaches to be constantly re-visited, re-analysed & improved upon. 🤓\r\n\r\nIf agreed, that might imply these items should be reversed in order... so the last- or least-achieved items will also be last on the list.",
+  "length": 1899,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959428436"
+}
+{
+  "created_at": "2026-12-17T08:49:17Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n- [] 1. Gather technical and community feedback and refine this baseline.\r\n- [] 2. Resolve the open research questions needed for each component's\r\n   migration.\r\n- [] 3. Develop focused component CIPs with detailed specifications and security\r\n   arguments against quantum adversaries for the proposed changes.\r\n- [] 4. Implement, integrate and test the specified solutions, including security\r\n   and readiness reviews.\r\n- [] 5. Agree transition timelines based on emerging threats, technical readiness and migration needs, with activation and retirement approved through governance.\r\n- [] 6. Deploy approved changes in mainnet software and coordinate adoption across the ecosystem.\r\n- [] 7. Communicate and support the PQ transition among affected participants,\r\n   and monitor adoption to inform classical retirement.\r\n```\r\n... (continuing from last point) I would make a similar argument that these should also be tick-boxes because we cannot guarantee that all of these items will be fully achieved in order & earlier items won't need to be reiterated after the achievement of later ones.\r\n* I do think the numbering is helpful to emphasise the goal that these steps are sequential (and acceptable because these items aren't headings)... though if there is a possibility of recursion then maybe the numbers could/should be dropped.\r\n\r\nUnfortunately GitHub still has its long-standing problem with not rendering tickboxes properly on ordered lists ([as per Google AI](https://www.google.com/search?q=has+github+fixed+markdown+incompatibility+checkboxes+ordered+list+not+rendering+browser)) and so the numbers would still need to be provided manually.",
+  "length": 1670,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959500543"
+}
+{
+  "created_at": "2026-12-17T08:55:07Z",
+  "login": "rphair",
+  "body": "Again I agree with @Crypto2099's https://github.com/cardano-foundation/CIPs/pull/1371#pullrequestreview-6372182825 that the _intimately_ associated assets (benchmarks, roadmap) from https://github.com/input-output-hk/cardano-pq-explorations) should be included & reviewable with the content here: so we can ensure they are in sync with each other & confirmed in peer review; with the following guidelines:\r\n* Editors have always recommended separating implementation code from CIPs... generally necessary to avoid unmaintainable CIPs which diverge from an evolving implementation with constant updates that editors could never keep up with.\r\n* Consequently if you have e.g. a \"roadmap\" that is still in constant flux, please consider separating it into\r\n  * a higher-level, long-term stable roadmap = to include here;\r\n  * more of a project-management, highly detailed, frequently updated roadmap = linked as an external reference to your repo.\r\n\r\nIncluding a greater detail of practical material here — particular recommendations & instructions, though maybe not dates, current events & social references — would also help confirm CIP scope & make it look/feel less like a CPS.\r\n* This may still be an option if further review determines that the scope is broad enough to only produce practical implementations in other documents.\r\n* Personally I think this is currently fine as a CIP and wouldn't press for a change to CPS format unless declared universally beneficial... if any productive interest we can open this up as a separate review thread.",
+  "length": 1549,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4959563588"
+}
+{
+  "created_at": "2026-12-17T09:37:52Z",
+  "login": "rphair",
+  "body": "@adamrusch to continue @Crypto2099's suggestion please identify that section heading (one that's not likely to change) and then you can use an anchored link to that document section.",
+  "length": 182,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4960052028"
+}
+{
+  "created_at": "2026-12-17T09:42:28Z",
+  "login": "rphair",
+  "body": "@Crypto2099 perhaps in the event that the \"compromise\" is prematurely or erroneously announced... so that doesn't produce irrevocable consequences to the governance process?  And would that possibility not be used as an attack against a governance competitor?",
+  "length": 259,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4960109071"
+}
+{
+  "created_at": "2026-12-17T10:52:43Z",
+  "login": "adamrusch",
+  "body": "I will make a note to change to links to section headers throughout. Since you've also asked the #1371 authors to remove their numbered headings, I'll add the links once those headings are settled.",
+  "length": 197,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4960985648"
+}
+{
+  "created_at": "2026-12-17T12:04:40Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nDiscussions:\r\n    - Original PR: https://github.com/cardano-foundation/CIPs/pull/1140\r\n    - CIP-0151 PR: https://github.com/cardano-foundation/CIPs/pull/999\r\n    - Update for Post-Quantum readiness: https://github.com/cardano-foundation/CIPs/pull/1373\r\n```\r\nIt is much more standard operating procedure to identify an update this way.  The migration path outlined in #1346 is not an actual dependency of this CIP... since it would still be fully implemented even without the PQ migration component: and possible it might develop this way (cc @lehins).\r\n* Generally since `this` PR is the one that updates the CIP content, `this` PR would always appear here.\r\n* If this were to be considered a CIP-0175 _extension_ providing PQ capabilities, existing precedent would be for this to be its own CIP: for which #1346 _would_ be a dependency.\r\n\r\nIn any case, this will therefore be the most critical review question for this update — both now & in any future CIP meeting — and we should continue to discuss it in this thread (cc @Crypto2099)... with my apologies (and in hope of correction) if I've misunderstood your intent.",
+  "length": 1136,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4961835215"
+}
+{
+  "created_at": "2026-12-17T12:07:51Z",
+  "login": "rphair",
+  "body": "I think the association is conveyed here properly except (if not clarified in the review point above) could you please explain how it can be both a \"companion\" CIP (implying at the same level) _and_ be \"underneath\" it (implying a dependency)?  In any case, can we choose some language that works without difficulty for general readers?",
+  "length": 335,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4961873793"
+}
+{
+  "created_at": "2026-12-17T13:24:48Z",
+  "login": "Crypto2099",
+  "body": "Gotcha, makes sense from the perspective of a third-party service operating on behalf of an unknown client in that case!",
+  "length": 120,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4962822285"
+}
+{
+  "created_at": "2026-12-17T13:35:33Z",
+  "login": "Crypto2099",
+  "body": "```suggestion\r\nThis CIP is also a companion CIP to the Post-Quantum Credential\r\nMigration CIP ([CIP PR #1346][pq-migration]). For post-quantum readiness it lets a hot\r\ncredential be of any signature algorithm the ledger accepts for the pool hot\r\nrole, and lets a pool rotate its cold credential while keeping its Pool ID.\r\nAs an optional extension, it proposes a pool update certificate that changes\r\nonly the pool parameters it names.\r\n```\r\n\r\nOriginal language generated a parent-child relationship between the two which I commented on #1346 was an incorrect framing, particularly because this CIP already existed (as evidenced by its substantially lower CIP number). So I think the `underneath` here missed the migration towards identifying them as companions rather than the hierarchical layout.",
+  "length": 798,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4962958980"
+}
+{
+  "created_at": "2026-12-17T14:07:52Z",
+  "login": "polinavino",
+  "body": "Typo, in this case! ",
+  "length": 20,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4963403471"
+}
+{
+  "created_at": "2026-12-17T14:59:22Z",
+  "login": "pgrange",
+  "body": "I've merged both lines to make a more cohesive sentence.",
+  "length": 56,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1370#discussion_r4964140482"
+}
+{
+  "created_at": "2026-12-17T17:43:27Z",
+  "login": "dkaidalov",
+  "body": "Thanks for raising this, it's an important discussion!\r\n\r\nI think pool/DRep keys and user payment/staking keys have different trade-offs, which is why we treated them differently.\r\n\r\nFor pools, changing the cold key currently means creating a new pool ID. Delegations would stay with the old pool, so the operator would need to ask people to redelegate. Many might not even notice, having delegated once and\r\nforgotten about it. And if too much stake left with inactive pools, it could hurt block production and consensus security. So preserving pool identity is very important because it removes this external dependency: the operator can change keys without requiring everyone else to act. And the ledger already maintains pool registrations, so there is a\r\nnatural place for this binding. The same applies to DReps.\r\n\r\nThe situation is a bit differnt for payment and staking credentials. In that case, users control the whole migration flow themselves, without depending on other participants taking action. They can move funds to a new address and, at the same time, register a new stake credential and delegate to the same pool and DRep. I imagine a wallet could automate most of this as one user action. There is no need to coordinate with the pool or DRep.\r\n\r\nYou're right that users would still need to re-establish their delegation when they migrate their credentials. But migration of pools and users are now independent.\r\n\r\nWe could perhaps preserve the user's stake identity and decouple it from the underlying key. But IMO the benefit is less clear here. The user would still need to submit a transaction each time they change the key, and the ledger would need to track which key currently controls that identity. One potential benefit I see is that this would keep reward accounts intact and let users change their staking key without moving funds. But I'm just not sure these benefits justify the added ledger complexity. We tried to keep changes to the consensus and ledger rules minimal.\r\n\r\nFor payment credentials, do you mean keeping the same addresses and UTxOs, but letting a new key control them? I imagine adding it would be a substantial ledger change. In that case, I would rather look at script-based credentials, where you can implement whatever agile authorization logic you want for spending.",
+  "length": 2322,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4966501334"
+}
+{
+  "created_at": "2026-12-17T17:54:46Z",
+  "login": "polinavino",
+  "body": "I envision (a possibly stale copy of) this info being downloaded with the LC software, or available on some website? The key step is that the LC at some point gets an address of some active SP. From that, the SP can fill their request or, if the cant/dont want to, respond with an updated copy of the registry.",
+  "length": 310,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4966650794"
+}
+{
+  "created_at": "2026-12-17T17:55:25Z",
+  "login": "polinavino",
+  "body": "I think this maybe an artefact of some previous changes. ",
+  "length": 57,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4966659884"
+}
+{
+  "created_at": "2026-12-17T18:01:28Z",
+  "login": "polinavino",
+  "body": "I would be happy with that myself, but I didn't want to push for this as the work on the other CIP is well under way @SupernaviX ?",
+  "length": 130,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4966743688"
+}
+{
+  "created_at": "2026-12-17T18:10:23Z",
+  "login": "polinavino",
+  "body": "Yes, the lookups are the wasted work, but no UTxOs are locked. This addition to the Nested Txs service layer doesnt really make the free-lookup problem worse, since there are already cases in which uncompensated lookups occur there.\r\n\r\nOn a related note - in an intent (signed with key X) is filled, and the LC never signs the transaction filling the intent, an SP may potentially refuse to fill any future intents that require X-key's signature  (since intents must be signed by the same keys as they specify in their spend-from clauses)",
+  "length": 538,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4966872417"
+}
+{
+  "created_at": "2026-12-17T18:19:26Z",
+  "login": "polinavino",
+  "body": "An LC doesnt care about collateral collisions, whether it be collateral-collateral vs collateral-input. The exclusivity checks are only for input-input collisions",
+  "length": 162,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1313#discussion_r4966997265"
+}
+{
+  "created_at": "2026-12-17T19:25:56Z",
+  "login": "fallen-icarus",
+  "body": "> But I'm just not sure these benefits justify the added ledger complexity.\r\n\r\nI understand the security concerns around pool IDs and DReps. But has the ledger work actually be scoped out? I don't want us to just assume the ledger work would be complex to separate addresses from keys: yes it would touch a lot of code but that doesn't mean the logic itself would be complex.\r\n\r\nHere is a concrete use case: an [economic web of trust](https://github.com/fallen-icarus/meditations-blog/blob/main/economic-web-of-trust/README.md) where the staking credential (or address) is the user's on-chain identity. There are African lenders and borrowers interested in using it. Forcing them to throw out their identity every time they need to rotate cryptography is not a good UX.\r\n\r\n> For payment credentials, do you mean keeping the same addresses and UTxOs, but letting a new key control them?\r\n\r\nYes.\r\n\r\n> In that case, I would rather look at script-based credentials, where you can implement whatever agile authorization logic you want for spending.\r\n\r\nSo are we just going to tell people \"never use a key only address\"? And what happens if we need to add new cryptography? Can the old scripts start using them too or will they be blocked behind a Plutus/Ledger version? If they must be blocked, that doesn't actually solve the issue.\r\n\r\nThe ideal solution separates \"where funds must be sent\" from \"how the funds can be spent\". Having an address initially named by its starting keys would prevent collisions; and then allowing the address to change the keys after that would enable rotating credentials to new cryptography. It could be per UTxO since the address field is technically attached to a UTxO. I don't see why this is complex from a logic perspective. It's a one-time cost that would simplify a lot going forward.",
+  "length": 1818,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4967857616"
+}
+{
+  "created_at": "2026-12-17T20:37:56Z",
+  "login": "kitounliu",
+  "body": "> Here is a concrete use case: an [economic web of trust](https://github.com/fallen-icarus/meditations-blog/blob/main/economic-web-of-trust/README.md) where the staking credential (or address) is the user's on-chain identity. There are African lenders and borrowers interested in using it. Forcing them to throw out their identity every time they need to rotate cryptography is not a good UX.\r\n\r\ndoes this have to be part of the pq migration? Preserving user identity is not a feature that the existing ledger supports: if a user rotates their key today, after a compromise or just as good practice, they already have to get a new address and stake credential. As @dkaidalov mentioned, we are trying to minimise the amount of changes to the existing ledger to enable the pq migration to be done smoothly and timely, especially given the speed of AI cryptoanalysis. If the feature for preserving user identity is needed, perhaps it should be evaluated and introduced separately.\r\n",
+  "length": 979,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4968816078"
+}
+{
+  "created_at": "2026-12-17T20:49:18Z",
+  "login": "fallen-icarus",
+  "body": "> does this have to be part of the pq migration?\r\n\r\nNo, but I think you are missing my point. I thought the goal was cryptographic agility. This CIP doesn't give agility for payment and staking keys. My concern is that you are prematurely dismissing the idea by **assuming** complexity that may not actually be there. A huge value of type safety is to be able to easily refactor codebase changes like this.\r\n\r\nIf it actually is super complex, then sure. Don't implement it now. But the vibe I got from reading this CIP was that it wasn't seriously explored. It was just assumed it would be complex and dropped from consideration.",
+  "length": 629,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4968957048"
+}
+{
+  "created_at": "2026-12-17T21:00:22Z",
+  "login": "Crypto2099",
+  "body": "Weighing in here, one of the primary reasons that I dislike the concept of tying new keys to existing identifiers has to do with the identity recovery path. The \"path of least resistance\" is to require no check aside from the update certificate within the migration window that Key X would like to migrate to Key Y. Particularly with SPOs, many of whom have existed since the Shelley hard fork, their keys were simply keyfiles derived in a particular moment on their machine and do not have any mnemonic or other recovery mechanism.\r\n\r\nWhy I mention this is that, let's look forward to a point 10+ years from now, when users may have nearly 20 years of on-chain history; if a user at any point uses a new mnemonic or other key generation scheme at any point throughout however many algorithmic sequences we may encounter in that period, it will be impossible for a wallet, application, or perhap even the user to remember or discover the fact that their identifier is stake1blahblahblah tied to a deprecated/retired signing key that happened to exist a decade earlier.\r\n\r\nMy own suggested approach r.e. DReps and SPOs is to advocate that they should receive and begin to behave under their new IDs moving forward from the point of migration and into the future (or the next epoch boundary when the migration is accepted by the ledger and the delegation is moved). This must, by necessity, come with a caveat/note that any downstream or off-chain mechanisms (Mithril, Midnight, CIP-151, etc) would require new registration under the new identity.\r\n\r\nAny applications using some method of \"Proof of History\" here should make their own plans on how to adapt their systems to support the decisions that are right and appropriate for the Cardano ledger rather than the ledger being modified to suit use cases that may receive marginal/nominal adoption in cases.\r\n\r\nHowever, in the idea of \"keeping it simple\" @dkaidalov maybe it's worth considering creating a certificate (at least for stake keys) that could perform that migration so at least there is an on-chain record of the stake/rewards address moving to a new entity rather than simply transferring all of the value of A to B, so anyone replaying the chain history can establish those links. (cc: @adamrusch @disassembler @Cerkoryn)",
+  "length": 2284,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4969097633"
+}
+{
+  "created_at": "2026-12-18T07:17:49Z",
+  "login": "rphair",
+  "body": "```suggestion\r\n### Example: Unwanted Airdrops\r\n```\r\nThere is no logical sequence or order of significance in these examples as far as I can tell: therefore the numbering would only be habitual and serve no practical purpose.  And as per many previous discussions it could only break links whenever items are reordered, added, dropped, etc.",
+  "length": 339,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1374#discussion_r4974162677"
+}
+{
+  "created_at": "2026-12-18T08:23:10Z",
+  "login": "rphair",
+  "body": "```suggestion\n#### Identifiers\n\nEach signature algorithm the ledger can verify has a two-byte identifier. Ed25519 is assigned identifier 0 and Ed448 identifier 1. Identifiers for quantum-resistant algorithms are assigned by the algorithm CIP, which must define for each one its encoding, verification-key and signature sizes, verification procedure, and deterministic derivation from a wallet seed.\n```\n(example, continuing through this whole section) The _Specification_ is the longest & most detailed part of this document, and yet the outline detail created in the smaller _Rationale_ section is far denser, as well as more navigable.\n\nI will stick my neck out again vs. the usual author's license and ask again that these inline headings be broken out into proper subheadings.\n* This may have been avoided for single paragraphs, but even these contain important parts of the spec whose definition & function need to be agreed upon in review & therefore they need to have _incoming links_... which will also be useful if & when the time comes for planning & implementation.\n* Even after adding a single level of headings extracted from the inline boldface terms, we would start to see a more usable part of the outline under _Specification_ and therefore a more usable document.  (You might leave some relatively small or less significant items without them.)\n",
+  "length": 1363,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4974822353"
+}
+{
+  "created_at": "2026-12-18T12:02:12Z",
+  "login": "paweljakubas",
+  "body": "Could we make the node rules explicit: if auth is re-sent after first acceptance, is it accepted/ignored/rejected, and what’s the minimum header/cert-retention window pruned nodes need to safely validate auth=[] across a 90-day KES period?",
+  "length": 239,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977104663"
+}
+{
+  "created_at": "2026-12-18T12:09:59Z",
+  "login": "paweljakubas",
+  "body": "(re slot-indexed XMSS): Pls consider  specifying a normative fail-closed anti-double-sign rule (persisted signed-slot/leaf record across restart/fork/multi-producer), since one-time-key reuse is catastrophic and can’t be reconstructed from chain history",
+  "length": 253,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977185079"
+}
+{
+  "created_at": "2026-12-18T12:11:04Z",
+  "login": "paweljakubas",
+  "body": "(re scheme hidden in witness): Pls consider adding a concrete adoption metric/gate for Step 4 (e.g., witness-scheme counts or an explicit credential kind) so PQ enforcement isn’t triggered on “migrated address” counts that may still be EdDSA-only",
+  "length": 246,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977196499"
+}
+{
+  "created_at": "2026-12-18T12:14:06Z",
+  "login": "paweljakubas",
+  "body": " (re PQ credential hash): new commitments keep Blake2b-224 (28B). Pls consider justifying post-quantum preimage/collision margin for long-lived credentials (and note consistency with pool_id = hash(issuer_vkey) / other 28B IDs), or moving to a 256-bit hash / hash-agility path",
+  "length": 276,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977226691"
+}
+{
+  "created_at": "2026-12-18T12:15:20Z",
+  "login": "paweljakubas",
+  "body": "(hybrid sig): Pls consider specifying normative domain separation and transcript binding (context, scheme_id, vk/commitment, msg) and fail-closed rules for component deprecation/stripping; publish test vectors. Same binding should apply to witness/KES/BindCert signatures.",
+  "length": 272,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977238612"
+}
+{
+  "created_at": "2026-12-18T12:16:38Z",
+  "login": "paweljakubas",
+  "body": "(SLH-DSA bb-6 wit XMSS): bb-6 is non-standard/reduced-budget — pls consider naming the exact params and required security-margin evidence (max signatures per key/period, forgery margin). For XMSS variants, we might require a formal security proof for the slot-indexed composition before protocol acceptance.",
+  "length": 307,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977251468"
+}
+{
+  "created_at": "2026-12-18T12:19:58Z",
+  "login": "paweljakubas",
+  "body": "(parsing & DoS): Pls consider specifying strict, per-scheme_id byte lengths and canonical encodings for verification_key/signature (and `cold_*`); and rejecting non-canonical/oversized payloads at decode + mempool admission. PQ objects are large—uncapped parse/alloc/verify is a DoS surface.",
+  "length": 291,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977285976"
+}
+{
+  "created_at": "2026-12-18T12:21:27Z",
+  "login": "paweljakubas",
+  "body": "(BindCert anti-replay/binding): Pls consider making context + canonical_encode normative (network magic, cert type/version, full field order/CBOR) and signing the exact bytes; and defining binding_counter width, comparison, and rollback behavior. Prevents cross-network replay/signature transplant and ambiguous “latest” bindings.",
+  "length": 330,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977300325"
+}
+{
+  "created_at": "2026-12-18T12:22:38Z",
+  "login": "paweljakubas",
+  "body": "(Step 4 fail-closed):  Pls consider defining activation semantics precisely: hybrid credentials require both components present+valid (EdDSA-only, PQ-only, duplicate, unknown scheme_id = reject) in mempool and ledger; state tx-validity across the activation epoch boundary and how script-hash credentials are classified (so “blocked” can’t be bypassed by wrapper scripts/mempool inconsistency)",
+  "length": 393,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977312231"
+}
+{
+  "created_at": "2026-12-18T12:46:41Z",
+  "login": "paweljakubas",
+  "body": "Thanks — could we make this requirement more explicit? For the private recovery path, please require a zero-knowledge backend, not merely a proof of knowledge/validity-only SNARK. As CIP-0197 (PR #1242 (https://github.com/cardano-foundation/CIPs/pull/1242), branch paweljakubas/post-quantum-hierarchical-deterministic-wallets, especially “Privacy is a soundness requirement”) notes, leaking witness information across transcripts can enable forging a signing proof and reusing an existing derivation certificate; also bind derivation and signing proofs to the same `hkR`.",
+  "length": 571,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r4977554125"
+}
+{
+  "created_at": "2026-12-18T13:27:16Z",
+  "login": "dkaidalov",
+  "body": "This CIP was originally about hot credentials, but now it also proposes cold-key rotation, which is a substantial topic on its own. And this now overlaps with [CIP-1346](https://github.com/cardano-foundation/CIPs/pull/1346), and the two seem to take different approaches. Wouldn't it be better to keep this CIP focused on its original purpose and address cold-key rotation in #1346?\n\nOther than that, IMO it's the most elegant, agile and less disruptive solution to introduce cold-key rotations. I mean to decouple Pool ids from underlying keys and allow those keys to be changed through re-registration. ",
+  "length": 605,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4977995726"
+}
+{
+  "created_at": "2026-12-18T13:55:15Z",
+  "login": "dkaidalov",
+  "body": "`[CPS-0027][CPS-0027] establishes that Cardano script developers have no practical way to verify post-quantum signatures`\nAs mentioned in the next paragraph, there is a practical way to verify at least hash-based signatures in Plutus, so this isn't entirely precise.",
+  "length": 266,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4978323491"
+}
+{
+  "created_at": "2026-12-18T14:25:30Z",
+  "login": "dkaidalov",
+  "body": "Does this need to be an unconditional rule? Retiring both makes sense when requiring quantum resistance, but we might want to retire Ed25519 because of a weakness that doesn't affect Ed448. For example, an advance that reduces the cost of solving ECDLP could make Ed25519 unsafe while leaving Ed448 secure enough. ",
+  "length": 314,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4978673342"
+}
+{
+  "created_at": "2026-12-18T17:57:10Z",
+  "login": "Crypto2099",
+  "body": "I agree that we should be able to deprecate/expire classical algorithms independently if they are shown/believed to be weakened while retaining \"stronger\" algorithms that carry a much lower burden/cost than PQ algos for as long as possible.",
+  "length": 240,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4981269999"
+}
+{
+  "created_at": "2026-12-19T05:07:31Z",
+  "login": "Crypto2099",
+  "body": "Given that the original proposal has been deemed out of scope for Dijkstra I think it's reasonable to wrap both within the scope and context of Euler.",
+  "length": 150,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4986318145"
+}
+{
+  "created_at": "2026-12-19T09:02:32Z",
+  "login": "zliu41",
+  "body": "`O(1)` is a questionable claim since `dropList` is linear, but in any case, with the builtin Value it won't be `O(1)`, since a builtin Value can only be queried via `lookupCoin`.",
+  "length": 178,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/735#discussion_r4987121027"
+}
+{
+  "created_at": "2026-12-19T15:11:17Z",
+  "login": "Cerkoryn",
+  "body": "I'd like to keep the hot credential functionality independently implementable and ensure that both hot and cold credential changes follow the same algorithm lifecycle defined in #1346.\n\nSpecifically, new hot credential assignments and cold credential rotation targets should require an `Active` algorithm. Existing `Deprecated` credentials should still be able to operate and migrate away.\n\nHow would we enforce this at hot credential assignment time, given that the certificate currently contains only a credential hash and requires only the cold witness?\n\nI'd also prefer to remove the exception allowing a retired cold key to authorize one last rotation, consistent with the latest revision of #1346. Any recovery after that point should follow the recovery mechanism defined in #1347.",
+  "length": 788,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#discussion_r4988483901"
+}
+{
+  "created_at": "2026-12-21T09:36:19Z",
+  "login": "rphair",
+  "body": "```suggestion\r\nTitle: Authenticated Access to Consensus State\r\n```\r\nThere is of course no trouble using the full term `Cardano Consensus` everywhere in the document — especially to disambiguate vs. other protocol consensus — but it doesn't work in the CIP title because the word `Cardano` is assumed by default, being dropped everywhere & therefore looking odd if/when it does appear in a main title.\r\n\r\nI can understand why you may have wanted to include it here anyway (for that disambiguation) but since we need to take the liberty _everywhere in the repo_ of simply using the term `Consensus` to describe \"Cardano\" or L1 consensus, it would be confusing to make an exception in this case... cc'ing co-editor @perturbing who may have a more nuanced or different view.",
+  "length": 770,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r4999277692"
+}
+{
+  "created_at": "2026-12-21T09:42:07Z",
+  "login": "rphair",
+  "body": "All CIPs and CPSs must remain true long after the review & submission time... so the point of view, writing & reference need to be disentangled from the current moment when they're been written to reflect only the problem urgency of a particular time.\r\n\r\nFor node behaviour we can't guarantee that such inconsistencies will remain as documented & coded here for very long... so this even finer detail like code references to each node would need to also reference time and/or version: not to be false shortly after (or before) this document might be merged.\r\n\r\nIt might also be sensible to just keep the general statements here and then produce an Appendix (currently short, if nothing added) of contemporary code references, so they could also be included in one section — which could/would also keep the list of external links in the more general _Problem_ statement short & make it easier to manage the unprinted \"reference links\" at the end of the document  — and make it easier for you or another maintainer to update the code references at intervals.",
+  "length": 1056,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r4999336169"
+}
+{
+  "created_at": "2026-12-21T09:52:09Z",
+  "login": "rphair",
+  "body": "Conversely to the comment above: this links to a particular _documentation_ section rather than code at a particular moment in time (commit)... so if the behaviour is changed & current documentation reflects this, it won't be linked from the CIP which will then have become incorrect / out of date.\r\n\r\nTherefore for documentation links we should link _to the active branch_ of each code project: generally presuming section anchors, as currently used here, will be the same.\r\n\r\nBoth this & the previous suggestion are trumped by author's license and so if you really need to refer to these document sections during fixed periods of Cardano ecosystem development then of course you can do so... but I would only ask then that these links _also_ contain version/date references either in the CPS narrative or somehow in the reference list at the end (i.e. with Markdown footnotes).",
+  "length": 879,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r4999440111"
+}
+{
+  "created_at": "2026-12-21T09:55:34Z",
+  "login": "rphair",
+  "body": "```suggestion\n## Goals\n\nApplications can verify the stake distribution Cardano consensus uses in each epoch without running the full ledger or trusting the data provider.\n\nApplications can rely on explicit security and availability guarantees without operating their own signer networks.\n```\nThere is no advantage, nor even any semantic meaning, to numbering these here: nor in _Open Questions_ below.\n\nI would further imagine that CPS review long before merge will make you or reviewers want to qualify, elaborate, and/or extend these into proper paragraphs: which would then need subheadings, with the advantage of creating incoming links to each discussion / implementation point, and which can only be future-proof without numbers.",
+  "length": 735,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r4999475797"
+}
+{
+  "created_at": "2026-12-21T10:01:08Z",
+  "login": "rphair",
+  "body": "(etc..., all the way to the end)\r\n\r\nPlease let me argue one more time for clarifying where each of these links come from — including the version/date references for any references to project code — with [GitHub Markdown footnotes](https://macmdviewer.com/blog/markdown-footnotes-guide).  This would make document titles & project code references (with date / version as suggested above) available on demand without interrupting your narrative.\r\n\r\nNote you already have unique terms for each reference & it would be a quick modification to convert these into footnotes with <ins>terms</ins> (e.g. `praos`) rather than sequential numbers that will go out of sequence every time you add & remove a footnote.",
+  "length": 704,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r4999533098"
+}
+{
+  "created_at": "2026-12-21T15:16:22Z",
+  "login": "jtranq",
+  "body": "I think possibly you are reading my example as a claim that Cardano nodes report inconsistent stake distributions, but I'm just giving this as a demonstrative example. Even if you query 1,000 nodes and they all report the same active stake and stake distribution, that doesn't make it a cryptographically useful fact because that is not independently verifiable evidence that the supplied distribution is the one used by Cardano consensus for that epoch. Querying a few nodes to make sure they agree is, in theory, a \"mechanically functional\" solution, most of the time, but it is not a correct solution. By comparison, CometBFT headers commit to validator sets and their voting powers. Ethereum beacon headers commit to state containing validator records and effective balances. So if Cardano had something analogous to this it would mean that sure, I am querying a node, but it's for a piece of information that is cryptographically verifiable, probably signed by consensus, or at least cryptographically attributable. This is somewhat what Mithril is providing but there are two big reasons it is not equivalent (mithril network security != cardano network security, and mithril cert production certainty != cardano consensus artifact production certainty).\r\n\r\nThe solution also would not necessarily require changing Cardano’s consensus rules or block-header format. One possibility could be an optional node feature through which existing block producers publish signed attestations of epoch stake distributions. It would then need to be application-level logic to verify those attestations under a defined acceptance rule, rather than merely trusting unsigned query responses. There's nuance and logic to figure out there but point being it's not inherently a change to consensus rules or block header format. ",
+  "length": 1816,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r5003373814"
+}
+{
+  "created_at": "2026-12-21T16:24:43Z",
+  "login": "dkaidalov",
+  "body": "Combined: 1,312 bytes for the public key and 2,420 bytes for the signature. I'll clarify the wording",
+  "length": 100,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r5004411735"
+}
+{
+  "created_at": "2026-12-21T16:40:53Z",
+  "login": "rphair",
+  "body": "@jtranq I have no doubt that's all true, but it wasn't what I was talking about.  Please fully read again what I wrote above... I'm just asking you to date your statements about current software since they likely won't be true forever, and this CPS must remain accurate even after they _do_ change... as all software generally does.  So can you please just consider dating / versioning your references — as requested here & in my other comment?",
+  "length": 444,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r5004639003"
+}
+{
+  "created_at": "2026-12-21T16:43:37Z",
+  "login": "rphair",
+  "body": "**p.s.** @jtranq I can see the references are qualified as such in https://github.com/cardano-foundation/CIPs/pull/1377/changes/7be874c8143c8d78b4057dbe1291e477363192fe in footnotes... thanks for setting the contemporary frame of reference for these observations. 😎",
+  "length": 265,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r5004679096"
+}
+{
+  "created_at": "2026-12-21T16:57:02Z",
+  "login": "jtranq",
+  "body": "Ah I understand, thanks for clarifying. Would it be of interest for me to just omit this type of example as the underlying mechanics I'm describing in that example are beside the point, what actually matters is just that consensus or, worst case scenario, Node N2C spec, should produce independently verifiable information of this nature. I don't really want to draw attention to underlying consensus dynamics or create additional review overhead and they are not very material to the CPS.",
+  "length": 489,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r5004855403"
+}
+{
+  "created_at": "2026-12-21T17:01:59Z",
+  "login": "dkaidalov",
+  "body": "The Haskell node already has machinery for saving and restoring consensus state that can be re-used for this. \r\nIn fact, we already have similar requirements for OpCert counters that need to survive restarts and follow rollbacks. Our prototype extends that state with the verified OpCert information, so it can be retained independently of pruned history. I suppose other nodes should have something similar.",
+  "length": 408,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r5004920459"
+}
+{
+  "created_at": "2026-12-21T17:02:42Z",
+  "login": "rphair",
+  "body": "@jtranq my instinct (I'm not a consensus expert) tells me the problem will be understood based on your general explanations / other references & therefore the specific details like this aren't worth so much attention... especially since these implementation details are so likely to change over time & as you say the main issue is the higher-level problem.",
+  "length": 356,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#discussion_r5004928932"
+}
+{
+  "created_at": "2026-12-21T17:28:29Z",
+  "login": "dkaidalov",
+  "body": "We already rely on this kind of state for OpCert counters, so it seems we won't introduce something completely new here, just extend existing mechanisms.\r\n\r\nRepeated full authentication is a fair point, and we need to think about it. We could accept it when valid, while expecting nodes to omit it when possible. Pools have an incentive to keep headers small so their blocks propagate faster.  We could also consider a rule to enforce this.",
+  "length": 440,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r5005248092"
+}
+{
+  "created_at": "2026-12-21T17:55:21Z",
+  "login": "dkaidalov",
+  "body": "thanks, agree! suggestion applied",
+  "length": 33,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r5005591094"
+}
+{
+  "created_at": "2026-12-22T08:36:17Z",
+  "login": "perturbing",
+  "body": "I know it complexifies things, but I think we should consider introducing a price model for the possible different signature schemes a witness now may be.\n\nEd25519 vs SLH-DSA vs MLS-DSH vs FN-DSA or others schemes that may be introduced in the futer all have different verification times. These costs should be compensated accordingly, also to prevent attack surfaces.\n\nI think that such a cost model is also what makes a design agile.",
+  "length": 435,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r5014053710"
+}
+{
+  "created_at": "2026-12-22T09:49:35Z",
+  "login": "rphair",
+  "body": "I would love to hear what @lehins thinks about this (on the Ledger side) and @Crypto2099 (on the application / community side).",
+  "length": 127,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r5014996879"
+}
+{
+  "created_at": "2026-12-23T07:37:32Z",
+  "login": "rphair",
+  "body": "```suggestion\nTitle: Post-Quantum Technical Migration Roadmap\n```\n... especially important since this will be appearing side-by-side with https://github.com/cardano-foundation/CIPs/pull/1346 in review lists & other circulating documents (cc @adamrusch).\n\nTherefore I've also bookmarked [CPS-0027](https://github.com/cardano-foundation/CIPs/tree/master/CPS-0027) to change to \"title case\" and capitalise the `Q` — not having noticed until now that its PR title was capitalised differently than the document title — at our next biweekly post-meeting \"housekeeping\" update.",
+  "length": 570,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#discussion_r5029267331"
 }

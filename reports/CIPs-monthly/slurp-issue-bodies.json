@@ -10193,16 +10193,16 @@
 {
   "created_at": "2026-12-07T04:33:46Z",
   "login": "adamrusch",
-  "body": "Draft CIP, proposed as a solution to CPS-0027 (Approaches to post-quantum signatures).\n\nIt specifies how Cardano introduces quantum-resistant credentials and moves governance and staking onto them, in three stages: Availability, the Governance Cutover and the Stake Cutover. Migration of payment credentials is voluntary under this CIP. It does not choose the post-quantum algorithms, does not specify quantum-resistant block production, and does not itself authorize any hard fork.\n\nIt is the first of three related drafts. The other two, Legacy Signature Retirement and Unclaimed Property for Unrecovered Legacy Value, are separate pull requests so that each can be judged on its own. This one can be accepted and implemented without them.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/post-quantum-credential-migration/CIP-post-quantum-migration/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1347 (Legacy Signature Retirement), #1348 (Unclaimed Property for Unrecovered Legacy Value)",
-  "length": 1154,
+  "body": "Draft CIP, proposed as a solution to CPS-0027 (Approaches to post-quantum signatures).\n\nIt specifies how Cardano introduces quantum-resistant credentials, in two stages. At PQ Readiness, a hard fork makes them available to everyone, and using them is voluntary. A DRep or pool that moves to a new key receives a new identifier, and the ledger moves its delegations to it. The same hard fork adds Ed448 as a further classical option. At PQ Enabled, governance retires Ed25519 and Ed448 for governance roles by parameter update. Migration of payment and stake credentials is voluntary under this CIP. It does not choose the post-quantum algorithms, does not specify quantum-resistant block production, and does not itself authorize any hard fork.\n\nSeveral choices in this draft may change. They are listed first under Open Questions, and comments on them are especially welcome.\n\nIt is the first of three related drafts and can be accepted and implemented without the other two. #1347 (Legacy Signature Retirement) requires this one, and #1348 (Unclaimed Property for Unrecovered Legacy Value) requires both.\n\nIt also refers to #1371 for the technical foundations, and depends on CIP-0175 (with the changes proposed in #1373) for stake pool credentials.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/post-quantum-credential-migration/CIP-post-quantum-migration/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n",
+  "length": 1555,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issue-6838189676",
   "pr_number": 1346
 }
 {
   "created_at": "2026-12-07T04:33:48Z",
   "login": "adamrusch",
-  "body": "Draft CIP, a companion to the Post-Quantum Credential Migration draft and proposed as a solution to CPS-0027.\n\nIt specifies how the ledger retires Ed25519 once governance decides it is too risky to keep. It adds a Retirement Countdown of at least one year and an Emergency Rekey, both set by security-relevant protocol parameters. In the rekeyed state, unmigrated value stays in place and can be moved only by an owner who proves knowledge of the wallet's seed phrase with a quantum-resistant zero-knowledge proof. It does not choose the recovery proof system, does not set a date for retirement, and does not itself authorize any hard fork.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/legacy-signature-retirement/CIP-legacy-signature-retirement/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1346 (Post-Quantum Credential Migration), #1348 (Unclaimed Property for Unrecovered Legacy Value)",
-  "length": 1059,
+  "body": "Draft CIP, a companion to the Post-Quantum Credential Migration draft and proposed as a solution to CPS-0027.\n\nIt specifies how the ledger retires Ed25519, and Ed448 with it, for payments and staking once governance decides they are too risky to keep. Governance can set a stake cutover, a deadline after which legacy addresses stop receiving funds, a Retirement Countdown of at least one year, and an Emergency Rekey, all through security-relevant protocol parameters. In the rekeyed state, unmigrated value stays in place and can be moved only by an owner who proves knowledge of the wallet's seed phrase with a quantum-resistant zero-knowledge proof. A DRep or pool that did not move in time can return with the same kind of proof. It does not choose the recovery proof system, does not set a date for retirement, and does not itself authorize any hard fork.\n\n[Rendered version](https://github.com/adamrusch/CIPs/blob/legacy-signature-retirement/CIP-legacy-signature-retirement/README.md)\n\nAuthors: Adam P. Rusch, Ryan Wiley, Samuel Leathers, Adam Dean\n\nThis is a draft for discussion. Comments are welcome on any line of the text or in the conversation below.\n\nRelated drafts: #1346 (Post-Quantum Credential Migration), #1348 (Unclaimed Property for Unrecovered Legacy Value)\n",
+  "length": 1280,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1347#issue-6838190061",
   "pr_number": 1347
 }
@@ -10330,4 +10330,124 @@
   "length": 628,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issue-7003731587",
   "pr_number": 1363
+}
+{
+  "created_at": "2026-12-15T04:21:47Z",
+  "login": "jtranq",
+  "body": "Benchmarks demonstrate that a Plutus contract could verify roughly 21% more BLS signatures on distinct messages per aggregate within the same transaction CPU budget using an optimization that Cardano already has access to via `blst`. \r\n\r\nThis optimization requires no new cryptographic primitives and no new dependencies, it is not novel mathematics. \r\n\r\nEthereum and Solana already benefit from this optimization.\r\n\r\nThe proposal is to expose this optimization through a new builtin called [`bls12_381_multiMillerLoop`](https://github.com/jtranq/CIPs/blob/cip-multi-miller-loop/CIP-multi-miller-loop/README.md) which allows multiple Miller loops to share their accumulator squarings. \r\n\r\nI locally benchmarked KZG, Groth16 and BLS aggregate signature validators and measured verification time reductions of 6.1%, 12.3% and 15.3% respectively. I also replayed three mainnet votes from TrustLevel’s ZK Voting app and measured a 6.3% to 6.6% reduction in execution time across both validators.\r\n\r\nThe optimization can be adapted either as a plutus builtin or in the plutus interpreter. The proposal is to adapt it as a plutus builtin so that dApps, developers, and users will all benefit from the optimization via a reduction in ExUnits and execution time. Implementing it in the interpreter would have greater complexity. We would see faster execution but dApps would see no reduction in ExUnits. \r\n\r\nNote: This CIP **does not** introduce any novel cryptography or algebra. The underlying mathematical identities are stated in the CIP for the sake of clarity, not because they need bespoke auditing or verification per-se. \r\n\r\nCollaborators welcomed.\r\n\r\n([rendered proposal](https://github.com/jtranq/CIPs/blob/cip-multi-miller-loop/CIP-multi-miller-loop/README.md))",
+  "length": 1765,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1364#issue-7018005197",
+  "pr_number": 1364
+}
+{
+  "created_at": "2026-12-15T09:11:16Z",
+  "login": "profd2004",
+  "body": "Register metadata label `16940` for [1694.io](https://www.1694.io) to identify transactions built by the app: DRep registration and retirement, governance voting, and survey publication.\n\nThe metadata will contain only an app identifier and schema version, with no user or account data. The existing Voltaire governance label `1694` is unchanged.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "length": 410,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1365#issue-7022541444",
+  "pr_number": 1365
+}
+{
+  "created_at": "2026-12-15T10:48:22Z",
+  "login": "mmahut",
+  "body": "Registers **Tonic** (`scheme: 0`, `id: 66` / `0x42`) in the CIP-0203 Block Producer Identifier Registry, including its format-0 payload definition and documentation.\n\n   - Repository: https://github.com/mmahut/tonic\n   - Mainnet block proof: block `#14331544` (slot `205760799`, epoch `673`, hash `78edc97f37438d0bee217e2f02624f95ef12ee7b6290cc648598e4afd0703851`)",
+  "length": 364,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1366#issue-7024431725",
+  "pr_number": 1366
+}
+{
+  "created_at": "2026-12-15T12:07:34Z",
+  "login": "ch1bo",
+  "body": "A top-level transaction with plutus v1-v3 scripts may withdraw either the full balance or zero.\n\nRequiring the full balance would let anyone break the withdraw-zero pattern of deployed scripts with a 1 lovelace direct deposit (IntersectMBO/cardano-ledger#6329).\n\nAdditional to CIP editors, please review: @lehins @colll78 @Quantumplation @fallen-icarus @GeorgeFlerovsky and obviously **anyone using widthdraw zero** scripts on Cardano!",
+  "length": 435,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issue-7025968428",
+  "pr_number": 1367
+}
+{
+  "created_at": "2026-12-15T17:15:24Z",
+  "login": "realdecimalist",
+  "body": "eternl and gero both have cip-186 signing in production, aegis runs it from the browser against both. adding them to Implementors. lace and vespr are mentioned in the text but haven't shipped it yet, will add them once they do\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_015jzDGCo31cxhdtnrK4Dprk\n",
+  "length": 348,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1368#issue-7032613973",
+  "pr_number": 1368
+}
+{
+  "created_at": "2026-12-16T09:39:22Z",
+  "login": "basetunnel",
+  "body": "One section of CIP-205 had to be one level deeper.",
+  "length": 50,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1369#issue-7048679029",
+  "pr_number": 1369
+}
+{
+  "created_at": "2026-12-16T09:57:19Z",
+  "login": "pgrange",
+  "body": "## What\n\nAmends CIP-0167 to state that the Node-to-Client `LocalTxMonitor` mini-protocol keeps serving each mempool transaction with the node's `is_valid` verdict, as it did before this CIP. It serves them in the `block_transaction` format, the Dijkstra transaction format that carries the flag.\n\nThis is one paragraph at the end of the Specification. The `mempool_transaction` format, the submission path and every other section are unchanged.\n\n## Why\n\nThe node runs the scripts of every transaction it receives from a remote peer and admits it to the mempool either way: with `is_valid = true` if they succeed, with `is_valid = false` if phase 2 fails, so that its collateral can be collected. Before this CIP, `LocalTxMonitor` served that flag, so a local client could tell the two apart, for instance to avoid building on outputs that will never exist. Served as `mempool_transaction`, the client would lose that information.\n\nThe objections this CIP raises against the flag do not apply here. Over this protocol the flag is not an untrusted value supplied by the transaction author: it is the verdict of the client's own node, which the client trusts. No new format is needed, since `block_transaction` (CIP-0176) already carries it.\n\nMotivated by IntersectMBO/ouroboros-consensus#2578, which implements this for Dijkstra.",
+  "length": 1327,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1370#issue-7049034921",
+  "pr_number": 1370
+}
+{
+  "created_at": "2026-12-16T10:49:33Z",
+  "login": "dkaidalov",
+  "body": "This CIP presents a broad technical assessment of Cardano’s migration to post-quantum cryptography, addressing [CPS-0030: Quantum-secure settlement layer](https://github.com/cardano-foundation/CIPs/tree/master/CPS-0030). It considers the core components together, examining their migration options and dependencies to understand how they could form a coherent transition.\n\nThe goal is to establish a shared baseline for community discussion and further engineering work: what can be proposed today, which assumptions need scrutiny, and where research gaps remain. \nIt brings together an assessment of candidate primitives, experimental performance results and proposed transition mechanisms for:\n\n- Pool identities, cold keys and operational certificates.\n- Block signing, key-evolving signatures and slot leader election.\n- Payment, stake and governance credentials.\n- Native scripts and Plutus support for PQ primitives.\n- Recovery of unmigrated credentials and protection of historical chain records.\n\nThe proposal draws on supporting technical reports, prototypes and benchmarks. It examines the effects of larger cryptographic data on transaction capacity, storage and block diffusion, alongside the operational requirements of migration.\n\nThe aim is to establish a shared technical basis for community discussion and subsequent component CIPs. Final scheme selection, detailed specifications and activation dates remain open.\n\n[(rendered version)](https://github.com/dkaidalov/CIPs/blob/pq-migration-cip/CIP-%3F%3F%3F%3F/README.md)",
+  "length": 1537,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issue-7050131664",
+  "pr_number": 1371
+}
+{
+  "created_at": "2026-12-16T15:25:27Z",
+  "login": "edridudi",
+  "body": "**Proposal:** [CIP-????/README.md](https://github.com/edridudi/CIPs/blob/cip-token-supply-declarations/CIP-%3F%3F%3F%3F/README.md)\n\nAdds a **supply declaration** to [CIP-88](https://cips.cardano.org/cip/CIP-88) token policy registrations.\n\n**Problem.** Once a native script policy's time lock passes, its tokens can never be burned again, so the ledger's total supply is fixed even when part of it is provably unspendable or held by the issuer and not in circulation. Issuers report those amounts by hand to each explorer and aggregator; nothing on chain says which addresses they are.\n\n**Proposal.** A CIP-88 CIP-specific detail, signed by the policy keys, that names payment credentials whose holdings are not in circulation:\n\n- **Class 0, provably unspendable:** carries the native script; any consumer checks its hash and that it is unsatisfiable (rules given). Verifiable without trusting the issuer, and applicable to well-known burn addresses for any policy.\n- **Classes 1-5, issuer statements:** treasury, community fund, vesting (with unlock slot), partner program, bridge reserve. Shown by consumers as \"declared\", separately from verified amounts.\n\nDeclarations name credentials, never amounts, so they never go stale; consumers read balances from the chain. A worked example uses a real mainnet policy whose minting window has closed.\n\nFeedback welcome on: the class list, credential vs. address granularity, and whether class 0 should accept reviewed always-fail Plutus scripts.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "length": 1556,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1372#issue-7055974492",
+  "pr_number": 1372
+}
+{
+  "created_at": "2026-12-16T17:35:31Z",
+  "login": "disassembler",
+  "body": "This PR adds a **Post-Quantum Readiness** section to CIP-0175, so that stake pools can move their governance and pool keys to post-quantum algorithms without changing their Pool ID or asking delegators to redelegate. It makes CIP-0175 a companion CIP underneath the Post-Quantum Credential Migration CIP ([#1346](https://github.com/cardano-foundation/CIPs/pull/1346)), which relies on CIP-0175 for all pool changes and defines no pool certificate of its own.\n\nThe existing hot-credential design is unchanged. Everything below is additive.\n\n## What changes\n\n**Hot credentials of any accepted algorithm.** A hot credential may be the key hash of any signature algorithm that #1346's `acceptedAlgorithms` parameter accepts for the pool hot role. Post-quantum key hashes stay 28 bytes, so the certificate CDDL does not change.\n\n**Cold-credential rotation under the same Pool ID.** A new ledger map, `poolColdCreds : Map PoolId Credential`, records a pool's current cold credential. Pool certificates, hot-credential assignments and cold votes are checked against it instead of against the key whose hash is the Pool ID.\n- A rotation is witnessed by the current cold credential and by the new one. Pool owners do not sign it.\n- It can be made by re-registration with an optional new `cold_credential` field (staged to the next epoch), or by the update certificate below (immediate).\n- Rotation can be repeated and has no one-way rule; algorithm retirement is handled by governance under #1346.\n- It also fixes pool sales, where a buyer currently has to keep trusting the seller's cold key.\n- Operational certificates are checked against the current cold credential under the consensus-layer CIP ([#1371](https://github.com/cardano-foundation/CIPs/pull/1371), section 2.1).\n\n**Retirement of Ed25519 for pool roles.** When governance retires an algorithm for the pool hot or pool cold role under #1346, witnesses under it stop counting for that role. A pool whose cold credential is under a retired algorithm can still rotate it to an accepted one. The existing rule that a cold vote locks out later hot votes is unchanged.\n\n**Optional extension: a pool update certificate.** It names the pool and carries only the fields being changed, so operators no longer have to repeat every parameter and gather every owner's signature to change a key. The fields present decide who signs:\n\n| Field | Witnesses required | Takes effect |\n| --- | --- | --- |\n| Cold credential | Current and new cold credential | Immediately |\n| VRF keys, relays, metadata | Cold credential | VRF at the next epoch; relays and metadata immediately |\n| Pledge, cost, margin, reward account, owners | Cold credential and the owners | Next epoch, as today |\n\nThis extension is deliberately separable. Nothing else in CIP-0175 or #1346 depends on it, and without it pools use re-registration.\n\nThe PR also adds a security consideration for a compromised cold key (whoever rotates first holds the pool, so operators should rotate while Ed25519 is still trusted), and updates the rationale, acceptance criteria, implementation plan and references.\n\n## Related CIPs\n\n- [#1346](https://github.com/cardano-foundation/CIPs/pull/1346) Post-Quantum Credential Migration: PQ Readiness (a hard fork making post-quantum credentials available) and PQ Enabled (governance retiring Ed25519 for governance roles by parameter update). CIP-0175 sits underneath it as a companion.\n- [#1371](https://github.com/cardano-foundation/CIPs/pull/1371) Post-quantum migration: technical foundations and transition mechanisms. A companion CIP with the technical detail on pool identities, operational certificates, KES and VRF.\n- [#1347](https://github.com/cardano-foundation/CIPs/pull/1347) Legacy Signature Retirement, which carries the deadlines, including the point after which a pool's retired cold key can no longer rotate.\n\n@Cerkoryn, as the author of CIP-0175, your review and sign-off would be appreciated.",
+  "length": 3948,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#issue-7058772903",
+  "pr_number": 1373
+}
+{
+  "created_at": "2026-12-18T02:33:18Z",
+  "login": "Crypto2099",
+  "body": "This CIP introduces the concept of a \"Native Asset Black Hole\" that functionally allows the removal of native assets from the ledger/UTxO state by any spendable holder of those tokens regardless of the mint/burn policy of the issuer.\r\n\r\n[View Rendered Version](https://github.com/Crypto2099/CIPs/tree/cip-token-black-hole/CIP-XXXX)",
+  "length": 331,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1374#issue-7092977673",
+  "pr_number": 1374
+}
+{
+  "created_at": "2026-12-18T08:57:12Z",
+  "login": "edridudi",
+  "body": "Adds Gero Wallet to the `Implementors:` list in the CIP-0103 header. No other change.\n\nGero supports `api.cip103.signTxs` from version 2.8.3, now on the Chrome Web Store. A dApp enables it with `enable({ extensions: [{ cip: 103 }] })`, after which `api.getExtensions()` reports `{ cip: 103 }`.\n\nScope:\n- Software wallets (password, PassKey, Google) over the injected CIP-30 API.\n- Hardware wallets (Ledger, Trezor, Keystone) are refused with a `TxSignError`. Batches over WalletConnect and CIP-45 are not supported.\n- A rejection rejects the whole batch.\n- `partialSign` is handled as in CIP-30 `signTx`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "length": 669,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1375#issue-7098269548",
+  "pr_number": 1375
+}
+{
+  "created_at": "2026-12-19T22:39:17Z",
+  "login": "edridudi",
+  "body": "Adds GeroWallet to the advisory wallet registry (`wallet-registry.json` and the Appendix B copy in the README). Gero was added as an implementor in #1368.\n\n```json\n{ \"id\": \"gero\", \"scheme\": \"cip30dl-gero\", \"https\": \"https://cip30dl.gerowallet.io/cip30dl/v1/\" }\n```\n\n- The Gero iOS app registers the `cip30dl-gero` scheme (Info.plist) and claims `https://cip30dl.gerowallet.io/cip30dl*` as universal links (associated domain `applinks:cip30dl.gerowallet.io`). The Android app does the same with an intent filter and a verified App Link.\n- The AASA and `assetlinks.json` are live on `cip30dl.gerowallet.io`. The vendor-attestation manifest will be served at `https://cip30dl.gerowallet.io/.well-known/cip30dl-attestation.json`: v1, `connect`, `signTx`, `signData`, `getUsedAddresses`, `getUnusedAddresses`, `getRewardAddresses`, `getNetworkId`, `submitTx`, `max_payload_bytes` 12288.\n- The entry validates against `wallet-registry.schema.json`.\n\nThis stays a draft until the manifest is live on `cip30dl.gerowallet.io`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "length": 1082,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1376#issue-7128647050",
+  "pr_number": 1376
+}
+{
+  "created_at": "2026-12-20T23:59:15Z",
+  "login": "jtranq",
+  "body": "## Preface\r\nI want to preface by clarifying that there are actually **three** related consensus shortcomings that are crippling cross-chain interoperability, they are often confused in CIP/CPS conversations. **Ledger state proofs** are one issue, i.e, prove that a particular UTxO exists and remains unspent at a given chain point. That's useful but **not** what this CIP is about. **Transaction inclusion proofs**, i.e, prove that a particular transaction was included in a particular block, this is **not** what this CPS is about. This CPS is about **Consensus state proofs** which encompasses a few things, but for example, prove that a particular stake pool holds a given proportion of the active stake used for consensus in a particular epoch.\r\n\r\n[CIP-0165](https://cips.cardano.org/cip/CIP-0165) provides groundwork for the first through canonical ledger state serialization. [CIP-0178](https://cips.cardano.org/cip/CIP-0178) directly addresses the second. [This CPS](https://github.com/cardano-foundation/CIPs/pull/1377) addresses the third.\r\n\r\n\r\n## Issue\r\n\r\nCardano consensus already knows this information. Other blockchains need a way to independently verify it, for example a light client.\r\n\r\nCardano provides no native mechanism for light clients to independently verify the stake distribution used by consensus without replaying the ledger or introducing additional trust assumptions.\r\n\r\nSince the [Beacon Chain launched in December 2020](https://ethereum.org/roadmap/beacon-chain/), Ethereum has committed to validator identities, effective balances and activation status through the consensus state root in every beacon block header.\r\n\r\nSince its [first release in February 2023](https://github.com/cometbft/cometbft/releases/tag/v0.34.27), CometBFT has inherited Tendermint’s mechanism of committing to the current and next validator sets, including their voting power, in every block header.\r\n\r\nI also want to clarify, Mithril keeps getting suggested as the answer to this problem, but Mithril can leave an entire epoch's stake distribution uncertified with no way to recover it. Fundamentally the ecosystem can not rely on Mithril if it can simply fail to produce a critical artifact. I do not think that the CPS/CIP discussions suggesting Mithril over the last 1-1.5 years have adequately recognized this.\r\n\r\n[This draft PR](https://github.com/blinklabs-io/dingo/pull/8120) on Dingo is also relevant as it adds native epoch stake proofs via blake2b-256 merkle commitments + cryptographically authenticated deterministic ledger replay to Dingo as an optional, disabled by default feature. \r\n\r\n## The Basic Solution\r\n\r\nThe first block of each epoch could include a 32-byte BLAKE2b-256 Merkle root committing to the stake distribution used for leader election in the following epoch (or if you want, include it in every block, but doesn't need to be recomputed). All validating nodes would independently compute this commitment and reject blocks containing an incorrect value. Given an authenticated block header, a light client could retrieve the complete stake distribution or individual pool membership proofs from any untrusted provider and independently verify the corresponding stake weights. This would enable continuous verification of epoch stake distributions without requiring ledger replay, external signer networks or computationally expensive proof generation.\r\n\r\n([rendered latest version](https://github.com/jtranq/CIPs/blob/cps-authenticated-epoch-state/CPS-%3F%3F%3F%3F/README.md))",
+  "length": 3515,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1377#issue-7144794650",
+  "pr_number": 1377
+}
+{
+  "created_at": "2026-12-23T08:59:37Z",
+  "login": "ch1bo",
+  "body": "Included a first set of maintainers who would know how to update the payload definition.\n\nIf anyone wants to be added to that list just comment on this PR.\n\nSee https://github.com/IntersectMBO/cardano-node/pull/6817 for the discussion on the payload definition and the id pick.",
+  "length": 277,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1378#issue-7211058092",
+  "pr_number": 1378
 }

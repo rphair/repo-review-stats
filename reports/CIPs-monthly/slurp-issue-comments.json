@@ -58539,3 +58539,374 @@
   "length": 125,
   "html_url": "https://github.com/cardano-foundation/CIPs/pull/1358#issuecomment-7696947513"
 }
+{
+  "created_at": "2026-12-15T02:24:41Z",
+  "login": "jtranq",
+  "body": "Has the use of `CIP-113` programmable tokens been considered here? A programmable token could enforce the maintenance of voting-power checkpoints as balances and delegations change, similar to `ERC20Votes` on Ethereum.\r\n\r\nFor the governance use cases outlined here, why does Cardano itself need to provide historical balance proofs when the governance application can maintain its own voting-power history via a programmable token?",
+  "length": 431,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1354#issuecomment-7721079918"
+}
+{
+  "created_at": "2026-12-15T06:35:25Z",
+  "login": "rphair",
+  "body": "Thanks @jtranq — we'll schedule this for initial review once marked `Ready for review` (i.e. out of `Draft` state).  In the meantime:\r\n* \\[**DONE**\\] Please edit your proposal so it's not written in the first person (`I ...`) in keeping with computer documentation standards & also for consistency with the CIPs repo which, as a whole, is impersonally addressing readers.\r\n* When your draft is finalising, please don't force-push from that point unless you can be sure it has the entire commit history: including future changes committed in this branch by others. 🙏",
+  "length": 565,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1364#issuecomment-7726079799"
+}
+{
+  "created_at": "2026-12-15T13:21:24Z",
+  "login": "fallen-icarus",
+  "body": "cc @micrograx Tagging you since TxPipe has audited a lot of Cardano protocols.",
+  "length": 78,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7736369282"
+}
+{
+  "created_at": "2026-12-15T13:30:47Z",
+  "login": "kitounliu",
+  "body": "Hi @paweljakubas, thanks for the update. I am still concerned about the soundness of NovaSlim, so here are my suggestions for the CIP:\r\n\r\n1. Keep the specification backend-agnostic. The CIP should focus on defining what the claimant must prove, what the ledger must verify, and which security and privacy guarantees every proving backend must provide.  The backend-specific implementation details and benchmark comparisons can be moved to the Rationale or a separate supporting document.\r\n2. Remove NovaSlim from the CIP for now. The PoCs using established proving systems such as RISC Zero, Jolt and OpenVM provide sufficient reference points for the CIP at this stage. As a new cryptographic construction, NovaSlim should undergo academic peer review before being considered as a proving backend for Cardano. The current Level-1 verifier does not establish knowledge soundness against an untrusted prover. Citing 1.7 KiB as evidence that a recovery proof would fit in a Cardano transaction is misleading. That figure comes  from a Level-1 proof for a [placeholder circuit](https://github.com/paweljakubas/nova-slim/tree/d78a796daeb2b0ff4ec94a6b2dac94ce5a8b19f2/cardano/cip197) and excludes the additional checks needed to prove wallet ownership.\r\n3. Focus the backend evaluation on post-quantum proving systems and remove discussions of classical proving systems such as Groth16 and pairing-based commitment schemes from the CIP. Update the [Jolt PoC](https://github.com/cardano-foundation/bls/blob/main/zkVM/jolt/cardano-key-ownership-strong/src/main.rs) to use a post-quantum polynomial commitment scheme, such as [Akita](https://jolt.a16zcrypto.com/how/akita.html). The current implementation uses [Dory over BN254](https://jolt.a16zcrypto.com/how/dory.html). The reported 89 KiB proof size therefore does not reflect the cost of a post-quantum proof of wallet ownership.\r\n4. None of the current PoCs establishes a zero-knowledge guarantee, which  is essential for protecting the wallet’s secret key during fund recovery. The Jolt PoC passes the master private key to the verifier, and its  post-quantum [Akita backend](https://jolt.a16zcrypto.com/how/akita.html) currently lacks zero-knowledge support. Neither the  [RISC Zero reference implementation](https://github.com/matterfi/ZkPoSPv2#security) nor [OpenVM’s application proof](https://github.com/openvm-org/openvm/blob/v2.0.2/docs/vocs/docs/pages/specs/security/security-model.mdx)  provides a documented zero-knowledge guarantee. A PoC combining zero knowledge with post-quantum security would help establish real proof sizes and proving times.\r\n",
+  "length": 2609,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1242#issuecomment-7736635698"
+}
+{
+  "created_at": "2026-12-15T15:05:44Z",
+  "login": "colll78",
+  "body": "This is indeed the cleanest easy fix. ",
+  "length": 38,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7739424785"
+}
+{
+  "created_at": "2026-12-15T15:07:17Z",
+  "login": "rober-m",
+  "body": "Yep. This is a quick, easy solution to a major issue. The potential downside is too great to ignore; Please, reviewers, let's expedite this change! 🙇 \n\nAttacks, partial defenses, and more info [here](https://github.com/rober-m/withdraw-zero-dos/). As far as I can tell, we have no real defense without a ledger-level change.",
+  "length": 324,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7739472884"
+}
+{
+  "created_at": "2026-12-15T15:27:29Z",
+  "login": "Micrograx",
+  "body": "I agree with the sentiment here. I don't remember seeing any validator that used the fact of withdrawing 0 to mean the account is empty. ",
+  "length": 137,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7740095065"
+}
+{
+  "created_at": "2026-12-15T15:40:04Z",
+  "login": "polinavino",
+  "body": "@willjgould is on PTO util the new year, and @nhenin is not working on this any more. So, my main response to the comments here is that before getting into the details here and we try to refine the design, I have a question : \r\n\r\nIs the community leaning towards implementing ONLY the change to the formula for min-UTxO as in this [CIP](https://github.com/cardano-foundation/CIPs/pull/1328), or do folks ALSO want something like what is presented here implemented (which allows the creators of a sub-tx that do not possess ada to entirely avoid making ada-related calculations)?\r\n\r\n@fallen-icarus @Crypto2099 @colll78 @Quantumplation @lehins ",
+  "length": 642,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#issuecomment-7740503627"
+}
+{
+  "created_at": "2026-12-15T16:04:17Z",
+  "login": "rober-m",
+  "body": "@Crypto2099, in Plutus v4 we can withdraw less than the total available amount. In the event of an attack, we can use `n < total` when building the tx, and it'll pass both phase-1 and phase-2 validation. This is only an issue when running Plutus v3 because they are evaluated as \"legacy transactions\", which forces you to withdraw the total amount. ",
+  "length": 349,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7741249675"
+}
+{
+  "created_at": "2026-12-15T16:10:48Z",
+  "login": "Crypto2099",
+  "body": "Tagging: @wolf31o2 @angerman @scasplte2 as alternative node implementers that should be aware of this intended change. Think the Amaru team is already sufficiently tagged in but @yHSJ",
+  "length": 183,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7741449287"
+}
+{
+  "created_at": "2026-12-15T20:10:47Z",
+  "login": "ch1bo",
+  "body": "That was quick! Thanks folks and to anyone coming in late (you had 8 hours!) .. this will obviously soak for several weeks on all the public testnets before we hard fork mainnet with this in protocol version 12.\n\nLeave a message here if you see an issue with this or like what you see",
+  "length": 284,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1367#issuecomment-7748322388"
+}
+{
+  "created_at": "2026-12-15T20:32:25Z",
+  "login": "cardanobikes",
+  "body": "Data for open question 9: post-quantum script credentials already work as a holder's stake and DRep credential on preprod (register, delegate, vote, withdraw, deregister). Transactions: https://github.com/cardanobikes/post-quantum-cardano#on-preprod\r\n\r\n- LMS (RFC 8554, SHA-256): 0.47–0.52 ADA per action, about 6% of the transaction CPU limit\r\n- SLH-DSA-SHA2-128s: 0.90–0.92 ADA, about 20%\r\n- Falcon-512 (ETHFALCON hash): 0.95–0.97 ADA\r\n\r\nSo the interim option in Q9 fits today's budgets. LMS handles its one-use leaves by keeping the leaf index in a UTxO it spends on every action. Pool certificates and SPO votes can't use a script, and I haven't tested committee credentials.\r\n\r\nDesign envelope: two SLH-DSA-SHA2-128s signatures (15,712 B) leave 672 B of a 16,384 B transaction. A 2-of-3 spend measured 16,658 B offline, 274 B over; with SLH-DSA-SHA2-128-24 (3,856 B signature) the same spend is 12,533 B. It would help to state the envelope per transaction, not per witness.\r\n\r\nFees: the size fee on one 128s signature (about 0.346 ADA) is more than the in-script check, and a builtin doesn't remove it.\r\n\r\nCheck costs were measured with improve.blue's uplc-judge under its pinned PV11 mainnet cost model (https://github.com/Ryun1/improve.blue). Its open challenges for SLH-DSA, ML-DSA-44 and Falcon-512 verifiers are a public benchmark for the in-script side of Q9.\r\n\r\nUnaudited research code, preprod only.",
+  "length": 1413,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7748914854"
+}
+{
+  "created_at": "2026-12-15T22:00:14Z",
+  "login": "katomm",
+  "body": "Thanks for the work on this, and for the DRepTalk PR for preprod @thenic95 (it's merged now and live on preprod.dreptalk.com). While checking our code against the spec a few things came up.\r\n\r\n**Spam and unverified submissions:** Anchoring a document under label 1694 costs only a fee, so anyone can attach hundreds of documents to any action. The spec leaves resource limits to implementers, which is fine, but \"SHOULD still surface such documents\" can be read as \"show them next to real updates\". On DRepTalk I've gone with this: author and deposit-account updates are shown, unverified submissions are folded away at the end of the tab with a short explanation, and they never appear in counts, banners or the tab label. On the indexing side documents we host for authors are fetched first, actions are served round robin, failed fetches back off, and we list at most 50 unverified submissions per action. It'd help if the spec said explicitly that collapsing unverified submissions and capping them is fine, as long as they stay discoverable. (although I don't believe this is great)\r\n\r\n**Open questions:**\r\n\r\nDeposit fallback with extra signers: if an update carries a valid witness from the deposit return key plus another valid witness that isn't in any author set, is it still a deposit-account update? We currently require every witness to be the deposit key.\r\n\r\nLate and conflicting updates: the spec asks tooling to mark them, but doesn't say they lose author-endorsed status. Should an author-complete Commitment published after ratification still count as author-endorsed? Right now we downgrade both cases to informational.\r\n\r\nSupersedes edge cases: what should happen when `supersedes` points at a sequence number that two updates share, or at one that doesn't exist? We'd like to show a warning instead of guessing.\r\n\r\nWithdrawal and supersedes: can an author-complete Withdrawal be superseded later, or should a withdrawal notice stay regardless?\r\n\r\nAuthors unknown: should an update signed by the deposit key while the original metadata can't be verified take part in sequence numbering and conflict detection?\r\n\r\nContext URLs: which context URLs should tooling accept offline? We resolve the master URLs on GitHub, a commit pinned URL serving the same file currently fails.\r\n\r\nScope constraints: is the expectation that tooling checks widening machine-readably (e.g. via `bindingStatements`), or is that left to humans?",
+  "length": 2438,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7751243292"
+}
+{
+  "created_at": "2026-12-16T01:39:25Z",
+  "login": "Crypto2099",
+  "body": "@polinavino I think that the distinction that this CIP makes between the... network fees/cost layer and the remittance layer is sound. I dislike leaning on an overly reductive minUTxO calculation since, as @Quantumplation mentioned, we've already lived through the pain of figuring out what minUTxO must be in our various transaction libraries, so switching to an algorithm that simply estimates the number higher doesn't really buy us much at this point.\r\n\r\nI think this CIP's concept could be be simplified to record the amount that was deposited (UTxO Deposit Pot) versus transferred in value (Lovelace present in the output's value) simply in lovelace calculated at the time of UTxO generation which simplifies future spends and balancing while still giving us at least partially a solution to the problem of UTxO currently being unable to accurately capture the specific value transfer intended for \"sub-minUTxO\" amounts.\r\n\r\nI think there's an interesting angle here, particularly with sub transactions and upcoming reward account enhancements to get really creative with how we construct solutions:\r\n\r\n1. Merchant A supplies a sub Tx that provides the lovelace deposit for a UTxO containing $0.005 USDM \r\n2. Customer B supplies the sub Tx that provides the $0.005 USDM + some amount for transaction processing\r\n3. Aggregator C watches for enough sub Txs to \"fill\" a transaction, provides the lovelace to cover the outer tx fee and batches multi-party settlement/closure.\r\n\r\nI still see a world where UTxO will be highly valuable, particularly for automated or semi-automated interactions (i.e. smart contracts) for this kind of micropayments and transactions.",
+  "length": 1665,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1344#issuecomment-7756035579"
+}
+{
+  "created_at": "2026-12-16T06:44:30Z",
+  "login": "profd2004",
+  "body": "> [@profd2004](https://github.com/profd2004) I would appreciate your taking some time to respond here to the open source & UX issues that were unaddressed (to reviewers' knowledge) in this review thread a couple of years ago:\n> \n>     * [Adding 1694.io governance tooling developer-portal#1360 (review)](https://github.com/cardano-foundation/developer-portal/pull/1360#pullrequestreview-2464478967)\n\n\n\nThanks for following up, and apologies for not responding to the earlier review. 1694.io has changed considerably since that PR, so I appreciate the opportunity to provide an update.\n\n**Open source:** The original [DRep campaign platform repository](https://github.com/IntersectMBO/drep-campaign-platform) now has an [Apache 2.0 license](https://github.com/IntersectMBO/drep-campaign-platform/blob/main/LICENSE), addressing the empty license file noted in the review. That repository has since been archived. The current 1694.io code is available in the [GitHub mirror](https://github.com/lidonation/www.1694.io), which also has an [Apache 2.0 license](https://github.com/lidonation/www.1694.io/blob/main/LICENSE).\n\n**Site and wallet UX:** The homepage is no longer primarily the CIP-1694 text with an unexplained wallet prompt. It now introduces 1694.io as a governance and treasury explorer, with entry points to DReps, proposals, analytics, governance activity and educational material. It also explains a specific reason to connect a wallet: DReps can connect the wallet controlling their DRep ID to claim their profile and publish notes and make use of the new voting center with community sentiment signals.\n\n**CIP-1694 reference:** The [CIP-1694 page](https://www.1694.io/en/learn/cip-1694) is now in the Learn section and displays the source commit, when the source was last changed and when it was last fetched, along with a link to the original on GitHub. Thank you for suggesting that provenance be made visible.\n\nThe platform has also grown beyond the DRep listing discussed in the original PR. For example, the [analytics section](https://www.1694.io/en/analytics) presents treasury, DRep, governance-action, voting-body and delegation data, with definitions and source descriptions. I’d welcome a fresh review of the site as it exists today, including which portal categories are most appropriate now.\n\nThanks again to everyone who took the time to review the original submission and make these suggestions.\n",
+  "length": 2424,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1365#issuecomment-7761850569"
+}
+{
+  "created_at": "2026-12-16T10:34:33Z",
+  "login": "ch1bo",
+  "body": "For establishing consistency with how implementations ended up with - especially across components, layers, or across CIPs - the `cardano-blueprint` ([Link](https://cardano-scaling.github.io/cardano-blueprint/ledger/index.html) to ledger chapter) would be a good place too .. and it would be very happy about continued contributions!",
+  "length": 333,
+  "html_url": "https://github.com/cardano-foundation/CIPs/issues/1342#issuecomment-7767561439"
+}
+{
+  "created_at": "2026-12-16T13:39:37Z",
+  "login": "rphair",
+  "body": "@thenic @katomm I think we should still leave this `Last Check` for the meeting in < 3 weeks' time at the rate you have been going to answer these types of questions.  Perhaps @Ryun1 @Crypto2099, previously pinged for a final confirmation, would have some ideas about the newly open questions above.\r\n\r\nIn any case we'll consider this temporarily \"waiting for author\" while @thenic95 decides how to accomodate @katomm's https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7751243292 ... even if it's just to update the CIP with these uncertainties & ideas for improvement and/or to merge this once it's validated to be consistent with the live implementation.",
+  "length": 673,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7772642551"
+}
+{
+  "created_at": "2026-12-17T08:43:27Z",
+  "login": "paweljakubas",
+  "body": "hi @kitounliu THANK YOU VERY MUCH! Superb and extremely valuable comments!\r\nI will have another iteration then :sweat_smile: and try to improve!",
+  "length": 144,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1242#issuecomment-7800352542"
+}
+{
+  "created_at": "2026-12-17T10:33:51Z",
+  "login": "quantova-inc",
+  "body": "I have already authored two of these lanes.\n\n#1341 is my ML-DSA-44 KES leaf in Sum6KES. Measured, not estimated. Ed25519 hits the exact 448 bytes, ML-DSA-44 is 5364. That takes the header near 6KB, so the size cap has to move past the 5000 guardrail. That is safe. 6KB still fits one TCP round trip, so no extra network hop, and verify adds about 30 microseconds. Vectors are in the PR.\n\nPlutus is already standardised in CIP-0206 at #1300. It adds verifyMlDsaSignature and verifySlhDsaSignature as builtins with a versioned scheme id and 32 crosschecked vectors, and it is at Last Check. This roadmap does not reference it. It should.\n\nI maintain the vectors for both.\n\nPaul, founder of Quantova\n",
+  "length": 697,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-7803101332"
+}
+{
+  "created_at": "2026-12-17T14:32:15Z",
+  "login": "Crypto2099",
+  "body": "I've made a public Gist to try and better explain my rationale for why keys should permanently migrate rather than maintaining a permanent map between legacy identifier and new authorized key. \n\nIt can be found here, comments separately welcomed.\n\nPaging @lehins at his convenience to sanity check my ledger assumptions. \n\nhttps://gist.github.com/Crypto2099/731795ee5ca05f5485a2e4aab7f49c6f",
+  "length": 390,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7809269253"
+}
+{
+  "created_at": "2026-12-17T14:33:23Z",
+  "login": "Crypto2099",
+  "body": "I've made a public Gist to try and better explain my rationale for why keys should permanently migrate rather than maintaining a permanent map between legacy identifier and new authorized key. \n\nIt can be found here, comments separately welcomed.\n\nPaging @lehins at his convenience to sanity check my ledger assumptions. \n\nhttps://gist.github.com/Crypto2099/731795ee5ca05f5485a2e4aab7f49c6f",
+  "length": 390,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#issuecomment-7809303407"
+}
+{
+  "created_at": "2026-12-17T14:43:18Z",
+  "login": "adamrusch",
+  "body": "@cardanobikes Thank you for running these tests and publishing the transactions. It's very helpful to see post-quantum script credentials register, delegate, vote and withdraw on preprod within today's limits.\n\nThe current text states the design envelope per transaction, as you suggest, and uses the two-signature SLH-DSA example. The open question on interim governance protection also points to your measurements here.\n\nYou mention that you haven't tested committee credentials. If you do, we'd be very interested in the results, since the committee is one of the groups that should move first.\n",
+  "length": 598,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7809590508"
+}
+{
+  "created_at": "2026-12-17T16:48:08Z",
+  "login": "rphair",
+  "body": "@pgrange this is a simple enough change that we probably wouldn't have to wait until the next CIP meeting (https://hackmd.io/@cip-editors/150) to progress, though I've tagged it `Triage` in case still not moving along by that time.  We can keep moving this forward with endorsement & merge with consensus from (among any others interested):\r\n* @lehins @Lucsanszky (author & latest maintainer)\r\n* @ch1bo @Crypto2099 (likely most interested editors, though will poll everyone after Ledger confirmation)\r\n\r\nNow that branch content is subject to review & suggestion, If further changes are required please do them with ordinary commits rather than overwriting the branch history with force-pushing (CIP-0001 itself requests this). 🙏",
+  "length": 728,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1370#issuecomment-7813377113"
+}
+{
+  "created_at": "2026-12-17T18:24:46Z",
+  "login": "adamrusch",
+  "body": "@Crypto2099 Thank you for the detailed review and the gist. The new version (86d1379b) works through all of your comments. The main changes:\n\n- **Identifiers.** A DRep or pool that changes its key now gets a new identifier, following your gist. The migration takes effect at the end of the next epoch. Until then it is public and can be withdrawn or replaced. At the boundary the ledger moves the delegations and drops open votes.\n- **Retired means retired.** A retired key can sign nothing, including a last migration. Anyone who has not moved becomes inactive. \"Deprecated\" now has its own effect: no new governance use, while existing use continues.\n- **No way back.** A quantum-resistant or hybrid key cannot be replaced by a classical one.\n- **Committee credentials.** Each one now states whether it is a key or a script, its type, its hash and an optional label.\n- **Ed448.** It is accepted for every role and retired together with Ed25519.\n- **Text.** Your wording suggestions, links and address examples are in, sometimes adapted to the new rules. The #1371 section numbers are gone, and the domain-separation tag and deposits are explained.\n\nOn stake keys, the text says that registration alone does not always expose the key, because the original registration certificate needs no signature. Please correct me if that is wrong.\n\nThe draft differs from your suggestions in three places, and each is an open question:\n\n1. **Readiness before retirement (Question 5).** The draft uses the hard fork threshold, 0.60 for DReps. You suggested the highest applicable threshold, which is 0.75.\n2. **Pending governance actions (Question 3).** The draft removes them at retirement, and they must be submitted again. You suggested that earlier votes stop counting.\n3. **Stake keys (Question 9).** Holders still move funds to a new address. You asked why they do not get the same smooth path as DReps and pools.\n\nOne gap you raised is only partly closed. Someone who forges a key before retirement can still migrate that registration. The notice period makes this visible but does not prevent it (Question 12).\n\nDo you want any of those three changed? And does the migration section match what you had in mind?\n\n",
+  "length": 2209,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7816372615"
+}
+{
+  "created_at": "2026-12-17T20:52:32Z",
+  "login": "Crypto2099",
+  "body": "Note that I've added a dedicated gist for my suggestions r.e. fully migrating DRep and Pool IDs because it overlaps at least 3 or more open PRs relative to the post-quantum migration decisions at this point. \r\n\r\nI'll refrain from re-tagging Alexey here again.\r\n\r\nhttps://gist.github.com/Crypto2099/731795ee5ca05f5485a2e4aab7f49c6f\r\n\r\ncc: @berewt @dkaidalov ",
+  "length": 357,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-7820596821"
+}
+{
+  "created_at": "2026-12-18T04:07:23Z",
+  "login": "colll78",
+  "body": "I would expand this with explicitly the ability to do this for ada which is also a \"native asset\". ",
+  "length": 99,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1374#issuecomment-7829816290"
+}
+{
+  "created_at": "2026-12-18T08:52:41Z",
+  "login": "rphair",
+  "body": "@jtranq I see you've removed the `Draft` status — it's hard to believe, but almost every event in PR review generates an email notification _except for_ this 😜 so please make a comment if this status ever changes again and/or whenever a round of committed updates is finished. 🙏\r\n\r\nThe confirmation here seems dependent on a computational performance assessment so I can only think of tagging our current history of BLS12-381 CIP author(s), maintainers & reviewers + Plutus integrators for a performance review: hopefully to provide justification for a quick confirmation at `Triage` in our next CIP meeting (https://hackmd.io/@cip-editors/150).\r\n\r\nNote we still have this PR open (though appearing very stalled) and I'll add its own contributors to the tag list:\r\n* https://github.com/cardano-foundation/CIPs/pull/1087\r\n\r\n@kwxm @iquerejeta @dkaidalov @euonymos @perturbing @jmagan @SeungheonOh @zliu41\r\n\r\n\r\n",
+  "length": 908,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1364#issuecomment-7835485584"
+}
+{
+  "created_at": "2026-12-18T10:17:15Z",
+  "login": "adamcazes",
+  "body": "confirmed",
+  "length": 9,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1375#issuecomment-7837427818"
+}
+{
+  "created_at": "2026-12-18T10:32:44Z",
+  "login": "edridudi",
+  "body": "Thanks @rphair for the quick review and the Triage tag.\n\nAll changes are in, and validation passes:\n\n- **Format:** the CIP number placeholder is quoted, and the Motivation and Rationale headings match the template.\n- **Outline:** the bold phrases in Motivation, Semantics and Rationale are now H3/H4 headings, with no numbers.\n- **Path to Active:** the Acceptance Criteria now ask for:\n  - issuers from at least two unrelated organisations, at least one with a verifiable (class 0) entry;\n  - at least two consumers from unrelated organisations: at least one wallet and at least one explorer or aggregator, at most one from Gero's organisation;\n  - an independent implementation that agrees with the reference verifier on every test vector.\n- **Implementation Plan:** adds two outreach steps: asking a wallet from an unrelated organisation to read and show declarations, and presenting the format to the explorers and aggregators that collect burn and treasury addresses by hand today. I'll name the wallet here once one agrees.\n\nI'd welcome an early look from @Crypto2099, since this builds directly on CIP-0088's CIP Details field. I'd especially like to know whether a CIP-specific entry there is the right place for it, and whether the class 0 rules for unspendable native scripts look sound.\n",
+  "length": 1297,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1372#issuecomment-7837776680"
+}
+{
+  "created_at": "2026-12-18T10:37:23Z",
+  "login": "mpizenberg",
+  "body": "Nice ^^. Finally getting rid of some junk XD. User-side, it doesn’t seem like it has more risks than what people can already do, which is actually send that junk to an unrecoverable address.\r\nYou seem to address the on-chain effects. What I read makes sense if think (I didn’t read in too much details).\r\nFor offchain, it does mean some people will need to be careful when doing things that rely on supply, with real world impact, or onchain impact like oracles. Since now people need to watch both the `mint` and `relinquish` fields to track it. Otherwise, I like it ^^.",
+  "length": 571,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1374#issuecomment-7837880036"
+}
+{
+  "created_at": "2026-12-18T10:38:09Z",
+  "login": "edridudi",
+  "body": "@rphair a follow-up: #1374 (\"Native Asset Black Hole\") appeared since my last reply and already cites this CIP, so I've aligned the two (commit 000f9e8, validation passes):\n\n- **Supply formula:** total supply is now `minted − burned − relinquished`, with the relinquished term zero until a mechanism like #1374's relinquish field is in force. A declaration stays correct whether or not that field is adopted.\n- **Related Work:** a new section explains how the proposals fit. #1374 removes tokens at the ledger level and needs a hard fork; this CIP describes where the remaining tokens sit and whether they circulate, with no ledger change. Class 0 entries remain useful alongside it, since tokens at unspendable credentials can't be spent in order to be relinquished, and the issuer classes cover tokens their holders intend to keep.\n\n@Crypto2099, since you're the author of #1374 as well as CIP-0088's architect, I'd value your view on whether this reads correctly from your side.\n",
+  "length": 982,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1372#issuecomment-7837896798"
+}
+{
+  "created_at": "2026-12-18T16:47:40Z",
+  "login": "pgrange",
+  "body": "> Suppose my only question is whether this is a proposed change or merely a change to make the specification match the implementation as it exists. Other than that see no reason not to merge swiftly.\n\nIt's a proposed change to the specification.\n\nCIP-0167 doesn't say which format `LocalTxMonitor` serves Dijkstra transactions in. Without that, the Leios prototype node deployed on Musashi served them in the mempool_transaction format, which drops the is_valid flag. A local client can then no longer tell a phase-2-invalid mempool transaction from a valid one, which it could up to Conway. This amendment specifies block_transaction for this protocol, so the node's verdict is served again.\n\nIn the meantime, yes. the Leios prototype node implementation has already been adapted accordingly in IntersectMBO/ouroboros-consensus#2578.",
+  "length": 834,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1370#issuecomment-7847102990"
+}
+{
+  "created_at": "2026-12-18T16:52:14Z",
+  "login": "lukas-aumayr",
+  "body": "Thanks, @rphair, for the review and @Crypto2099 for the encouraging read.\r\n\r\n* Title: happy with \"Contracts cannot keep secrets\"; updated in the file.\r\n* References: converted to GitHub footnotes.\r\n* Additional reviewers: tagging @matteocoppola from FluidTokens / BIFROST, who reviewed the BIFROST section of an earlier draft.\r\n\r\nOn the \"no consensus or ledger changes\" constraint: an opt-in layer could bootstrap the service without a hard fork, but its security is then relative to the stake that opts in rather than total stake, which is in tension with our first goal. Native integration could close that gap later. We'd welcome input from @lehins, @ch1bo and @perturbing on what native integration would enable, and are happy to consider restating this as a trade-off with an Open Question rather than a hard constraint.",
+  "length": 825,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issuecomment-7847238704"
+}
+{
+  "created_at": "2026-12-18T18:38:30Z",
+  "login": "thenic95",
+  "body": "@katomm thanks for checking the implementation against the spec so closely, and for getting it live on preprod. I've updated the CIP to cover each point:\n\n**Spam and unverified submissions:** the spec now says explicitly that tooling may collapse unverified submissions, put them last, and cap how many it lists, ideally stating how many were left out. The cap is for display only: it must not decide what gets verified or hide a verified update. You sounded unsure about capping, so tell me if you'd word this differently.\n\n**Deposit fallback with extra signers:** not a deposit-account update. Every witness must be the deposit key, as you do now.\n\n**Late updates:** these keep their author-endorsed status, with a mandatory \"published after the decision\" label. I know this differs from what we agreed for DRepTalk. Thinking it through again, clarifying an action after ratification is one of the reasons for this CIP, and timing doesn't change who signed. A good example is an audit trail: after enactment, the authors, and administrators who signed the original proposal, could use addendums to report on milestones, spending and deliverables, all signed, ordered and tied to the action. In the future we could maybe build on that to create an on-chain audit status for proposals. That would be a separate CIP, but it's a good reason not to treat late updates as second-class. Does that work for you?\n\n**Conflicting updates:** two conflicting author-complete updates both lose eligibility until resolved. A partially signed update can't do that to an author-complete one, otherwise a single co-author could block the rest.\n\n**Supersedes edge cases:** a missing number, or one that isn't lower than the update's own, has no effect and gets a warning. A shared number applies to all verified updates with that number, which gives authors a way to resolve a conflict. Only an author-complete update can displace an author-complete one.\n\n**Withdrawal and supersedes:** it can be superseded, but only by an author-complete update, and the withdrawal stays visible with a \"withdrawn, later reinstated\" notice.\n\n**Authors unknown:** no part in numbering, conflicts or `supersedes` until the original metadata is verified.\n\n**Context URLs:** inlining is recommended. There is one canonical URL (raw GitHub, `master`), resolved from a bundled copy, and you may keep accepting the other `master` forms. Commit-pinned URLs are optional: fetch and accept if identical to the bundled copy. If a context can't be resolved, the result is \"could not be checked\" rather than \"invalid\".\n\n**Scope constraints:** left to humans. Tooling should flag what it notices, but isn't expected to detect widening from `bindingStatements`.\n\nOne more thing I noticed along the way: signatures only cover `body`, so anyone can reformat a signed document and anchor the copy under a new `dataHash`. If conflicts are detected by `dataHash`, that copy conflicts with the genuine update and removes its author-endorsed status. The spec now compares canonicalized bodies instead.\n\nFor DRepTalk, I think this means changes to late updates, conflict detection, conflicts with partially signed updates, and the reinstated notice. I'm happy to open a PR for those.\n\n@rphair this should cover all the open questions, pending katomm's view on late updates and capping.\n",
+  "length": 3331,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7849907922"
+}
+{
+  "created_at": "2026-12-19T09:33:23Z",
+  "login": "rphair",
+  "body": "@thenic95 that's great: looks like https://github.com/cardano-foundation/CIPs/pull/1180/changes/4e91998eb5ba2c261f934873dd35a3569264cbc9 fully addresses @katomm's https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7751243292 and we can surely wait for his approval but otherwise the subjective status would be \"merge unless no dispute\" and hopefully @Crypto2099 @Ryun1 will also review to their satisfaction before the next meeting.",
+  "length": 447,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1180#issuecomment-7864705422"
+}
+{
+  "created_at": "2026-12-19T10:42:52Z",
+  "login": "rphair",
+  "body": "Apologies if everyone has read this already but I could not resist including it here (cc @wolf31o2): [What does a post-quantum Cardano node cost? We built one to find out](https://medium.com/@blinklabs_io/what-does-a-post-quantum-cardano-node-cost-we-built-one-to-find-out-3049cdfb2052) — an practical approach which addresses trade-offs between PQ components which may help in this discussion.\r\n\r\nOne thing I hadn't realised in review (if I haven't misunderstood now) is that [CIP-0206](https://github.com/cardano-foundation/CIPs/tree/master/CIP-0206) calls for tagging every key & signature with its algorithm... which makes such tagging also sensible for every algorithm in use (not just CIP-0206's ML-DSA and SLH-DSA).  cc @quantova-inc",
+  "length": 740,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-7865577017"
+}
+{
+  "created_at": "2026-12-19T12:05:48Z",
+  "login": "quantova-inc",
+  "body": "@rphair CIP-0206 tags every key and every signature with its own algorithm identifier. A verifier reads the scheme straight off the data and never has to guess which one it is looking at. That was deliberate. The moment a chain holds more than one signature scheme, inferring the algorithm from length or position gets fragile, and a wrong assumption there is a real security hole, so the tag is explicit from day one.\n\nThe same rule belongs on every algorithm in use, not just ML-DSA and SLH-DSA. It costs almost nothing on the wire and it keeps the format clean as schemes come and go over the years, so an older verifier meeting a newer scheme rejects it cleanly instead of misreading it. I can help tighten the wording if this moves into the spec.\n",
+  "length": 752,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-7866738737"
+}
+{
+  "created_at": "2026-12-19T15:11:35Z",
+  "login": "Cerkoryn",
+  "body": "I agree with @dkaidalov and @Crypto2099 that we should be able to [retire algorithms independently](https://github.com/cardano-foundation/CIPs/pull/1346#discussion_r4978673342).\n\nI'd like to take this a step further and propose that we generalize the existing `acceptedAlgorithms` protocol parameter to support four states for each algorithm and credential role.\n\n- `Active` — new credentials can be created and used.\n- `Deprecated` — existing credentials can be used, but no new credentials or outputs can be created.\n- `RecoveryOnly` — ordinary signatures are rejected, but explicitly supported recovery operations remain available through #1347.\n- `Disabled` — neither ordinary authorization nor recovery is permitted.\n\nThis would allow us to independently deprecate Ed25519 while retaining Ed448, for example, and reuse the same mechanism if we ever need to replace a PQ algorithm in the future.\n\nCould we treat PQ Readiness and PQ Enabled as milestones in a possible migration strategy, while defining the actual ledger rules against these individual algorithm statuses?\n\nI think this would also help us address Open Questions 6, 7 and 10 together.",
+  "length": 1153,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7869421150"
+}
+{
+  "created_at": "2026-12-19T15:53:27Z",
+  "login": "Crypto2099",
+  "body": "@Cerkoryn I'm not sure we need to introduce a new \"status\" that either enables/disables the recovery method. I think that is more an answer to the question of \"what happens when an algorithm becomes retired\" as I believe it will remain controversial and one of the big \"battlegrounds\" of the PQ era for \"What do we do with keys that don't migrate?\".\r\n\r\nI think the \"recovery\" option would only be likely to be available for rewards and payment key roles anyway, there's not really a need to \"recover\" SPO/DRep/other credentials. So I think \"recovery\" either becomes an option for Ed25519 keys when it becomes disabled or not depending on community sentiment and our belief in the security of the implementation. At that point \"Recovery\" actually becomes its own type of hybrid signature method.",
+  "length": 794,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7870041278"
+}
+{
+  "created_at": "2026-12-19T17:55:36Z",
+  "login": "Cerkoryn",
+  "body": "Thanks @Crypto2099 — agreed that keeping `#1346` on its 3-state enum (`active` / `deprecated` / `retired`) and leaving recovery policy to `#1347` is the cleaner path to getting minimal PQ readiness onto mainnet sooner.\n\nI did a consistency pass across all five post-quantum CIPs (#1341, #1346, #1347, #1371, #1373) and opened a small PR against this branch: https://github.com/adamrusch/CIPs/pull/9\n\n**Summary of changes for #1346:**\n- Keep `acceptedAlgorithms` on the 3-state per-`(alg_id, role)` lifecycle (`0 active / 1 deprecated / 2 retired`), explicitly deferring recovery semantics to `#1347`.\n- Start `pool_cold` as `retired` for Ed448 and PQ algorithms until consensus supports them, with fail-closed defaults for omitted map entries (subject to `Changing a status` limits).\n- Allow deprecating non-classical payment/stake schemes under `#1346` while reserving payment/stake retirement for `#1347` (or a hard fork); scope payment/stake deprecation normatively to new outputs (including change and collateral returns) and flag bare stake-registration `alg_id` visibility.\n- Fix remaining `\"accepted\"` → `\"active\"` target wording, record verified `alg_id` for DRep and pool credentials (pre-fork entries as Ed25519), check pending migration key destinations at `n + 2` enactment, and narrow pending-action removal to unratified actions holding a current vote under the retired `(alg_id, role)` (with descendants; ratified actions untouched).\n- Replace colliding address placeholders with `0x0100`/`0x0101` and add a registry coordination note for merged CIP-0206.\n\n**Strategic questions intentionally left open for discussion:** independent Ed25519/Ed448 retirement, return-to-classical policy (OQ 6), Pool ID continuity (`#1346` vs. `#1373`), shared numeric registry alignment with merged CIP-0206, and Plutus V3 DRep tag-18 / tagged `Address` compatibility.",
+  "length": 1866,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1346#issuecomment-7871889983"
+}
+{
+  "created_at": "2026-12-19T17:55:37Z",
+  "login": "Cerkoryn",
+  "body": "I did a consistency pass across all five post-quantum CIPs (#1341, #1346, #1347, #1371, #1373) and opened a small PR against this branch: https://github.com/adamrusch/CIPs/pull/10\n\n**Summary of changes for #1347:**\n- Parameterize `legacyReceivingDeadline`, `retirementEpoch`, and `emergencyRekey` by `[alg_id, alg_role]` (`payment`/`stake`) and `stakeCutoverEpoch` by `alg_id`, with an explicit Ed25519/Ed448 equality constraint while joint classical retirement remains in place.\n- Derive effective status cleanly from `acceptedAlgorithms` plus each entry's schedules (without mutating `acceptedAlgorithms` at `eR`), ensuring `emergencyRekey` / reached `eR` always yields the rekeyed state and applying `#1346`'s active-algorithm-per-role invariant to effective status.\n- Gate each algorithm's stage entries on that affected algorithm being governance-retired (generalizing `Governance PQ Enabled` for repeat retirements).\n- Generalize operative rules, active-only destinations, Byron output coverage, role-less key-hash fallback (`payment` role), and credential hashing (Ed448 and all non-Ed25519 algorithms).\n- Scope escrow inflows to payment retirements only and generalize legacy escrow to per-retirement-epoch cohorts `(E_r, eEnd_r)` with `escrowDurationEpochs >= 1`.\n\n**Strategic questions intentionally left open for discussion:** decoupling `pool_cold` from `Governance PQ Enabled` so `emergencyRekey` is not blocked on consensus PQ cold keys (OQ 11), whether `emergencyRekey` should also support an emergency stake cutover, bare stake-registration `alg_id` visibility (OQ 10), recovery proof sizing vs. `maxTxSize`, and narrowing recovery scope for native scripts / DReps / pools.",
+  "length": 1689,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1347#issuecomment-7871890236"
+}
+{
+  "created_at": "2026-12-19T17:55:38Z",
+  "login": "Cerkoryn",
+  "body": "I did a consistency pass across all five post-quantum CIPs (#1341, #1346, #1347, #1371, #1373) and opened a small PR against this branch: https://github.com/disassembler/CIPs/pull/1\n\n**Summary of changes for #1373 (CIP-0175):**\n- Split Acceptance Criteria into independently deployable Core SPO Hot Credentials vs. Post-Quantum Readiness Extension so SPO hot voting can ship without waiting on cold-key rotation or pool-update extensions.\n- Add `pool_hot_credential = [0, alg_id, addr_keyhash] / [1, script_hash]` from PQ Readiness so `active`-only hot assignments are enforceable without a hot-key witness (keeping `StakePoolVoter` unchanged), and record verified `alg_id` for `poolColdCreds` from registration or rotation witnesses.\n- Stage cold-credential rotation to boundary `n + 2` for Praos forecast safety, require pending withdrawals/replacements before the consensus forecast cutoff, add `credential / null` withdrawal encoding, and clarify `Hot` vote invalidation at enactment.\n- Fix remaining `\"accepted\"` → `\"active\"` target wording, remove the retired-cold-key rotation exception (consistent with `#1346`), mark return-to-classical as open alongside `#1346` OQ 6, and make `pool_update` owner witnesses unambiguous (new owners if `owners` is updated; otherwise current owners).\n\n**Strategic questions intentionally left open for discussion:** Pool ID continuity (`#1346` vs. `#1373`), return-to-classical policy (`#1346` OQ 6), and `poolColdCreds` cleanup on pool retirement.",
+  "length": 1489,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1373#issuecomment-7871890474"
+}
+{
+  "created_at": "2026-12-19T17:55:39Z",
+  "login": "Cerkoryn",
+  "body": "I did a consistency pass across all five post-quantum CIPs (#1341, #1346, #1347, #1371, #1373) and opened a small cross-reference PR against this branch: https://github.com/dkaidalov/CIPs/pull/1\n\n**Summary of changes for #1371:**\n- Cross-reference CIP-0213 (#1341) in §2.2.4 to distinguish a Sum6KES leaf identifier from a full KES construction identifier.\n- Cross-reference `#1346` under Table 7 (§2.4.2) to note that Step 3 requires creation-time scheme visibility and that a deferred-enforcement hybrid is a distinct authorization rule that should use its own algorithm identifier rather than altering verification semantics via a status change.\n\n**Open alignment items across the suite:** coordinating a single algorithm identifier registry with merged CIP-0206 / `#1346` / `#1341`, and reconciling `BindCert` vs. `#1346`/`#1373` pool and DRep identity models.",
+  "length": 864,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-7871890720"
+}
+{
+  "created_at": "2026-12-19T17:55:39Z",
+  "login": "Cerkoryn",
+  "body": "I did a consistency pass across all five post-quantum CIPs (#1341, #1346, #1347, #1371, #1373) and opened a small clarification PR against this branch: https://github.com/quantova-inc/CIPs/pull/1\n\n**Summary of changes for #1341 (CIP-0213):**\n- Clarify under *Leaf scheme identifier* that Sum6KES leaf IDs (`1 = Ed25519`, `2 = ML-DSA-44`) are scoped strictly to Sum6KES leaves—separate from transaction credential `alg_id`s (`#1346`) and full KES construction identifiers (`#1371`).\n\n**Open alignment items across the suite:** comparing plain `Sum6KES` vs. `#1371`'s `HashedCompactSum6`, specifying the leaf ID's CDDL and cold-key signature coverage, and keeping identifier namespaces explicitly aligned with merged CIP-0206 and `#1346`.",
+  "length": 736,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7871890953"
+}
+{
+  "created_at": "2026-12-19T23:18:53Z",
+  "login": "colll78",
+  "body": "Afaik Aggelos published a paper that proposes a solution to this. I haven't read the CPS yet, but I'm looking forward to the CIP. ",
+  "length": 130,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issuecomment-7876543560"
+}
+{
+  "created_at": "2026-12-20T02:32:28Z",
+  "login": "Crypto2099",
+  "body": "Hey @edridudi seems like a straight-forward one here, but we'll need you to mark it ready for review before we can approve and get it merged.",
+  "length": 141,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1376#issuecomment-7879061293"
+}
+{
+  "created_at": "2026-12-20T09:08:16Z",
+  "login": "rphair",
+  "body": "@colll78 is it this one: [Cardinal: Bridging Bitcoin with Ownership Preservation](https://eprint.iacr.org/2025/2196) = currently [footnote # 26](https://github.com/lukas-aumayr/CIPs/blob/619fdbb02c357f6b6bea577b9cbdf9615427d7b7/CPS-XXXX/README.md#copyright)? cc @solegga",
+  "length": 270,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issuecomment-7883949593"
+}
+{
+  "created_at": "2026-12-20T14:04:38Z",
+  "login": "edridudi",
+  "body": "Thanks both. Yes, I made it a draft only until our attestation manifest went live at `cip30dl.gerowallet.io`. That is deploying now, so this is good to merge.",
+  "length": 158,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1376#issuecomment-7888085582"
+}
+{
+  "created_at": "2026-12-20T18:51:57Z",
+  "login": "scasplte2",
+  "body": "Implementing these vectors in an alternative client, I can verify all 30 but am unable to regenerate the ML-DSA keys from the master seed as the text describes.\r\n\r\nThe text says the KES leaf seed is used as the ML-DSA seed, i.e. ξ in FIPS 204 ML-DSA.KeyGen_internal(ξ). The reference instead seeds a ChaCha20 RNG with the leaf seed and lets keygen draw from it, so ξ is the first 32 bytes of that stream: [`kes-mldsa/src/main.rs` L149–150](https://github.com/quantova-inc/cardano-pq-tooling/blob/eec34182973251b48323993419368ec52638475b/kes-mldsa/src/main.rs#L149-L150).\r\n\r\nSum6 root for the vectors' master seed (2a…2a):\r\n- ξ = leaf seed: `fac654008877f03294cd2f45da79f69510588747b4a92b77264d36c22820d40d` (same from our code and from Go's crypto/mldsa)\r\n- test-vectors.json: `578bb4436bcfb3eea7de5c8d1821e48310bb14369692d4d10443fcd6a613a15f`\r\n\r\nVerification is unaffected. Key generation and evolution aren't interoperable until the text or the vectors change. Which is intended?\r\n",
+  "length": 983,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7892508848"
+}
+{
+  "created_at": "2026-12-21T14:37:54Z",
+  "login": "quantova-inc",
+  "body": "The leaf seed is the ML-DSA seed. It goes straight into ML-DSA.KeyGen_internal as ξ with nothing derived in between, so any FIPS 204 implementation regenerates the same leaf key and the same root from the master seed. That is what the Leaf and key generation section specifies and it is the path I meant.\n\nThe reference harness was the odd one out. It ran the seed through a ChaCha20 draw first as a convenience and that pushed ξ one step off the leaf seed, which was never part of the spec. I have taken that out, keyed the leaf with keygen_from_seed and regenerated the vectors. Over the master seed 2a..2a the depth 6 ML-DSA-44 root is now fac654008877f03294cd2f45da79f69510588747b4a92b77264d36c22820d40d, the value any FIPS 204 implementation lands on. Ed25519 is untouched and all 64 periods still sign, verify and reject at the exact sizes.\n\nThe regenerated test-vectors.json is on the PR and the keygen change is in the cardano-pq-tooling reference, so key generation and evolution reproduce end to end from the master seed.",
+  "length": 1031,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1341#issuecomment-7915735717"
+}
+{
+  "created_at": "2026-12-21T15:50:42Z",
+  "login": "yHSJ",
+  "body": "I have not really thought about solutions to this problem, so I am looking forward to reading some proposed solutions from others.",
+  "length": 130,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issuecomment-7917882580"
+}
+{
+  "created_at": "2026-12-21T16:00:51Z",
+  "login": "colll78",
+  "body": "> @colll78 is it this one: [Cardinal: Bridging Bitcoin with Ownership Preservation](https://eprint.iacr.org/2025/2196) = currently [footnote # 26](https://github.com/lukas-aumayr/CIPs/blob/619fdbb02c357f6b6bea577b9cbdf9615427d7b7/CPS-XXXX/README.md#copyright)? cc @solegga\r\n\r\nNo. In-fact I'm realizing now that what I am thinking of is not yet released. ",
+  "length": 354,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1363#issuecomment-7918176836"
+}
+{
+  "created_at": "2026-12-21T16:04:59Z",
+  "login": "colll78",
+  "body": ">### Example 1: Unwanted Airdrops\r\n\r\nThis is also handled by Protected Addresses CIP. \r\n\r\nAlso, I would suggest removing the specific proposed changed structure to the tx body and keeping the proposal geared towards the intended feature and its properties. The goal right now for transactions is \"less is more\", ie. expressing more information with less bytes. Introducing new fields is counterproductive to that goal.\r\n\r\nFor instance, you could see this being supported in a new mechanism that doesn't allow scripts to be executed in the same transaction and simply allows burning of all native assets via the transaction's `minted_value` field. Or having some type of terminal output that just deletes non-ada value in it from ledger state. ",
+  "length": 743,
+  "html_url": "https://github.com/cardano-foundation/CIPs/pull/1374#issuecomment-7918301357"
+}
