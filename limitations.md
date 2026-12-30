@@ -67,8 +67,8 @@ This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuec
 
 As tentatively measured in late December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters" in review sizes: mainly inflating contributions from the many-pointed reviews beginning in this period.  These include:
 
-* spelling corrections on long lines: very short change suggestions within text passages containing hundreds of characters
-* changes to line spacing, heading levels, list format, or numbering; often applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
+* spelling corrections on long lines: very short change suggestions within text passages containing hundreds of characters;
+* changes to line spacing, heading levels, list format, or numbering; often applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages.
 
 Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, to measure all aspects of review we must apply an algorithm that reliably calculates the size of ***any*** deliberate change vs. the original:
 
@@ -82,17 +82,16 @@ Unfortunately, the Levenshtein calculation algorithm is most readily available o
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
-A complete rewrite of the current utility into a JS-based language would allow adding the Levenstein algorithm and would likely run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
+A complete rewrite of the current utility into a JS-based language would allow adding the Levenstein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
+* After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour (and rising).
+* This often leads to HTTP failures from GitHub API over mobile-based connections and sometimes over broadband in non-Western countries.
+* Therefore any reliable code running from a user endpoint would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
 
-### GitHub API bandwidth can be insufficient for a complete collection & report
+#### Running from within target repo will eliminate network problems
 
-After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour.
+Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports.
 
-This often leading to HTTP failures over mobile-based connections and sometimes over broadband in non-Western countries: therefore any reliable code would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
-
-Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports:
-
-### Elimination of any user software or platform requirements
+#### Elimination of any user software or platform requirements
 
 This would also make the reporting data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without mandating the basics of a Linux environment, as we have, to run the scripts or search the results.
 
