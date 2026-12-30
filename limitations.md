@@ -42,7 +42,7 @@ Making these changes before proceeding with any further statistics is vital to o
 * All editorial reviewers should feel free reviewing according to their own styles, without having to think how they might be either penalised or unduly rewarded for making "trivial" corrections: especially since "triviality" is highly subjective & generally even small changes contribute to document quality.
 * In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little free time on their hands — and therefore these community members, as well as editors, should never be troubled by the results of an analytic algorithm which allowed "gaming" results of potential economic value.
 
-This will also be a requirement to continue "trend" results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
+This will also be a requirement to continue "trend" results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends#current-result) recently generated:
 
 * Though the progression over the already-charted time period will still be valid, the attenuation from the above 2 factors (long quotes + big diffs for simple changes) will cause a reduction in review volume as soon as this update is made.
 * Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the charted figure and the real review contribution that it represents.
