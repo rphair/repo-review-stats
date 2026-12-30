@@ -97,34 +97,34 @@ This would also make the reported data available over the web browser, while giv
 
 ### Proposed design based on search of possible approaches
 
-With endorsement by stakeholders on the reference repository — to _**first** confirm_ that the result would be desirable by editors and our contributing community — the following AI Internet searches suggest an adaptable design that would run efficiently and work simiarly to existing tooling on our reference repository:
+With endorsement by stakeholders on the reference repository — _**first** confirming_ that the result would be desirable by editors and our contributing community — the following AI Internet searches suggest an adaptable design that would run efficiently and work simiarly to existing tooling on our reference repository:
 
 ([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
 
-This suggests that we should avoid the usual recommendation to create a "GitHub App" and "GitHub App token" because of the requirement that it be approved by the centralised (and currently unknown) owners of our reference repository.
+This suggests that we should avoid the usual recommendation to create a "GitHub App" with "GitHub App token" because of the requirement that these be approved and issued by the centralised (and currently unknown) owners of our reference repository.
 
-This is mainly true because our reference repository requires approval of 2 collaborators (none of our designated "editors" have "owner" privileges) before any file can be posted... and therefore impossible to do automatically.  The results would have to be available only through the output of the workflow scripts themselves.
+This is a serious restriction because our reference repository requires approval of 2 collaborators (none of our designated "editors" have "owner" privileges) before any file can be created or updated... therefore impossible to do automatically.  The results would have to be available only through the output of the workflow scripts themselves.
 
 ([how would github ci script output be read online](https://www.google.com/search?q=how+would+github+ci+script+output+be+read+online))
 
-That output would be available on the Actions tab: which, on our reference repository, is already being used for consistency checks of standards documents, broken link checking, etc.  This should also provide links to manually re-run the analytics on demand (as limited by GitHub's own bandwidth rules).
+That output would be available on the Actions tab: which, on our reference repository, is already being used for consistency checks of standards documents, broken link checking, etc.  This would provide links to regenerate the source data ("collection") or manually re-run the analytics ("reporting").
 
 ([how can github CI scripts keep persistent data](https://www.google.com/search?q=how+can+github+CI+scripts+keep+persistent+data))
 
 This is an issue because these two processes must be kept separate for consistency reasons:
 
-1.  The review collection (as per `rr-collect` in this version) only needs to happen daily at most, likely on a time schedule like UNIX `cron`: because this collects *all* data that might be used in reporting.
-2.  The review reporting (as per `rr-report` in this version) will need to happen on demand: since every report may be interested in a different time period, and different GitHub users selected, as in our existing reports.  (This may also happen on a time schedule with settings for a default report.)
+1.  The review collection (`rr-collect` in this version) only needs to happen daily at most, likely on a time schedule like UNIX `cron`: because this collects *all* data that might be used in reporting.
+2.  The review reporting (`rr-report` in this version) will need to happen on demand: since every report may cover a different time period, with different GitHub users selected: as in our existing reports.  (This may also happen on a time schedule with settings for a default report.)
 
-So the program in step 1 must leave data for step 2, without using files in the GitHub repo: which limits us to "built-in GitHub storage features" — with "GitHub Actions Cache" particularly recommended for dependent modules that run separately within 7 days.
+So the program in step 1 must leave persistent data for step 2, _**without** using files_ in the GitHub repo: which limits us to "built-in GitHub storage features" — with "GitHub Actions Cache" particularly recommended for dependent modules that run separately within 7 days.
 
 ([how can github ci scripts keep temporary data in actions cache](https://www.google.com/search?q=how+can+github+ci+scripts+keep+temporary+data+in+actions+cache))
 
-This suggests the flat `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a simple database of key-value pairs which will persist for 7 days: so the most recently generated data will always last through the next daily update _and_ supply all data needed by the reporting tool.
+This suggests our currently used `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a simple database of key-value pairs which will persist for 7 days: so the most recently generated data will always last through the next daily update _and_ supply all data needed by the reporting tool.
 
 ([how can github scripts be run at time-of-day intervals](https://www.google.com/search?q=how+can+github+scripts+be+run+at+time-of-day+intervals))
 
-This confirms that GitHub Workflow has something like `cron` which can be used both to invoke the data-collection script daily and to generate reports for any time interval.
+This confirms that GitHub Workflow has something like `cron` which can be used both to invoke the data-collection script daily and to generate automatic reports over any time interval.
 
 ### Questions?  Ideas?  Special requests?
 
