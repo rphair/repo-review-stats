@@ -23,16 +23,16 @@ Though not significant up through & including summaries generated through Novemb
 1. stripping out quotations before measuring the review size;
 2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text obtained from the GitHub API.
 
-Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script to a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
+Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script into a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
 
-3. move both the data collection and reporting (currently with the [`rr-report`](https://github.com/rphair/repo-review-stats/blob/main/rr-report) script) into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
+3. move both the data collection <ins>and</ins> reporting (currently with the [`rr-report`](https://github.com/rphair/repo-review-stats/blob/main/rr-report) script) into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
 
-The latter point is also essential for social and professional reasons... most importantly:
+Change # 3 is also essential for social and professional reasons; most importantly:
 
-* The GitHub CI code would then be subject to peer and editorial review before including it in the reference repository.
-* Once approved and included there, it would then have proper acceptance to use in official project analytics and to fairly answer long-term questions about funding distribution for the project.
+* The GitHub CI code would then be subject to peer and editorial review before including it in the reference repository: which would include agreement to accept results as a fair analysis of review.
+* Once approved and included there, these analytics would then have proper status to use in official project reporting and to fairly answer long-term questions about funding distribution for the project.
 
-## When will/can the necessary improvements be made?
+## When can the necessary improvements be made?
 
 > [!IMPORTANT]  
 > Until asserted by the reference repository owner _and/or_ other editorial reviewers that these statistics are desirable in the long term, the code here will remain as a proof-of-concept _but with **no further updates**_ to the [generated reports](https://github.com/rphair/repo-review-stats/tree/main/reports).
