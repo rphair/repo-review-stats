@@ -18,12 +18,12 @@ The current month at the time of this writing (December 2026) has seen new revie
 
 ## How can we adjust our review analtyics accordingly?
 
-Though not significant up through & including summaries generated through November 2026, this tool will have to be upgraded with 2 new features to rationalise each anomaly:
+Though not causing problems in summaries or reports generated through November 2026, to continue through December 2026 and beyond we would need 2 new features to address each anomaly:
 
 1. stripping out quotations before measuring the review size;
 2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text obtained from the GitHub API.
 
-Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script into a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
+Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script into a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
 
 3. move both the data collection <ins>and</ins> reporting (currently with the [`rr-report`](https://github.com/rphair/repo-review-stats/blob/main/rr-report) script) into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
 
@@ -39,13 +39,13 @@ Change # 3 is also essential for social and professional reasons; most important
 
 Making these changes before proceeding with any further statistics is vital to our community of reviewers because:
 
-* All editorial reviewers should feel free reviewing according to their own styles: without thinking either of how they might be penalised or unduly rewarded for making "trivial" corrections — since "triviality" is highly subjective & generally even small changes contribute to document quality.
-* In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little time on their hands — and therefore these community members, as well as editors, should never be bothered by the results of an analytic algorithm that allowed "gaming" results of potential economic value.
+* All editorial reviewers should feel free reviewing according to their own styles, without having to think how they might be either penalised or unduly rewarded for making "trivial" corrections: especially since "triviality" is highly subjective & generally even small changes contribute to document quality.
+* In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little free time on their hands — and therefore these community members, as well as editors, should never be troubled by the results of an analytic algorithm which allowed "gaming" results of potential economic value.
 
-Particularly, to extend results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
+This will also be a requirement to continue "trend" results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
 
-* Though its progression over this time period is still valid, the attenuation of the above 2 factors (long quotes and inflated diffs) will cause a reduction in review volume as soon as this "fair" strategy is implemented.
-* Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the "number" and the real review contribution that it represents.
+* Though the progression over the already-charted time period will still be valid, the attenuation from the above 2 factors (long quotes + big diffs for simple changes) will cause a reduction in review volume as soon as this update is made.
+* Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the charted figure and the real review contribution that it represents.
 
 ### Step 1: Strip quotations from all review text
 
@@ -78,7 +78,7 @@ Generally these are interspersed with technical review suggestions: and since *e
 
 The last step must be done recursively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
 
-However, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka- weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement.
+However, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement.
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
