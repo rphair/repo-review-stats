@@ -44,7 +44,7 @@ Making these changes before proceeding with any further statistics is vital to o
 
 This will also be a requirement to continue "trend" results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends#current-result) recently generated:
 
-* Though the progression over the already-charted time period will still be valid, the attenuation from the above 2 factors (long quotes + big diffs for simple changes) will cause a reduction in review volume as soon as this update is made.
+* Though the progression over the already-charted time period will still be valid, the attenuation from the above 2 factors (long quotes + big diffs for little changes) will cause a reduction in review volume as soon as this update is made.
 * Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the charted figure and the real review contribution that it represents.
 
 ### Step 1: Strip quotations from all review text
@@ -54,14 +54,14 @@ The sizes of GitHub comments — no matter whether they are taken from issue/PR 
 This procedure may be non-trivial because of a variety of syntax that may be acceptable to the GitHub UI to indicate a quotation, e.g.:
 
 * acceptable HTML equivalents to the Markdown `>` syntax
-* anything following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
+* anything including & following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
 
 Therefore, though the requirement is simple:
 
 * It can't be implemented hastily because of the number of special cases involved.
 * A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
 
-An ancient example showing the potential impact of quotations if not removed = here — note other more recent examples show long blockquotes of entire comments with relatively short replies: these have the greatest impact on review results.
+This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportinately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring from certain reviewers or in other common circumstances.
 
 ### Step 2: Include only Levenshtein distance of review suggestions
 
