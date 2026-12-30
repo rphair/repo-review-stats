@@ -13,7 +13,7 @@ For 6 months this tool has provided broadly useful statistics, including:
 
 The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quoted comments (markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
+1. quoted comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
 2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which, by GitHub review syntax, include the entire updated passage in the size of the review comment.
 
 ## How can we adjust our review analtyics accordingly?
@@ -21,11 +21,11 @@ The current month at the time of this writing (December 2026) has seen new revie
 Though not significant up through & including summaries generated through November 2026, this tool will have to be upgraded with 2 new features to rationalise each anomaly:
 
 1. stripping out quotations before measuring the review size;
-2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text as obtained from the GitHub API;
+2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text obtained from the GitHub API.
 
-... and since change # 2 would require conversion of these intentionally simple user-level shell scripts to a Javascript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
+Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script to a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
 
-3. move both the data collection and reporting into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
+3. move both the data collection and reporting (currently with the [`rr-report`](https://github.com/rphair/repo-review-stats/blob/main/rr-report) script) into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
 
 The latter point is also essential for social and professional reasons... most importantly:
 
