@@ -65,20 +65,20 @@ This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuec
 
 ### Step 2: Include only Levenshtein distance of review suggestions
 
-As tentatively measured in mid-December 2026 (commit [b919bd6](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review suggestions disproportionate to the affected text account for tens of thousands of "characters" per month: mainly inflating contributions in long-content reviews appearing as of this period.  These include:
+As tentatively measured in mid-December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters": mainly inflating contributions in many-pointed reviews appearing as of this period.  These include:
 
-* spelling corrections on long lines: short changes to text passages containing hundreds of characters
-* changes to line spacing, heading format, or numbering, applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
+* spelling corrections on long lines: very short change suggestions within text passages containing hundreds of characters
+* changes to line spacing, heading format, or numbering; often applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
 
-Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, we must apply an algorithm that reliably calculates the size of ***any*** deliberate change from the original:
+Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, to measure all aspects of review we must apply an algorithm that reliably calculates the size of ***any*** deliberate change vs. the original:
 
-* The original context — the part affected by the reviewer's ```` ```suggestion ```` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
+* The original context — the part affected by the reviewer's ```` ```suggestion ```` text, displayed in red on the GitHub UI before the "suggestion" in green — is readily available from the GitHub API data structure (though not currently extracted or measured).
 * The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
-* Then the Levenshtein distance of each `suggestion` block is calculated with targeted text, and accumulated in the total review size.
+* Then the Levenshtein distance of each `suggestion` block is calculated vs. the targeted text, and accumulated in the total review size along with the remaining text in the review comment.
 
 The last step must be done recursively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
 
-However, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement.
+However, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current tool version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement:
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
