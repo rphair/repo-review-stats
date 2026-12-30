@@ -63,7 +63,7 @@ Therefore, though the requirement is simple:
 
 This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportinately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring repeatedly or habitually from certain reviewers or in other common circumstances.
 
-### Step 2: Include only Levenshtein distance of review suggestions
+### Step 2: Include only Levenshtein distance of suggested changes
 
 As tentatively measured in mid-December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters": mainly inflating contributions in many-pointed reviews appearing as of this period.  These include:
 
