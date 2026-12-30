@@ -120,11 +120,11 @@ So the program in step 1 must leave data for step 2, without using files in the 
 
 ([how can github ci scripts keep temporary data in actions cache](https://www.google.com/search?q=how+can+github+ci+scripts+keep+temporary+data+in+actions+cache))
 
-This suggests the flat text `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a persistent database of key-value pairs which will last 7 days: therefore the most recently generated data will always last through the next daily update: supplying the reporting tool run daily or on-demand.
+This suggests the flat `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a simple database of key-value pairs which will persist for 7 days: so the most recently generated data will always last through the next daily update _and_ supply all data needed by the reporting tool.
 
 ([how can github scripts be run at time-of-day intervals](https://www.google.com/search?q=how+can+github+scripts+be+run+at+time-of-day+intervals))
 
-This confirms that GitHub Workflow has something like `cron` that can be used to daily invoke both the data-collection script and the default reporting script.
+This confirms that GitHub Workflow has something like `cron` which can be used both to invoke the data-collection script daily and to generate reports for any time interval.
 
 ### Questions?  Ideas?  Special requests?
 
