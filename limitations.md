@@ -65,7 +65,7 @@ This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuec
 
 ### Step 2: Include only Levenshtein distance of review suggestions
 
-As tentatively measured in mid-December 2026 (https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4), review suggestions disproportionate to the affected text account for tens of thousands of "characters" per month: mainly inflating contributions in long-content reviews appearing as of this period.  These include:
+As tentatively measured in mid-December 2026 (commit [b919bd6](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review suggestions disproportionate to the affected text account for tens of thousands of "characters" per month: mainly inflating contributions in long-content reviews appearing as of this period.  These include:
 
 * spelling corrections on long lines: short changes to text passages containing hundreds of characters
 * changes to line spacing, heading format, or numbering, applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
