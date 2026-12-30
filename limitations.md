@@ -1,18 +1,22 @@
-## Limitations & next steps
+# Limitations & next steps
 
 > [!NOTE]  
-> This project's "reference repository" is [Cardano's `CIPs` repository on GitHub](https://github.com/cardano-foundation/CIPs): a target of regular, exponentially increasing human review (via near-daily submitted issues and PRs) on group-edited, peer-reviewed technical standards documents.
+> This project's "reference repository" is [Cardano's `CIPs` repository on GitHub](https://github.com/cardano-foundation/CIPs): a target of exponentially increasing review from unpredictable sources (via near-daily submitted issues and PRs) on group-edited, peer-reviewed technical standards documents.
 
-After 6 months of providing useful statistics for this project's reference repository, including:
+## What happened in the reference repository?
 
-- observation of total review volume over time (e.g. a recently produced [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
-- workflow observation & potential balancing between editorial reviewers
-- relative contributions of community members, to identify & potentially compensate top contributors
+After 6 months of this tool providing broadly useful statistics, including:
+
+* observation of total review volume over time (e.g. a recently produced [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
+* workflow observation & potential balancing between editorial reviewers
+* relative contributions of community members, to identify & potentially compensate top contributors
 
 ... the current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of reviews beyond the produced value of the review comments themselves.  These include:
 
 1. quoted comments (markdown `> ` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of written & newly produced text;
 2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire passage in the size of the review.
+
+## What needs to happen next?
 
 Though not significant up through & including summaries generated through November 2026, the tool will have to be upgraded with 2 new features to rationalise each anomaly:
 
@@ -25,21 +29,23 @@ Though not significant up through & including summaries generated through Novemb
 
 The latter point is also essential for social and professional reasons... most importantly:
 
-- The GitHub CI code would then be subject to peer and editorial review before including it in the reference repository.
-- Once approved and included there, it would then have proper acceptance to use in official project analytics and to fairly answer long-term questions about funding distribution for the project.
+* The GitHub CI code would then be subject to peer and editorial review before including it in the reference repository.
+* Once approved and included there, it would then have proper acceptance to use in official project analytics and to fairly answer long-term questions about funding distribution for the project.
+
+## When will/can the necessary improvements be made?
 
 > [!IMPORTANT]  
 > Until asserted by the reference repository owner _and/or_ other editorial reviewers that these statistics are desirable in the long term, the code here will remain as a proof-of-concept _but with **no further updates**_ to the [generated reports](https://github.com/rphair/repo-review-stats/tree/main/reports).
 
 Making these changes before proceeding with any further statistics is vital to our community of reviewers because:
 
-- All editorial reviewers should feel free reviewing according to their own styles: without thinking either of how they might be penalised or unduly rewarded for making "trivial" corrections — since "triviality" is highly subjective & generally even small changes contribute to document quality.
-- In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little time on their hands — and therefore these community members, as well as editors, should never be bothered by the results of an analytic algorithm that allowed "gaming" results of potential economic value.
+* All editorial reviewers should feel free reviewing according to their own styles: without thinking either of how they might be penalised or unduly rewarded for making "trivial" corrections — since "triviality" is highly subjective & generally even small changes contribute to document quality.
+* In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little time on their hands — and therefore these community members, as well as editors, should never be bothered by the results of an analytic algorithm that allowed "gaming" results of potential economic value.
 
 Particularly, to extend results beyond the [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
 
-- Though its progression over this time period is still valid, the attenuation of the above 2 factors (long quotes and inflated diffs) will cause a reduction in review volume as soon as this "fair" strategy is implemented.
-- Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the "number" and the real review contribution that it represents.
+* Though its progression over this time period is still valid, the attenuation of the above 2 factors (long quotes and inflated diffs) will cause a reduction in review volume as soon as this "fair" strategy is implemented.
+* Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the "number" and the real review contribution that it represents.
 
 ### Step 1: Strip quotations from all review text
 
@@ -47,13 +53,13 @@ The sizes of GitHub comments — no matter whether they are taken from issue/PR 
 
 This procedure may be non-trivial because of a variety of syntax that may be acceptable to the GitHub UI to indicate a quotation, e.g.:
 
-- acceptable HTML equivalents to the Markdown `>` syntax
-- anything following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
+* acceptable HTML equivalents to the Markdown `>` syntax
+* anything following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
 
 Therefore, though the requirement is simple:
 
-- It can't be implemented hastily because of the number of special cases involved.
-- A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
+* It can't be implemented hastily because of the number of special cases involved.
+* A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
 
 An ancient example showing the potential impact of quotations if not removed = here — note other more recent examples show long blockquotes of entire comments with relatively short replies: these have the greatest impact on review results.
 
@@ -61,14 +67,14 @@ An ancient example showing the potential impact of quotations if not removed = h
 
 As of December 2026, review suggestions disproportionate to the affected text account for tens of thousands of "characters" per month: mainly inflating contributions in long-content reviews appearing as of this period.  These include:
 
-- spelling corrections on long lines: short changes to text passages containing hundreds of characters
-- changes to line spacing, heading format, or numbering, applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
+* spelling corrections on long lines: short changes to text passages containing hundreds of characters
+* changes to line spacing, heading format, or numbering, applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
 
 Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, we must apply an algorithm that reliably calculates the size of ***any*** deliberate change from the original:
 
-- The original context — the part affected by the reviewer's ```````suggestion` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
-- The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
-- Then the Levenshtein distance of each `suggestion` block is calculated with targeted text, and accumulated in the total review size.
+* The original context — the part affected by the reviewer's ```````suggestion` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
+* The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
+* Then the Levenshtein distance of each `suggestion` block is calculated with targeted text, and accumulated in the total review size.
 
 The last step must be done recursively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
 
@@ -90,9 +96,9 @@ Running the resulting JS utility from within a [**GitHub Actions Workflow**](htt
 
 This would also make the reporting data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without mandating the basics of a Linux environment, as we have, to run the scripts or search the results.
 
-#### Proposed design that will make this possible
+#### Proposed design based on search of possible approaches
 
-With endorsement by stakeholders on the reference repository — to ***first** confirm* that the result would be desirable by our user and contributor community — these Internet searches & features suggest the design that would be most useful and most effectively achieved, to be compatible with the existing tooling on our reference repository:
+With endorsement by stakeholders on the reference repository — to _**first** confirm_ that the result would be desirable by our user and contributor community — these Internet searches & features suggest the design that would be most useful and most effectively achieved, to be compatible with the existing tooling on our reference repository:
 
 ([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
 
