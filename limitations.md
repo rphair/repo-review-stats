@@ -13,7 +13,7 @@ For 6 months this tool has provided broadly useful statistics, including:
 
 The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quoted comments (markdown `> ` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
+1. quoted comments (markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
 2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which, by GitHub review syntax, include the entire updated passage in the size of the review comment.
 
 ## How can we adjust our review analtyics accordingly?
