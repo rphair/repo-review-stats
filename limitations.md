@@ -82,18 +82,18 @@ Unfortunately, the Levenshtein calculation algorithm is most readily available o
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
-A complete rewrite of the current utility into a JS-based language would allow adding the Levenstein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
+Simply rewriting the current utility from UNIX shell scripts into a JS-based language would allow adding the Levenstein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
 * After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour (and rising).
-* This often leads to HTTP failures from GitHub API over mobile-based connections and sometimes over broadband in non-Western countries.
-* Therefore any reliable code running from a user endpoint would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
+* This often leads to HTTP failures from GitHub API over mobile-based connections and sometimes over landline broadband in less developed countries.
+* Therefore any reliable tool running from a user endpoint would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
 
 #### Running from within target repo will eliminate network problems
 
-Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports.
+Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated container environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports.
 
 #### Elimination of any user software or platform requirements
 
-This would also make the reporting data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without mandating the basics of a Linux environment, as we have, to run the scripts or search the results.
+This would also make the reported data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without requiring the basics of a Linux environment, as we have so far, to extract raw data or prepare custom reports.
 
 ### Proposed design based on search of possible approaches
 
