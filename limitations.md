@@ -97,7 +97,7 @@ This would also make the reported data available over the web browser, while giv
 
 ### Proposed design based on search of possible approaches
 
-With endorsement by stakeholders on the reference repository — to _**first** confirm_ that the result would be desirable by our user and contributor community — these Internet searches & features suggest the design that would be most useful and most effectively achieved, to be compatible with the existing tooling on our reference repository:
+With endorsement by stakeholders on the reference repository — to _**first** confirm_ that the result would be desirable by editors and our contributing community — the following AI Internet searches suggest an adaptable design that would run efficiently and work simiarly to existing tooling on our reference repository:
 
 ([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
 
