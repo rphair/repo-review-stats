@@ -61,7 +61,7 @@ Therefore, though the requirement is simple:
 * It can't be implemented hastily because of the number of special cases involved.
 * A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
 
-This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportinately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring from certain reviewers or in other common circumstances.
+This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportinately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring repeatedly or habitually from certain reviewers or in other common circumstances.
 
 ### Step 2: Include only Levenshtein distance of review suggestions
 
