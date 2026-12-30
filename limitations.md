@@ -1,0 +1,126 @@
+## Limitations & next steps
+
+> [!NOTE]  
+> This project's "reference repository" is [Cardano's `CIPs` repository on GitHub](https://github.com/cardano-foundation/CIPs): a target of regular, exponentially increasing human review (via near-daily submitted issues and PRs) on group-edited, peer-reviewed technical standards documents.
+
+After 6 months of providing useful statistics for this project's reference repository, including:
+
+- observation of total review volume over time (e.g. a recently produced [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
+- workflow observation & potential balancing between editorial reviewers
+- relative contributions of community members, to identify & potentially compensate top contributors
+
+... the current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of reviews beyond the produced value of the review comments themselves.  These include:
+
+1. quoted comments (markdown `> ` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of written & newly produced text;
+2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire passage in the size of the review.
+
+Though not significant up through & including summaries generated through November 2026, the tool will have to be upgraded with 2 new features to rationalise each anomaly:
+
+1. stripping out quotations before measuring the review size;
+2. counting review text between delimiters ```````suggestion` and ```````` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text as obtained from the GitHub API;
+
+... and since change # 2 would require conversion of these intentionally simple user-level shell scripts to a Javascript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
+
+3. move both the data collection and reporting into the reference repository itself: to run as a [GitHub workflow](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) like other consistency checks & reports already implemented there.
+
+The latter point is also essential for social and professional reasons... most importantly:
+
+- The GitHub CI code would then be subject to peer and editorial review before including it in the reference repository.
+- Once approved and included there, it would then have proper acceptance to use in official project analytics and to fairly answer long-term questions about funding distribution for the project.
+
+> [!IMPORTANT]  
+> Until asserted by the reference repository owner _and/or_ other editorial reviewers that these statistics are desirable in the long term, the code here will remain as a proof-of-concept _but with **no further updates**_ to the [generated reports](https://github.com/rphair/repo-review-stats/tree/main/reports).
+
+Making these changes before proceeding with any further statistics is vital to our community of reviewers because:
+
+- All editorial reviewers should feel free reviewing according to their own styles: without thinking either of how they might be penalised or unduly rewarded for making "trivial" corrections — since "triviality" is highly subjective & generally even small changes contribute to document quality.
+- In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little time on their hands — and therefore these community members, as well as editors, should never be bothered by the results of an analytic algorithm that allowed "gaming" results of potential economic value.
+
+Particularly, to extend results beyond the [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
+
+- Though its progression over this time period is still valid, the attenuation of the above 2 factors (long quotes and inflated diffs) will cause a reduction in review volume as soon as this "fair" strategy is implemented.
+- Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the "number" and the real review contribution that it represents.
+
+### Step 1: Strip quotations from all review text
+
+The sizes of GitHub comments — no matter whether they are taken from issue/PR original text, comments thereafter, or items in a code review — have so far been taken from the length of the `.body` field in each GitHub API element: a single string, with lines delimited by `\n` or `\r\n`, and with `>` beginning each comment line.
+
+This procedure may be non-trivial because of a variety of syntax that may be acceptable to the GitHub UI to indicate a quotation, e.g.:
+
+- acceptable HTML equivalents to the Markdown `>` syntax
+- anything following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
+
+Therefore, though the requirement is simple:
+
+- It can't be implemented hastily because of the number of special cases involved.
+- A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
+
+An ancient example showing the potential impact of quotations if not removed = here — note other more recent examples show long blockquotes of entire comments with relatively short replies: these have the greatest impact on review results.
+
+### Step 2: Include only Levenshtein distance of review suggestions
+
+As of December 2026, review suggestions disproportionate to the affected text account for tens of thousands of "characters" per month: mainly inflating contributions in long-content reviews appearing as of this period.  These include:
+
+- spelling corrections on long lines: short changes to text passages containing hundreds of characters
+- changes to line spacing, heading format, or numbering, applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages
+
+Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, we must apply an algorithm that reliably calculates the size of ***any*** deliberate change from the original:
+
+- The original context — the part affected by the reviewer's ```````suggestion` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
+- The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
+- Then the Levenshtein distance of each `suggestion` block is calculated with targeted text, and accumulated in the total review size.
+
+The last step must be done recursively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
+
+However, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka- weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement.
+
+### Step 3: Re-homing into the reference repository workflow itself
+
+A complete rewrite of the current utility into a JS-based language would allow adding the Levenstein algorithm and would likely run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
+
+#### GitHub API bandwidth can be insufficient for a complete collection & report
+
+After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour.
+
+This often leading to HTTP failures over mobile-based connections and sometimes over broadband in non-Western countries: therefore any reliable code would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
+
+Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports:
+
+#### Elimination of any user software or platform requirements
+
+This would also make the reporting data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without mandating the basics of a Linux environment, as we have, to run the scripts or search the results.
+
+#### Proposed design that will make this possible
+
+With endorsement by stakeholders on the reference repository — to ***first** confirm* that the result would be desirable by our user and contributor community — these Internet searches & features suggest the design that would be most useful and most effectively achieved, to be compatible with the existing tooling on our reference repository:
+
+([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
+
+This suggests that we should avoid the usual recommendation to create a "GitHub App" and "GitHub App token" because of the requirement that it be approved by the centralised (and currently unknown) owners of our reference repository.
+
+This is mainly true because our reference repository requires approval of 2 collaborators (none of our designated "editors" have "owner" privileges) before any file can be posted... and therefore impossible to do automatically.  The results would have to be available only through the output of the workflow scripts themselves.
+
+([how would github ci script output be read online](https://www.google.com/search?q=how+would+github+ci+script+output+be+read+online))
+
+That output would be available on the Actions tab: which, on our reference repository, is already being used for consistency checks of standards documents, broken link checking, etc.  This should also provide links to manually re-run the analytics on demand (as limited by GitHub's own bandwidth rules).
+
+([how can github CI scripts keep persistent data](https://www.google.com/search?q=how+can+github+CI+scripts+keep+persistent+data))
+
+This is an issue because these two processes must be kept separate for consistency reasons:
+
+1.  The review collection (as per `rr-collect` in this version) only needs to happen daily at most, likely on a time schedule like UNIX `cron`: because this collects *all* data that might be used in reporting.
+2.  The review reporting (as per `rr-report` in this version) will need to happen on demand: since every report may be interested in a different time period, and different GitHub users selected, as in our existing reports.  (This may also happen on a time schedule with settings for a default report.)
+
+So the program in step 1 must leave data for step 2, without using files in the GitHub repo: which limits us to "built-in GitHub storage features" — with "GitHub Actions Cache" particularly recommended for dependent modules that run separately within 7 days.
+
+([how can github ci scripts keep temporary data in actions cache](https://www.google.com/search?q=how+can+github+ci+scripts+keep+temporary+data+in+actions+cache))
+
+This suggests the flat text `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a persistent database of key-value pairs which will last 7 days: therefore the most recently generated data will always last through the next daily update: supplying the reporting tool run daily or on-demand.
+
+([how can github scripts be run at time-of-day intervals](https://www.google.com/search?q=how+can+github+scripts+be+run+at+time-of-day+intervals))
+
+This confirms that GitHub Workflow has something like `cron` that can be used to daily invoke both the data-collection script and the default reporting script.
+
+### Questions?  Ideas?  Special requests?
+
+Please post any feedback or recommendations to: https://github.com/rphair/repo-review-stats/issues
