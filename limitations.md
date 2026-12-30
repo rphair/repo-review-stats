@@ -84,7 +84,7 @@ However, the Levenshtein calculation algorithm is most readily available only in
 
 A complete rewrite of the current utility into a JS-based language would allow adding the Levenstein algorithm and would likely run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
 
-#### GitHub API bandwidth can be insufficient for a complete collection & report
+### GitHub API bandwidth can be insufficient for a complete collection & report
 
 After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour.
 
@@ -92,11 +92,11 @@ This often leading to HTTP failures over mobile-based connections and sometimes 
 
 Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports:
 
-#### Elimination of any user software or platform requirements
+### Elimination of any user software or platform requirements
 
 This would also make the reporting data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without mandating the basics of a Linux environment, as we have, to run the scripts or search the results.
 
-#### Proposed design based on search of possible approaches
+### Proposed design based on search of possible approaches
 
 With endorsement by stakeholders on the reference repository — to _**first** confirm_ that the result would be desirable by our user and contributor community — these Internet searches & features suggest the design that would be most useful and most effectively achieved, to be compatible with the existing tooling on our reference repository:
 
