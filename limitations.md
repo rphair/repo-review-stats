@@ -5,23 +5,23 @@
 
 ## What happened in the reference repository?
 
-After 6 months of this tool providing broadly useful statistics, including:
+For 6 months this tool has provided broadly useful statistics, including:
 
-* observation of total review volume over time (e.g. a recently produced [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
-* workflow observation & potential balancing between editorial reviewers
-* relative contributions of community members, to identify & potentially compensate top contributors
+* observation of total review volume over time (e.g. a recently produced [3-year summary](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
+* workflow observation: potentially balancing workload between editorial reviewers
+* relative contributions of community reviewers: to identify & potentially compensate top contributors
 
-... the current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of reviews beyond the produced value of the review comments themselves.  These include:
+The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quoted comments (markdown `> ` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of written & newly produced text;
-2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire passage in the size of the review.
+1. quoted comments (markdown `> ` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
+2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which, by GitHub review syntax, include the entire updated passage in the size of the review comment.
 
-## What needs to happen next?
+## How can we adjust our review analtyics accordingly?
 
-Though not significant up through & including summaries generated through November 2026, the tool will have to be upgraded with 2 new features to rationalise each anomaly:
+Though not significant up through & including summaries generated through November 2026, this tool will have to be upgraded with 2 new features to rationalise each anomaly:
 
 1. stripping out quotations before measuring the review size;
-2. counting review text between delimiters ```````suggestion` and ```````` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text as obtained from the GitHub API;
+2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text as obtained from the GitHub API;
 
 ... and since change # 2 would require conversion of these intentionally simple user-level shell scripts to a Javascript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/ fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
 
@@ -42,7 +42,7 @@ Making these changes before proceeding with any further statistics is vital to o
 * All editorial reviewers should feel free reviewing according to their own styles: without thinking either of how they might be penalised or unduly rewarded for making "trivial" corrections — since "triviality" is highly subjective & generally even small changes contribute to document quality.
 * In most repositories (including our reference `CIPs` repository) work is mostly volunteered, from experts with little time on their hands — and therefore these community members, as well as editors, should never be bothered by the results of an analytic algorithm that allowed "gaming" results of potential economic value.
 
-Particularly, to extend results beyond the [3- year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
+Particularly, to extend results beyond the [3-year histogram](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends) recently generated:
 
 * Though its progression over this time period is still valid, the attenuation of the above 2 factors (long quotes and inflated diffs) will cause a reduction in review volume as soon as this "fair" strategy is implemented.
 * Therefore, an updated histogram including December 2026 and any future months must then be completely regenerated: to avoid a discontinuity at that time between the "number" and the real review contribution that it represents.
@@ -72,7 +72,7 @@ As of December 2026, review suggestions disproportionate to the affected text ac
 
 Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, we must apply an algorithm that reliably calculates the size of ***any*** deliberate change from the original:
 
-* The original context — the part affected by the reviewer's ```````suggestion` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
+* The original context — the part affected by the reviewer's ```` ```suggestion ```` text, displayed in red on the GitHub UI before the "suggestion" in green — is also available from the GitHub API data structure in different part(s) of the JSON array.
 * The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
 * Then the Levenshtein distance of each `suggestion` block is calculated with targeted text, and accumulated in the total review size.
 
