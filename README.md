@@ -8,7 +8,7 @@ _Why?_  All text comments are considered useful to _peer review_: as opposed to 
 > Therefore this simply counts all _writing_ on a repo, since all of this is considered useful *in a peer review context*: as opposed to the "software development" context which considers this material irrelevant.
 
 > [!IMPORTANT]
-> This has been a practically useful "proof of concept" that will still work over a broad range of GitHub code & document review styles: up to the point where they might be affected by the review text redundancy identified here:
+> This has been a practically useful "proof of concept" that will still work over a broad range of GitHub code & document review styles: up to the point where they might be affected by the review text redundancies identified here:
 > **[Limitations & next steps](./limitations.md)**
 
 ## Quick start
@@ -188,7 +188,7 @@ At this time [GitHub Discussions](https://docs.github.com/en/discussions) are [n
 
 Someday this may change, or discussions might also constitute peer review for other reference projects.  In either case then it would be an improvement to include — or allow optional inclusion of — the comments available through the Discussions API endpoint.
 
-### What about long quotations, or tiny changes to long passages, inflating the review results?
+### What about long quotations, or tiny changes to long passages, inflating review contributions?
 
-These in fact were not significant in review results until late in the period when this tool was being actively used for analytics on our reference repository.  Therefore, under general circumstances (as also noted above), this tool should be considered a "proof of concept" pending a next version described in detail here: 
-> **[Limitations & next steps](./limitations.md)**
+These in fact were not significant in review results until late in the period when this tool was being actively used for analytics on our reference repository.  Therefore in general (as also noted above) this tool should be considered a "proof of concept" pending a next version described in detail here: 
+**[Limitations & next steps](./limitations.md)**
