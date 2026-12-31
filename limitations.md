@@ -13,15 +13,15 @@ For 6 months this tool has provided broadly useful statistics, including:
 
 The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quoted comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
-2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which, by GitHub review syntax, include the entire updated passage in the size of the review comment.
+1. quotations in comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original writing in that comment;
+2. trivial corrections to long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire updated passage in the size of the review comment.
 
 ## How can we adjust our review analytics accordingly?
 
 Though not causing problems in summaries or reports generated through November 2026, to continue through December 2026 and beyond we would need 2 new features to address each anomaly:
 
 1. stripping out quotations before measuring the review size;
-2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) with its original text obtained from the GitHub API.
+2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) to its original text obtained from the GitHub API.
 
 Since change # 2 would require a rewrite of the intentionally simple [`rr-collect`](https://github.com/rphair/repo-review-stats/blob/main/rr-collect) user-level shell script into a JavaScript project — to include the only acceptably efficient Levenshtein distance calculation algorithm ([ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) — it will now also be logical to:
 
@@ -49,12 +49,12 @@ This will also be a requirement to continue "trend" results beyond the [3-year 
 
 ### Step 1: Strip quotations from all review text
 
-The sizes of GitHub comments — no matter whether they are taken from issue/PR original text, comments thereafter, or items in a code review — have so far been taken from the length of the `.body` field in each GitHub API element: a single string, with lines delimited by `\n` or `\r\n`, and with `>` beginning each comment line.
+The sizes of GitHub comments — no matter whether they are taken from issue/PR original text, comments thereafter, or items in a code review — have so far been taken from the length of the `.body` field in each GitHub API element: a single string, with lines delimited by `\n` or `\r\n`, and with `>` beginning each adjacent line of a quote.
 
-This procedure may be non-trivial because of a variety of syntax that may be acceptable to the GitHub UI to indicate a quotation, e.g.:
+This procedure may be non-trivial because of a variety of syntax patterns acceptable to the GitHub UI to indicate a quotation, e.g.:
 
-* acceptable HTML equivalents to the Markdown `>` syntax
-* anything including & following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933) from ancient history.
+* HTML equivalents to the Markdown `>` syntax
+* anything including & following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933).
 
 Therefore, though the requirement is simple:
 
@@ -72,11 +72,11 @@ As tentatively measured in late December 2026 (commit [`b919bd6`](https://github
 
 Generally these are interspersed with technical review suggestions: and since *editors must feel free* to comment constantly on document spelling, grammar, and formatting, to measure all aspects of review we must apply an algorithm that reliably calculates the size of ***any*** deliberate change vs. the original:
 
-* The original context — the part affected by the reviewer's ```` ```suggestion ```` text, displayed in red on the GitHub UI before the "suggestion" in green — is readily available from the GitHub API data structure (though not currently extracted or measured).
-* The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
-* Then the Levenshtein distance of each `suggestion` block is calculated vs. the targeted text, and accumulated in the total review size along with the size of the remaining text in the review comment.
+1. The original context — the part affected by the reviewer's ```` ```suggestion ```` text, displayed in red on the GitHub UI before the "suggestion" in green — is readily available from the GitHub API data structure (though not currently extracted or measured).
+1. The `.body` field of that array therefore needs to be stripped of its `suggestion` text before including it in the total review size.
+1. Then the Levenshtein distance of each `suggestion` block is calculated vs. the targeted text, and accumulated in the total review size along with the size of the remaining text in the review comment.
 
-The last step must be done iteratively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
+The last 2 steps must be done iteratively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
 
 Unfortunately, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current tool version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement:
 
@@ -84,16 +84,16 @@ Unfortunately, the Levenshtein calculation algorithm is most readily available o
 
 Simply rewriting the current utility from UNIX shell scripts into a JS-based language would allow adding the Levenshtein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
 * After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour (and rising).
-* This often leads to HTTP failures from GitHub API over mobile-based connections and sometimes over landline broadband in less developed countries.
+* This often leads to HTTP failures from GitHub API over mobile-based connections, as well as landline broadband in less developed countries.
 * Therefore any reliable tool running from a user endpoint would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
 
 #### Running from within target repo will eliminate network problems
 
-Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated container environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** in accessing these reports.
+Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated container environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** accessing these reports.
 
 #### Elimination of any user software or platform requirements
 
-This would also make the reported data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports up on request... all without requiring the basics of a Linux environment, as we have so far, to extract raw data or prepare custom reports.
+This would also make the reported data available over the web browser, while giving at least repository contributors (editors) the ability to regenerate the reports upon request... all without requiring the basics of a Linux environment, as we have so far, to extract raw data or prepare custom reports.
 
 ### Proposed design based on search of possible approaches
 
@@ -113,14 +113,14 @@ That output would be available on the Actions tab: which, on our reference repos
 
 This is an issue because these two processes must be kept separate for consistency reasons:
 
-1.  The review collection (`rr-collect` in this version) only needs to happen daily at most, likely on a time schedule like UNIX `cron`: because this collects *all* data that might be used in reporting.
+1.  The review collection (`rr-collect` in this version) only needs to happen daily at most, likely on a time schedule like UNIX `cron`: because this collects *all* data that might be used in reporting: conserving the GitHub servers' processing and network usage to avoid rate limiting.
 2.  The review reporting (`rr-report` in this version) will need to happen on demand: since every report may cover a different time period, with different GitHub users selected: as in our existing reports.  (This may also happen on a time schedule with settings for a default report.)
 
 So the program in step 1 must leave persistent data for step 2, _**without** using files_ in the GitHub repo: which limits us to "built-in GitHub storage features" — with "GitHub Actions Cache" particularly recommended for dependent modules that run separately within 7 days.
 
 ([how can github ci scripts keep temporary data in actions cache](https://www.google.com/search?q=how+can+github+ci+scripts+keep+temporary+data+in+actions+cache))
 
-This suggests our currently used `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by a simple database of key-value pairs which will persist for 7 days: so the most recently generated data will always last through the next daily update _and_ supply all data needed by the reporting tool.
+This suggests our currently used `review.txt` file (storing timestamp, reviewer, size and URL) can be replaced efficiently by an array of key-value pairs which will persist for 7 days: so the most recently generated data will always last through the next daily update _and_ supply all data needed by the reporting tool.
 
 ([how can github scripts be run at time-of-day intervals](https://www.google.com/search?q=how+can+github+scripts+be+run+at+time-of-day+intervals))
 
