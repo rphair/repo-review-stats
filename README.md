@@ -93,7 +93,7 @@ curl -s \
   | bash <(curl -s https://raw.githubusercontent.com/rphair/repo-review-stats/refs/heads/main/rr-report)
 ```
 > [!TIP]
-> `<` and `>` string comparisons in awk are in lexicographic order, so for these ISO standard format dates they are also compared in chronological order: and you can specify as much or as little precision as necessary.
+> `<` and `>` string comparisons in `awk` are in lexicographic order, so for these ISO standard format dates they are also compared in chronological order: and you can specify as much or as little precision as necessary.
 
 ... and/or **filter for (and against) certain users** (in this case, current collaborators on the reference repository):
 ```
@@ -128,7 +128,7 @@ The set of `slurp-` files, since it contains the raw comment data, is much large
 ## Behavioural notes
 
 For a detailed view of all "data types" of review commentary mentioned above, see the [`rr-collect` script](./rr-collect) inline comments.
-* Each of these has a link to the correponding [GitHub REST API endpoint](https://docs.github.com/en/rest?apiVersion=2026-03-10) which has a further explanation of that data structure.
+* Each of these has a link to the corresponding [GitHub REST API endpoint](https://docs.github.com/en/rest?apiVersion=2026-03-10) which has a further explanation of that data structure.
 
 Note: _commit **comments**_ are not included in the above 4 "data types" because:
 * they are extremely rare on this utility's [reference project](https://github.com/cardano-foundation/CIPs);
@@ -153,7 +153,7 @@ Therefore querying the API for reviews timestamped in a certain interval would m
 
 #### Always collect all data every time and _then_ select intervals
 
-The only way to obtain a complete, deterministic set of review collections for any adjacent time intervals (short or long) would be to obtain the full historical data collection _and then_ filter it by date to selecte that interval.
+The only way to obtain a complete, deterministic set of review collections for any adjacent time intervals (short or long) would be to obtain the full historical data collection _and then_ filter it by date to select that interval.
 * For example, you could produce monthly review sets incrementally by doing a full collection each month (running `rr_collect` as prescribed) _and then_ trimming off the entries dated in all previous months.
 * Since the most expensive part of this process is the data collection, there's no advantage to keeping any reports from previous intervals: the review data from that interval can be obtained jut as easily in the present time (and will reflect any updates as well).
 
@@ -184,7 +184,7 @@ i.e. _Why is this scripted on top of [GitHub CLI](https://github.com/cli/cli#git
 
 ### Why aren't Discussions included?
 
-At this time [GitHub Discussions](https://docs.github.com/en/discussions) are [not common on this repo's reference project](https://github.com/cardano-foundation/CIPs/discussions) and generally don't correpond to our standards deliverable: rather, they are mainly about processes themselves, or "meta" to our repository.
+At this time [GitHub Discussions](https://docs.github.com/en/discussions) are [not common on this repo's reference project](https://github.com/cardano-foundation/CIPs/discussions) and generally don't correspond to our standards deliverable: rather, they are mainly about processes themselves, or "meta" to our repository.
 
 Someday this may change, or discussions might also constitute peer review for other reference projects.  In either case then it would be an improvement to include — or allow optional inclusion of — the comments available through the Discussions API endpoint.
 
