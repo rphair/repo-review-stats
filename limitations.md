@@ -13,7 +13,7 @@ For 6 months this tool has provided broadly useful statistics, including:
 
 The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quotations in comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original writing in that comment;
+1. quotations in comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which overwhelm the amount of original writing in that comment;
 2. trivial corrections to long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire updated passage in the size of the review comment.
 
 ## How can we adjust our review analytics accordingly?
@@ -59,13 +59,13 @@ This procedure may be non-trivial because of a variety of syntax patterns accept
 Therefore, though the requirement is simple:
 
 * It can't be implemented hastily because of the number of special cases involved.
-* A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
+* A side-by-side check of a large representative data set would be needed — between the original and filtered comments — to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
 
 This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportionately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring repeatedly or habitually from certain reviewers or in other common circumstances.
 
 ### Step 2: Include only Levenshtein distance of suggested changes
 
-As tentatively measured in late December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters" in review sizes: mainly inflating contributions from the many-pointed reviews beginning in this period.  These include:
+As tentatively measured in late December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters" monthly in review sizes: mainly inflating contributions from the many-pointed reviews beginning in this period.  These include:
 
 * spelling corrections on long lines: very short change suggestions within text passages containing hundreds of characters;
 * changes to line spacing, heading levels, list format, or numbering; often applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages.
