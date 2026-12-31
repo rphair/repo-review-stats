@@ -16,7 +16,7 @@ The current month at the time of this writing (December 2026) has seen new revie
 1. quoted comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which can overwhelm the amount of original review text;
 2. trivial corrections on long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which, by GitHub review syntax, include the entire updated passage in the size of the review comment.
 
-## How can we adjust our review analtyics accordingly?
+## How can we adjust our review analytics accordingly?
 
 Though not causing problems in summaries or reports generated through November 2026, to continue through December 2026 and beyond we would need 2 new features to address each anomaly:
 
@@ -61,7 +61,7 @@ Therefore, though the requirement is simple:
 * It can't be implemented hastily because of the number of special cases involved.
 * A side-by-side check would be needed, between the original and filtered comments, to ensure the filtering is being done completely and fairly in all of these cases... above all we must ensure that no uniquely produced content is being filtered out.
 
-This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportinately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring repeatedly or habitually from certain reviewers or in other common circumstances.
+This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuecomment-8003271182) of a disproportionately long quote in a review comment: no harm from a single instance, but able to throw off contribution measurement when occurring repeatedly or habitually from certain reviewers or in other common circumstances.
 
 ### Step 2: Include only Levenshtein distance of suggested changes
 
@@ -82,7 +82,7 @@ Unfortunately, the Levenshtein calculation algorithm is most readily available o
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
-Simply rewriting the current utility from UNIX shell scripts into a JS-based language would allow adding the Levenstein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
+Simply rewriting the current utility from UNIX shell scripts into a JS-based language would allow adding the Levenshtein algorithm and would run much more efficiently, but would still suffer the following problems if continuing to run externally to the reference repository by arbitrary users' own privileges:
 * After several months of unabated increase to the current total review volume on our reference repository, the necessary bandwidth from the GitHub API to a user desktop requires a continuous Internet connection for over ½ hour (and rising).
 * This often leads to HTTP failures from GitHub API over mobile-based connections and sometimes over landline broadband in less developed countries.
 * Therefore any reliable tool running from a user endpoint would have to constantly check for failure conditions resulting from a chaotic environment: different types of GitHub tokens, TCP connections over unreliable media, and more.
@@ -97,7 +97,7 @@ This would also make the reported data available over the web browser, while giv
 
 ### Proposed design based on search of possible approaches
 
-With endorsement by stakeholders on the reference repository — _**first** confirming_ that the result would be desirable by editors and our contributing community — the following AI Internet searches suggest an adaptable design that would run efficiently and work simiarly to existing tooling on our reference repository:
+With endorsement by stakeholders on the reference repository — _**first** confirming_ that the result would be desirable by editors and our contributing community — the following AI Internet searches suggest an adaptable design that would run efficiently and work similarly to existing tooling on our reference repository:
 
 ([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
 
