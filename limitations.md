@@ -101,7 +101,7 @@ With endorsement by stakeholders on the reference repository — _**first** conf
 
 ([how can github ci script create file in repository where more than one maintainer's approval is required to merge pull requests](https://www.google.com/search?q=how+can+github+ci+script+create+file+in+repository+where+more+than+one+maintainer%27s+approval+is+required+to+merge+pull+requests))
 
-This suggests that we should avoid the usual recommendation to create a "GitHub App" with "GitHub App token" because of the requirement that these be approved and issued by the centralised (and currently unknown) owners of our reference repository.
+This suggests that we should avoid the usual recommendation to create a "GitHub App" with "GitHub App token" because of the requirement that these be approved and issued by the permissioned (and currently unknown) owners of our reference repository.
 
 This is a serious restriction because our reference repository requires approval of 2 collaborators (none of our designated "editors" have "owner" privileges) before any file can be created or updated... therefore impossible to do automatically.  The results would have to be available only through the output of the workflow scripts themselves.
 
