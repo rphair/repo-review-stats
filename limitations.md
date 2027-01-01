@@ -89,7 +89,7 @@ Simply rewriting the current utility from UNIX shell scripts into a JS-based lan
 
 #### Running from within target repo will eliminate network problems
 
-Running the resulting JS utility from within a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) would take place on a consistently generated container environment and transfer data over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** accessing these reports.
+The resulting JS utility would run from a [**GitHub Actions Workflow**](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) in a consistently generated container environment and transfer bulk data only over GitHub's own internal network: both providing consistency to the results and eliminating the end-user network as a source of difficulty in generating **and** accessing these reports.
 
 #### Elimination of any user software or platform requirements
 
