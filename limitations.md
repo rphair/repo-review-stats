@@ -11,10 +11,10 @@ For 6 months (through November 2026) this tool has provided broadly useful stati
 * workflow observation: potentially balancing workload between editorial reviewers
 * relative contributions of community reviewers: to identify & potentially compensate top contributors
 
-The current month at the time of this writing (December 2026) has seen new review patterns which significantly increase the <ins>measured</ins> text volume of certain reviews beyond the uniqueness or relative value of the review comments themselves.  These consist of:
+The current month at the time of this writing (December 2026) has seen new review patterns which significantly inflate the measured text volume of certain reviews: beyond the uniqueness or relative value of the review comments themselves.  These consist of:
 
-1. quotations in comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which overwhelm the amount of original writing in that comment;
-2. trivial corrections to long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire updated passage in the size of the review comment.
+1. (a lesser effect) quotations in comments (Markdown `>` beginning a line, similar to HTML `<blockquote>`) which overwhelm the amount of original writing in that comment;
+2. (a greater effect) trivial corrections to long Markdown passages — adjusting line spacing, correcting spellings & typos, recommending single word choices or additions — which include the entire updated passage in the size of the review comment.
 
 ## How can we adjust our review analytics accordingly?
 
