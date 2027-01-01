@@ -65,7 +65,7 @@ This is [an example](https://github.com/cardano-foundation/CIPs/pull/1371#issuec
 
 ### Step 2: Include only Levenshtein distance of suggested changes
 
-As tentatively measured in late December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text account for tens of thousands of "characters" monthly in review sizes: mainly inflating contributions from the many-pointed reviews beginning in this period.  These include:
+As tentatively measured in late December 2026 (commit [`b919bd6`](https://github.com/rphair/repo-review-stats/commit/b919bd6cc0ec85763b38dfa049e56fe2c708f6b4)), review change suggestions disproportionate in size to the affected text can account for tens of thousands of "characters" monthly in review sizes: mainly inflating contributions from the many-pointed reviews beginning in this period.  These include:
 
 * spelling corrections on long lines: very short change suggestions within text passages containing hundreds of characters;
 * changes to line spacing, heading levels, list format, or numbering; often applied repeatedly in review and therefore multiplied in effect: again, often affecting long passages.
