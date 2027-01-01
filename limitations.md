@@ -18,7 +18,7 @@ The current month at the time of this writing (December 2026) has seen new revie
 
 ## How can we adjust our review analytics accordingly?
 
-Though these 2 factors didn't substantially affect in summaries or reports already generated, continuing these through December 2026 and beyond would require 2 new features to address each anomaly:
+Though these 2 factors didn't substantially affect summaries or reports already generated, continuing these through December 2026 and beyond would require 2 new features to address each anomaly:
 
 1. stripping out quotations before measuring the review size;
 2. counting review text between delimiters ```` ```suggestion ```` and ```` ``` ```` as the [Levenshtein distance](https://en.wikipedia.org/wiki/Levenshtein_distance) (minimum number of single-symbol edits) to its original text obtained from the GitHub API.
