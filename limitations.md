@@ -51,7 +51,7 @@ This will also be a requirement to continue "trend" results beyond the [3-year 
 
 The sizes of GitHub comments — no matter whether they are taken from issue/PR original text, comments thereafter, or items in a code review — have so far been taken from the length of the `.body` field in each GitHub API element: a single string, with lines delimited by `\n` or `\r\n`, and with `>` beginning each adjacent line of a quote.
 
-This procedure may be non-trivial because of a variety of syntax patterns acceptable to the GitHub UI to indicate a quotation, e.g.:
+This stripping may be non-trivial because of a variety of syntax patterns acceptable to the GitHub UI to indicate a quotation, e.g.:
 
 * HTML equivalents to the Markdown `>` syntax
 * anything including & following an email reply header: see this [example](https://github.com/cardano-foundation/CIPs/pull/12#issuecomment-678678933).
