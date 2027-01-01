@@ -78,7 +78,7 @@ Generally these are interspersed with technical review suggestions: and since *e
 
 The last 2 steps must be done iteratively since each review comment [can contain more than one](https://www.google.com/search?q=can+a+github+comment+contain+more+than+one+suggestion+block) `suggestion` block: and in general each of these will have a different Levenshtein distance from the original.
 
-Unfortunately, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current tool version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement:
+Unfortunately for our deliberately simple `bash` implementation, the Levenshtein calculation algorithm is most readily available only in proper development languages (particularly JS via `npm` from [ka-weihe/fastest-levenshtein](https://github.com/ka-weihe/fastest-levenshtein)) and inaccessible in the simple shell-script + `jq` arrangement of the current tool version.  Therefore a platform change will be needed, which corresponds perfectly to the next requirement:
 
 ### Step 3: Re-homing into the reference repository workflow itself
 
