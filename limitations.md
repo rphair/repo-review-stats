@@ -5,7 +5,7 @@
 
 ## What happened in the reference repository?
 
-For 6 months this tool has provided broadly useful statistics, including:
+For 6 months (through November 2026) this tool has provided broadly useful statistics, including:
 
 * observation of total review volume over time (e.g. a recently produced [3-year summary](https://github.com/rphair/repo-review-stats/tree/main/reports/CIPs-trends))
 * workflow observation: potentially balancing workload between editorial reviewers
